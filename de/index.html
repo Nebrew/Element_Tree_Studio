@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Element Tree Studio — Editor für phonologische Baumdiagramme</title>
+<meta name="description" content="Zeichnen Sie Elementbäume für die Precedence-free Phonology (PfP) im Browser. Verbinden Sie Elemente und exportieren Sie die Diagramme für Publikationen und Vorträge.">
+<link rel="alternate" hreflang="ja" href="../?lang=ja">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="pt" href="../pt/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="hu" href="../hu/">
+<link rel="alternate" hreflang="x-default" href="../">
+<script src="../site-language.js"></script>
+<meta name="theme-color" content="#0d161e">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eff8f7;--green:#70dfc7;--line:#30434a}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#173639,transparent 62%),#0d161e;color-scheme:dark;min-height:100vh;color:var(--ink);font:16px/1.8 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,nav,.buttons{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header,footer{padding:22px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+b{display:flex;align-items:center;gap:10px}
+a{color:var(--green);text-underline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+.hero{text-align:center;padding:55px 0}.hero p{margin:auto}.buttons{justify-content:center}
+h1{font:normal clamp(60px,7.7vw,102px)/.96 Georgia,serif;letter-spacing:-.055em;margin:20px 0 28px}
+.label,small{font:600 12px/1.5 monospace;letter-spacing:.08em;color:var(--green)}
+p{max-width:30em;margin:12px 0}
+.buttons{margin:30px 0 14px;gap:12px}
+.buttons a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--green);border-radius:6px;padding:12px 20px}
+.buttons a:first-child{color:#092420;background:var(--green)}
+.buttons a:hover{background:#173d37;color:white}
+section,footer{border-top:1px solid var(--line)}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:36px 0}
+h2{font-size:19px;margin:8px 0}
+section p,footer,.note{font-size:14px;color:#b2c7ca}
+kbd{font:13px monospace;background:#203139;padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+@media(max-width:840px){section{grid-template-columns:1fr;gap:28px}header,nav{gap:12px}header{font-size:13px}}
+.language{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.language:hover{background:#203139}
+kbd{white-space:nowrap}
+.hero p{text-wrap:balance}
+
+h1{text-wrap:balance}
+.mobile{display:flex;align-items:center;gap:24px;padding:22px 26px;margin:0 0 36px;border:1px solid #365659;border-radius:16px;background:linear-gradient(110deg,#152d31,#111f2b)}
+.mobile img{border-radius:16px}
+.mobile p{margin:0;max-width:52em;color:#bed2d5;font-size:14px}
+.mobile h2{margin:0 0 5px}
+.mobile a{margin-left:auto;white-space:nowrap;font-weight:600}
+@media(max-width:640px){
+ .hero{padding:34px 0}h1{font-size:clamp(42px,12vw,60px)}
+ .mobile{display:block;padding:18px}.mobile img{float:left;margin:0 14px 8px 0;width:46px;height:46px}
+ .mobile a{display:inline-block;margin-top:12px}
+ .buttons a{padding:10px;font-size:14px}nav{flex-wrap:wrap}
+}
+.hero .ui-note{font-size:14px;color:var(--green);margin-top:18px;max-width:48em}
+#siteLang{color:var(--ink);background:#14262f;border:0;font:inherit;padding:6px;cursor:pointer}
+header nav{flex-wrap:wrap}
+.mobile a{white-space:normal}
+main,footer{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#11695d"/><path d="M7 23 16 8 25 23M16 8V23" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="#ffc080"/></svg>Element Tree Studio</b>
+<nav><a href="#guide">Kurzanleitung</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><label class="language">🌐 <select id="siteLang" aria-label="Sprache der Website"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="de" value="de" selected>Deutsch</option><option lang="hu" value="hu">Magyar</option></select></label></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="label">PHONOLOGIE &nbsp; / &nbsp; v1.64</div>
+<h1 lang="en">Element Tree Studio</h1>
+<p>Zeichnen Sie Elementbäume für die Precedence-free Phonology (PfP) im Browser. Verbinden Sie Elemente und exportieren Sie die Diagramme für Publikationen und Vorträge.</p>
+<p class="ui-note">Die Benutzeroberfläche beider Versionen ist nur auf Japanisch und Englisch verfügbar.</p>
+<div class="buttons"><a href="../editor/">Editor öffnen →</a><a href="../pwa/">Mobile Version</a><a href="../Element_Tree_Studio_v1_64.html" download>↓ HTML herunterladen</a></div>
+<p class="note">Öffnen Sie die heruntergeladene HTML-Datei im Browser, um offline zu arbeiten.</p>
+</div>
+
+</div>
+<div class="mobile">
+<img src="../pwa/icon-192.png" width="72" height="72" alt="">
+<div><h2>ETS Mobile <small>v1.1.1</small></h2>
+<p>Fügen Sie Elemente über die feste Werkzeugleiste hinzu. Zoomen Sie mit zwei Fingern. Wählen Sie auf dem iPhone in Safari „Teilen“ → „Zum Home-Bildschirm“. Starten Sie die App online und warten Sie auf „Offline ready“. Übertragen Sie Diagramme als JSON-Datei zwischen den Versionen.</p></div>
+<a href="../pwa/">ETS Mobile öffnen →</a>
+</div>
+<section id="guide" aria-label="Kurzanleitung">
+<div><small>01 / ZEICHNEN</small><h2>Elemente hinzufügen</h2><p>Klicken Sie links auf |A| oder drücken Sie <kbd>Shift + A</kbd>. Das Tutorial zeigt, wie Sie Elemente verbinden.</p></div>
+<div><small>02 / SPEICHERN</small><h2>Projekt speichern</h2><p>Mit <kbd>Shift + J</kbd> speichern Sie eine bearbeitbare JSON-Datei, die Sie in einer anderen Version öffnen können.</p></div>
+<div><small>03 / EXPORTIEREN</small><h2>Diagramm exportieren</h2><p>Mit <kbd>Shift + P</kbd> exportieren Sie eine PNG-Datei, mit <kbd>Shift + X</kbd> eine SVG-Datei. Für Word können Sie beim SVG-Export Text in Pfade umwandeln.</p></div>
+</section>
+<details style="padding:16px 0;border-top:1px solid var(--line);font-size:14px">
+<summary style="cursor:pointer;color:var(--green)">Lizenz und Kontakt · RTSL-1.0</summary>
+<p style="max-width:68em">Sie dürfen den Editor beruflich nutzen und Ihre Diagramme verkaufen. Der Verkauf der Software und der kostenpflichtige Zugang erfordern eine vorherige schriftliche Genehmigung. Für die Weitergabe geänderter Versionen gelten dieselben Bedingungen.</p>
+<a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/LICENSE.md">Vollständige Lizenz</a> · © 2026 Daisuke SAKUMOTO<br>
+Anfragen zur kommerziellen Nutzung <span style="overflow-wrap:anywhere">sakumoto.daisuke.p60[at]kyoto-u.jp</span>
+</details>
+</main>
+<footer>Element Tree Studio · v1.64<nav><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/SHORTCUTS.md">Tastenkürzel (Japanisch)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/CHANGELOG.md">Versionsverlauf (Japanisch)</a></nav></footer>
+</body></html>

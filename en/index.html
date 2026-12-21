@@ -7,6 +7,11 @@
 <meta name="description" content="Draw element trees for Precedence-free Phonology (PfP) in your browser or offline. Save editable projects as JSON and export diagrams as PNG or SVG.">
 <link rel="alternate" hreflang="ja" href="../?lang=ja">
 <link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="pt" href="../pt/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="hu" href="../hu/">
 <link rel="alternate" hreflang="x-default" href="../">
 <script src="../site-language.js"></script>
 <meta name="theme-color" content="#0d161e">
@@ -53,18 +58,24 @@ h1{text-wrap:balance}
  .mobile a{display:inline-block;margin-top:12px}
  .buttons a{padding:10px;font-size:14px}nav{flex-wrap:wrap}
 }
+.hero .ui-note{font-size:14px;color:var(--green);margin-top:18px;max-width:48em}
+#siteLang{color:var(--ink);background:#14262f;border:0;font:inherit;padding:6px;cursor:pointer}
+header nav{flex-wrap:wrap}
+.mobile a{white-space:normal}
+main,footer{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#11695d"/><path d="M7 23 16 8 25 23M16 8V23" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="#ffc080"/></svg>Element Tree Studio</b>
-<nav><a href="#guide">Quick start</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><a class="language" lang="ja" hreflang="ja" data-language="ja" href="../?lang=ja">🌐 日本語</a></nav></header>
+<nav><a href="#guide">Quick start</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><label class="language">🌐 <select id="siteLang" aria-label="Website language"><option lang="ja" value="ja">日本語</option><option lang="en" value="en" selected>English</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="de" value="de">Deutsch</option><option lang="hu" value="hu">Magyar</option></select></label></nav></header>
 <main>
 <div class="hero">
 <div>
 <div class="label">PHONOLOGY &nbsp; / &nbsp; v1.64</div>
 <h1 lang="en">Element Tree Studio</h1>
 <p>Draw element trees for Precedence-free Phonology (PfP) in your browser. Connect elements and export diagrams for papers and presentations.</p>
-<div class="buttons"><a data-language="en" href="../editor/">Open editor →</a><a data-language="en" href="../pwa/">Open mobile editor</a><a href="../Element_Tree_Studio_v1_64.html" download>↓ Download HTML</a></div>
+<p class="ui-note">Both editors are available in Japanese and English only.</p>
+<div class="buttons"><a href="../editor/">Open editor →</a><a href="../pwa/">Open mobile editor</a><a href="../Element_Tree_Studio_v1_64.html" download>↓ Download HTML</a></div>
 <p class="note">Open the downloaded HTML file in your browser to work offline.</p>
 </div>
 
@@ -73,7 +84,7 @@ h1{text-wrap:balance}
 <img src="../pwa/icon-192.png" width="72" height="72" alt="">
 <div><h2>ETS Mobile <small>v1.1.1</small></h2>
 <p>Add elements from the fixed toolbar and pinch to zoom. On iPhone, use Share → Add to Home Screen in Safari. Launch once online and wait for “Offline ready”. Use JSON to transfer diagrams between editors.</p></div>
-<a data-language="en" href="../pwa/">Try Mobile →</a>
+<a href="../pwa/">Try Mobile →</a>
 </div>
 <section id="guide" aria-label="Quick start">
 <div><small>01 / DESKTOP · DRAW</small><h2>Add elements</h2><p>Click |A| in the left panel or press <kbd>Shift + A</kbd> to add it to the canvas. Open the tutorial to practice connecting elements.</p></div>

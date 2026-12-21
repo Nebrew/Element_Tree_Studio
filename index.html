@@ -6,7 +6,12 @@
 <title>Element Tree Studio — 音韻構造の作図ツール</title>
 <meta name="description" content="PfPなどの音韻分析で使うエレメント構造をブラウザで作図。JSONで編集を再開し、PNG・SVGで出力できます。">
 <link rel="alternate" hreflang="ja" href="./?lang=ja">
-<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="en" href="./en/">
+<link rel="alternate" hreflang="fr" href="./fr/">
+<link rel="alternate" hreflang="it" href="./it/">
+<link rel="alternate" hreflang="pt" href="./pt/">
+<link rel="alternate" hreflang="de" href="./de/">
+<link rel="alternate" hreflang="hu" href="./hu/">
 <link rel="alternate" hreflang="x-default" href="./">
 <script src="site-language.js"></script>
 <meta name="theme-color" content="#0d161e">
@@ -53,18 +58,24 @@ h1{text-wrap:balance}
  .mobile a{display:inline-block;margin-top:12px}
  .buttons a{padding:10px;font-size:14px}nav{flex-wrap:wrap}
 }
+.hero .ui-note{font-size:14px;color:var(--green);margin-top:18px;max-width:48em}
+#siteLang{color:var(--ink);background:#14262f;border:0;font:inherit;padding:6px;cursor:pointer}
+header nav{flex-wrap:wrap}
+.mobile a{white-space:normal}
+main,footer{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#11695d"/><path d="M7 23 16 8 25 23M16 8V23" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="#ffc080"/></svg>Element Tree Studio</b>
-<nav><a href="#guide">使い方</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><a class="language" lang="en" hreflang="en" data-language="en" href="en/">🌐 English</a></nav></header>
+<nav><a href="#guide">使い方</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><label class="language">🌐 <select id="siteLang" aria-label="サイトの言語"><option lang="ja" value="ja" selected>日本語</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="de" value="de">Deutsch</option><option lang="hu" value="hu">Magyar</option></select></label></nav></header>
 <main>
 <div class="hero">
 <div>
 <div class="label">PHONOLOGY &nbsp; / &nbsp; v1.64</div>
 <h1 lang="en">Element Tree Studio</h1>
 <p>音韻構造をブラウザで描き、論文やスライドへ。<br>Precedence-free Phonology（PfP）などの分析に使うエレメントを配置し、線でつなげます。</p>
-<div class="buttons"><a data-language="ja" href="editor/">エディタを開く　→</a><a data-language="ja" href="pwa/">モバイル版を開く</a><a href="Element_Tree_Studio_v1_64.html" download>↓　HTMLを保存</a></div>
+<p class="ui-note">通常版・モバイル版ともに、アプリの表示言語は日本語と英語のみです。</p>
+<div class="buttons"><a href="editor/">エディタを開く　→</a><a href="pwa/">モバイル版を開く</a><a href="Element_Tree_Studio_v1_64.html" download>↓　HTMLを保存</a></div>
 <p class="note">保存したHTMLはオフラインでも使えます。</p>
 </div>
 
@@ -73,7 +84,7 @@ h1{text-wrap:balance}
 <img src="pwa/icon-192.png" width="72" height="72" alt="">
 <div><h2>ETS Mobile <small>v1.1.1</small></h2>
 <p>固定ツールバーからエレメントを追加し、ピンチで拡大・縮小できます。iPhoneではSafariの共有から「ホーム画面に追加」。初回はオンラインで起動し、「オフライン準備完了」を確認してください。通常版との図の受け渡しにはJSONを使います。</p></div>
-<a data-language="ja" href="pwa/">モバイル版へ →</a>
+<a href="pwa/">モバイル版へ →</a>
 </div>
 <section id="guide" aria-label="使い方">
 <div><small>01 / DESKTOP · DRAW</small><h2>エレメントを置く</h2><p>左側のボタンか <kbd>Shift + A</kbd> で |A| を追加。線のつなぎ方はエディタ内の「チュートリアル」で練習できます。</p></div>
