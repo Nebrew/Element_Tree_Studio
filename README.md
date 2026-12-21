@@ -17,4 +17,13 @@ Use the 🌐 menu next to Dark mode to switch between English and Japanese witho
 - [TESTS.md](TESTS.md)
 - [CHANGELOG.md](CHANGELOG.md)
 
-第三者ライセンス全文はHTML内に収録。アプリ本体の配布ライセンスは別途確認する。
+## License / 配布ライセンス
+
+Element Tree Studio v1.64 · © 2026 Daisuke SAKUMOTO  
+[Research Tool Sharing License 1.0 (RTSL-1.0)](LICENSE.md)
+
+You may use the editor for paid work and sell your diagrams. Selling the software or charging for access requires prior written permission. Share modified versions under the same terms. Third-party notices are included in the standalone HTML.
+
+業務での作図や成果物の販売は自由です。アプリ自体の販売・有料提供などには事前の書面許諾が必要です。改変版の配布・公開には同じ条件が適用されます。 第三者ライセンス全文はHTML内に収録しています。
+
+Commercial licensing inquiries / 商用利用の許諾窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
