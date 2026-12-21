@@ -40,3 +40,6 @@ html:not(.etsPhone) .mHistory{display:none}
 .etsPhone #toast{bottom:calc(var(--dockHeight) + 8px);pointer-events:none}
 .etsPhone #mDock button:active{transform:scale(.94)}
 .etsPhone .mOpen button{touch-action:manipulation}
+html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
+.etsPhone .work .bar :is(#fit,.mRedraw){flex:0 0 auto;padding-inline:6px}
+.etsPhone .work .bar .mRedraw{color:var(--accent);background:var(--wash);border-color:var(--accent)}
