@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Element Tree Studio — 音韻構造の作図ツール</title>
 <meta name="description" content="PfPなどの音韻分析で使うエレメント構造をブラウザで作図。JSONで編集を再開し、PNG・SVGで出力できます。">
+<link rel="alternate" hreflang="ja" href="./?lang=ja">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="x-default" href="./">
+<script src="site-language.js"></script>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172f30;--green:#006958;--line:#c9d2c9}
@@ -31,18 +35,22 @@ h2{font-size:19px;margin:8px 0}
 section p,footer,.note{font-size:14px;color:#445d59}
 kbd{font:13px monospace;background:#eef0e8;padding:2px 5px;border:1px solid var(--line);border-radius:4px}
 @media(max-width:840px){section{grid-template-columns:1fr;gap:28px}header,nav{gap:12px}header{font-size:13px}}
+.language{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.language:hover{background:#eaf2eb}
+kbd{white-space:nowrap}
+.hero p{text-wrap:balance}
 </style>
 </head>
 <body>
 <header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#006958"/><path d="M7 23 16 8 25 23M16 8V23" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="#ffc080"/></svg>Element Tree Studio</b>
-<nav><a href="#guide">使い方</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a></nav></header>
+<nav><a href="#guide">使い方</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><a class="language" lang="en" hreflang="en" data-language="en" href="en/">🌐 English</a></nav></header>
 <main>
 <div class="hero">
 <div>
 <div class="label">PHONOLOGY &nbsp; / &nbsp; v1.64</div>
 <h1 lang="en">Element Tree Studio</h1>
 <p>音韻構造をブラウザで描き、論文やスライドへ。<br>Precedence-free Phonology（PfP）などの分析に使うエレメントを配置し、線でつなげます。</p>
-<div class="buttons"><a href="editor/">エディタを開く　→</a><a href="Element_Tree_Studio_v1_64.html" download>↓　HTMLを保存</a></div>
+<div class="buttons"><a data-language="ja" href="editor/">エディタを開く　→</a><a href="Element_Tree_Studio_v1_64.html" download>↓　HTMLを保存</a></div>
 <p class="note">保存したHTMLはオフラインでも使えます。</p>
 </div>
 
