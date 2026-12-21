@@ -9,10 +9,11 @@
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="x-default" href="./">
 <script src="site-language.js"></script>
+<meta name="theme-color" content="#0d161e">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172f30;--green:#006958;--line:#c9d2c9}
-body{margin:0;background:#faf9f3;color:var(--ink);font:16px/1.8 system-ui,sans-serif}
+:root{--ink:#eff8f7;--green:#70dfc7;--line:#30434a}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#173639,transparent 62%),#0d161e;color-scheme:dark;min-height:100vh;color:var(--ink);font:16px/1.8 system-ui,sans-serif}
 main,header,footer{width:min(1120px,90%);margin:auto}
 header,footer,nav,.buttons{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 header,footer{justify-content:space-between}
@@ -27,22 +28,35 @@ h1{font:normal clamp(60px,7.7vw,102px)/.96 Georgia,serif;letter-spacing:-.055em;
 p{max-width:30em;margin:12px 0}
 .buttons{margin:30px 0 14px;gap:12px}
 .buttons a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--green);border-radius:6px;padding:12px 20px}
-.buttons a:first-child{color:white;background:var(--green)}
+.buttons a:first-child{color:#092420;background:var(--green)}
 .buttons a:hover{background:#173d37;color:white}
 section,footer{border-top:1px solid var(--line)}
 section{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:36px 0}
 h2{font-size:19px;margin:8px 0}
-section p,footer,.note{font-size:14px;color:#445d59}
-kbd{font:13px monospace;background:#eef0e8;padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+section p,footer,.note{font-size:14px;color:#b2c7ca}
+kbd{font:13px monospace;background:#203139;padding:2px 5px;border:1px solid var(--line);border-radius:4px}
 @media(max-width:840px){section{grid-template-columns:1fr;gap:28px}header,nav{gap:12px}header{font-size:13px}}
 .language{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
-.language:hover{background:#eaf2eb}
+.language:hover{background:#203139}
 kbd{white-space:nowrap}
 .hero p{text-wrap:balance}
+
+h1{text-wrap:balance}
+.mobile{display:flex;align-items:center;gap:24px;padding:22px 26px;margin:0 0 36px;border:1px solid #365659;border-radius:16px;background:linear-gradient(110deg,#152d31,#111f2b)}
+.mobile img{border-radius:16px}
+.mobile p{margin:0;max-width:52em;color:#bed2d5;font-size:14px}
+.mobile h2{margin:0 0 5px}
+.mobile a{margin-left:auto;white-space:nowrap;font-weight:600}
+@media(max-width:640px){
+ .hero{padding:34px 0}h1{font-size:clamp(42px,12vw,60px)}
+ .mobile{display:block;padding:18px}.mobile img{float:left;margin:0 14px 8px 0;width:46px;height:46px}
+ .mobile a{display:inline-block;margin-top:12px}
+ .buttons a{padding:10px;font-size:14px}nav{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
-<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#006958"/><path d="M7 23 16 8 25 23M16 8V23" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="#ffc080"/></svg>Element Tree Studio</b>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#11695d"/><path d="M7 23 16 8 25 23M16 8V23" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="#ffc080"/></svg>Element Tree Studio</b>
 <nav><a href="#guide">使い方</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><a class="language" lang="en" hreflang="en" data-language="en" href="en/">🌐 English</a></nav></header>
 <main>
 <div class="hero">
@@ -50,13 +64,19 @@ kbd{white-space:nowrap}
 <div class="label">PHONOLOGY &nbsp; / &nbsp; v1.64</div>
 <h1 lang="en">Element Tree Studio</h1>
 <p>音韻構造をブラウザで描き、論文やスライドへ。<br>Precedence-free Phonology（PfP）などの分析に使うエレメントを配置し、線でつなげます。</p>
-<div class="buttons"><a data-language="ja" href="editor/">エディタを開く　→</a><a href="Element_Tree_Studio_v1_64.html" download>↓　HTMLを保存</a></div>
+<div class="buttons"><a data-language="ja" href="editor/">エディタを開く　→</a><a data-language="ja" href="pwa/">モバイル版を開く</a><a href="Element_Tree_Studio_v1_64.html" download>↓　HTMLを保存</a></div>
 <p class="note">保存したHTMLはオフラインでも使えます。</p>
 </div>
 
 </div>
+<div class="mobile">
+<img src="pwa/icon-192.png" width="72" height="72" alt="">
+<div><h2>ETS Mobile <small>v1.1.1</small></h2>
+<p>固定ツールバーからエレメントを追加し、ピンチで拡大・縮小できます。iPhoneではSafariの共有から「ホーム画面に追加」。初回はオンラインで起動し、「オフライン準備完了」を確認してください。通常版との図の受け渡しにはJSONを使います。</p></div>
+<a data-language="ja" href="pwa/">モバイル版へ →</a>
+</div>
 <section id="guide" aria-label="使い方">
-<div><small>01 / DRAW</small><h2>エレメントを置く</h2><p>左側のボタンか <kbd>Shift + A</kbd> で |A| を追加。線のつなぎ方はエディタ内の「チュートリアル」で練習できます。</p></div>
+<div><small>01 / DESKTOP · DRAW</small><h2>エレメントを置く</h2><p>左側のボタンか <kbd>Shift + A</kbd> で |A| を追加。線のつなぎ方はエディタ内の「チュートリアル」で練習できます。</p></div>
 <div><small>02 / SAVE</small><h2>編集用に保存する</h2><p><kbd>Shift + J</kbd> でJSONを保存。Web版とオフライン版の間で作業を引き継ぐときも、このファイルを読み込みます。</p></div>
 <div><small>03 / EXPORT</small><h2>図を書き出す</h2><p><kbd>Shift + P</kbd> でPNG、<kbd>Shift + X</kbd> でSVGを出力。Wordに貼るときは画像出力設定で文字をパス化できます。</p></div>
 </section>
