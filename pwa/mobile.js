@@ -6,6 +6,7 @@
  const dock=document.createElement('div');
  dock.id='mDock';
  const actions=document.createElement('div'), keys=document.createElement('div');
+ keys.className='elements';
  dock.append(actions,keys);document.body.append(dock);
  let mobile=false,override=null,multi=false,current='',lastTap=null,hold;
  const lang=(jp,en)=>$('uiLanguage').value==='ja'?jp:en;
@@ -26,7 +27,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.1.1</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -37,6 +38,8 @@
   const b=button(bar,title,()=>$(id).click());b.className='mHistory';b.style.order='-1';
   b.setAttribute('aria-label',id);
  }
+ const redraw=button(bar,'',()=>{open();$('redraw').click()});
+ redraw.className='mRedraw';$('fit').after(redraw);
  const menu=button(actions,'',()=>open('files'));
  const select=button(actions,'',()=>{multi=false;$('selectMode').click();open()});
  const many=button(actions,'',()=>{multi=!multi;$('selectMode').click();open()});
@@ -47,6 +50,7 @@
  const region=button(actions,'',()=>open('regions'));
  const more=button(actions,'•••',()=>open('tools'));
  function sync(){
+  redraw.textContent=lang('再整列','Redraw');redraw.title=$('redraw').textContent;
   const has=selected.size||domainId||edgeId||enclosureId;
   menu.textContent=lang('設定','File');select.textContent=lang('選択','Pick');
   many.textContent=lang('複数','Multi');link.textContent=lang('接続','Link');

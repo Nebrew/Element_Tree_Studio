@@ -1,5 +1,5 @@
 // Bump revision for every change to the shell or its dependencies.
-const prefix='ets-pwa-', cacheName=prefix+'mobile-1.1-1';
+const prefix='ets-pwa-', cacheName=prefix+'mobile-1.1.1-1';
 const paths=['./index.html','./mobile.css','./mobile.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','../Element_Tree_Studio_v1_64.html'];
 const urls=paths.map(p=>new URL(p,self.location.href).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
