@@ -5,10 +5,10 @@
 - 7言語それぞれに自己参照canonical、相互hreflang（自己参照とx-defaultを含む）、翻訳済みtitle・description・OGPを設定。
 - 日本語はルートURLを正本とする。旧URLの ?lang=ja も同じページを表示する。言語による自動転送は行わない。言語選択とブラウザ言語に応じた案内リンクを用意し、本文をJSなしでも読めるようにする。アプリの言語設定は変更しない。
 - サイトマップは紹介ページ7件のみを対象とする。アプリ入口・ダウンロードHTMLをrobots.txtで遮断しない。
-- robots.txt はホストルートにある場合にのみ有効。プロジェクト配下の robots.txt は設定例であり、このホストのクロール制御には作用しない。ホスト直下の別リポジトリを無断で作成・変更しない。ホストルートにrobots.txtがない場合も通常クロール可能。
+- robots.txt はホストルートにある場合にのみ有効。プロジェクト配下の robots.txt は設定例であり、このホストのクロール制御には作用しない。ホストルートにrobots.txtがない場合も通常クロール可能。
 - Search ConsoleでURLプレフィックスプロパティ（https://nebrew.github.io/Element_Tree_Studio/）の所有権を確認し、sitemap.xmlを送信する。URL検査でインデックス状況を確認する。所有権確認用HTMLやmetaタグを追加する場合はGoogleが発行した値を使用する。
 - 新しい言語を追加する際は全ページのcanonical・hreflang・言語リンク、サイトマップを更新する。
-- 現状調査では公開トップページは200、ホストおよびプロジェクトのrobots.txt・sitemap.xmlは404、site:検索と名称検索で該当結果を確認できなかった。検索結果だけでは未登録と断定できない。Search Consoleの登録状況は未確認。
+- PR #14 作成前の調査では公開トップページは200、ホスト直下のrobots.txt、プロジェクト配下のrobots.txtとsitemap.xmlは404、site:検索と名称検索で該当結果を確認できなかった。検索結果だけでは未登録と断定できない。Search Consoleの登録状況は未確認。
 - 外部SEOサービス・有料プランや計測タグは不要。検索順位・登録は保証されない。
 
 ## 公式資料
@@ -18,6 +18,8 @@
 - https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - https://developers.google.com/crawling/docs/robots-txt/create-robots-txt
 - https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site
+
+各言語のフッターからサイトマップを参照できる。Search Console への送信は別途必要に応じて行う。
 
 ## 検証結果
 

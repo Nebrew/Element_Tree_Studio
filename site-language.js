@@ -6,9 +6,11 @@
  const href=code=>(current==='ja'?'./':'../')+(code==='ja'?'':code+'/');
  const save=code=>{try{localStorage.setItem(key,code)}catch{}};
  // Keep language URLs stable. No automatic redirects, including for crawlers.
- document.addEventListener('DOMContentLoaded',()=>{
+ function refreshLanguage(){
   const link=document.getElementById('preferredLanguage');
+  document.getElementById('siteLang').value=current;
   if(!link)return;
+  link.hidden=true;
   let lang;
   try{lang=localStorage.getItem(key)||localStorage.getItem('ets.ui.language')}catch{}
   if(!codes.includes(lang))lang=navigator.language.toLowerCase().split('-')[0];
@@ -18,7 +20,9 @@
    link.textContent=names[codes.indexOf(lang)]+' →';link.hidden=false;
    link.dataset.siteLanguage=lang;
   }
- });
+ }
+ document.addEventListener('DOMContentLoaded',refreshLanguage);
+ window.addEventListener('pageshow',event=>{if(event.persisted)refreshLanguage()});
  document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-site-language]');
   if(link&&codes.includes(link.dataset.siteLanguage))save(link.dataset.siteLanguage);
