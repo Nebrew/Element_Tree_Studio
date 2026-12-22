@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פֿאָנאָלאָגישע בוים־דיאַגראַמען — Element Tree Studio</title>
+<meta name="description" content="צייכנט און רעדאַקטירט פֿאָנאָלאָגישע בוים־דיאַגראַמען. היט אָפּ אײַער פּראָיעקט ווי אַ JSON־טעקע און פֿירט אַרויס בילדער אין PNG אָדער SVG.">
+<script src="../site-language.js"></script>
+<meta name="theme-color" content="#0d161e">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eff8f7;--green:#70dfc7;--line:#30434a}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#173639,transparent 62%),#0d161e;color-scheme:dark;min-height:100vh;color:var(--ink);font:16px/1.8 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,nav,.buttons{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header,footer{padding:22px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+b{display:flex;align-items:center;gap:10px}
+a{color:var(--green);text-underline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+.hero{text-align:center;padding:55px 0}.hero p{margin:auto}.buttons{justify-content:center}
+h1{font:normal clamp(60px,7.7vw,102px)/.96 Georgia,serif;letter-spacing:-.055em;margin:20px 0 28px}
+.label,small{font:600 12px/1.5 monospace;letter-spacing:.08em;color:var(--green)}
+p{max-width:30em;margin:12px 0}
+.buttons{margin:30px 0 14px;gap:12px}
+.buttons a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--green);border-radius:6px;padding:12px 20px}
+.buttons a:first-child{color:#092420;background:var(--green)}
+.buttons a:hover{background:#173d37;color:white}
+section,footer{border-top:1px solid var(--line)}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:36px 0}
+h2{font-size:19px;margin:8px 0}
+section p,footer,.note{font-size:14px;color:#b2c7ca}
+kbd{font:13px monospace;background:#203139;padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+@media(max-width:840px){section{grid-template-columns:1fr;gap:28px}header,nav{gap:12px}header{font-size:13px}}
+.language{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.language:hover{background:#203139}
+kbd{white-space:nowrap}
+.hero p{text-wrap:balance}
+
+h1{text-wrap:balance}
+.mobile{display:flex;align-items:center;gap:24px;padding:22px 26px;margin:0 0 36px;border:1px solid #365659;border-radius:16px;background:linear-gradient(110deg,#152d31,#111f2b)}
+.mobile img{border-radius:16px}
+.mobile p{margin:0;max-width:52em;color:#bed2d5;font-size:14px}
+.mobile h2{margin:0 0 5px}
+.mobile a{margin-inline-start:auto;white-space:nowrap;font-weight:600}
+@media(max-width:640px){
+ .hero{padding:34px 0}h1{font-size:clamp(42px,12vw,60px)}
+ .mobile{display:block;padding:18px}.mobile img{float:right;margin:0 0 8px 14px;width:46px;height:46px}
+ .mobile a{display:inline-block;margin-top:12px}
+ .buttons a{padding:10px;font-size:14px}nav{flex-wrap:wrap}
+}
+.hero .ui-note{font-size:14px;color:var(--green);margin-top:18px;max-width:48em}
+#siteLang{color:var(--ink);background:#14262f;border:0;font:inherit;padding:6px;cursor:pointer}
+header nav{flex-wrap:wrap}
+.mobile a{white-space:normal}
+main,footer{overflow-wrap:anywhere}
+.language-links{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0;margin-top:6px;border-top:1px solid var(--line);font-size:14px}
+.language-links a[aria-current="page"]{color:var(--ink);text-decoration:none;font-weight:600}
+#preferredLanguage{font-size:14px}
+.hero ul{padding:0;list-style:none;line-height:1.7}
+.hero p+p,.mobile p+p{margin-top:.7em}
+.label{letter-spacing:normal}
+.language-links a:not([lang="yi"]),option:not([lang="yi"]){direction:ltr}
+kbd{unicode-bidi:isolate}
+</style>
+<script defer src="../mobile-version.js"></script>
+<link rel="canonical" href="https://nebrew.github.io/Element_Tree_Studio/yi/">
+<link rel="alternate" hreflang="ja" href="https://nebrew.github.io/Element_Tree_Studio/">
+<link rel="alternate" hreflang="en" href="https://nebrew.github.io/Element_Tree_Studio/en/">
+<link rel="alternate" hreflang="fr" href="https://nebrew.github.io/Element_Tree_Studio/fr/">
+<link rel="alternate" hreflang="it" href="https://nebrew.github.io/Element_Tree_Studio/it/">
+<link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/">
+<link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/">
+<link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/">
+<link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/">
+<link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Element Tree Studio">
+<meta property="og:title" content="פֿאָנאָלאָגישע בוים־דיאַגראַמען — Element Tree Studio">
+<meta property="og:description" content="צייכנט און רעדאַקטירט פֿאָנאָלאָגישע בוים־דיאַגראַמען. היט אָפּ אײַער פּראָיעקט ווי אַ JSON־טעקע און פֿירט אַרויס בילדער אין PNG אָדער SVG.">
+<meta property="og:url" content="https://nebrew.github.io/Element_Tree_Studio/yi/">
+<meta property="og:image" content="https://nebrew.github.io/Element_Tree_Studio/pwa/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Element Tree Studio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../pwa/icon-192.png">
+</head>
+<body>
+<header><b><img src="../pwa/icon-192.png" width="32" height="32" alt="" style="border-radius:7px">Element Tree Studio</b>
+<nav><a href="#guide">אַ קורצער וועגווײַזער</a><a href="https://github.com/Nebrew/Element_Tree_Studio"><bdi dir="ltr">GitHub ↗</bdi></a><label class="language">🌐 <select id="siteLang" aria-label="שפּראַך פֿונעם וועבזײַטל"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="de" value="de">Deutsch</option><option lang="hu" value="hu">Magyar</option><option lang="yi" dir="rtl" value="yi" selected>ייִדיש</option></select></label></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="label">פֿאָנאָלאָגיע / <bdi dir="ltr">v1.64</bdi></div>
+<h1 lang="en" dir="ltr">Element Tree Studio</h1>
+<p>מיט <bdi dir="ltr">Element Tree Studio</bdi> קענט איר צייכענען און רעדאַקטירן בוים־דיאַגראַמען פֿאַר אײַערע פֿאָנאָלאָגישע אַנאַליזן.</p>
+<p>איר קענט ניצן דעם רעדאַקטאָר, למשל, אויב איר אַרבעט אין איינעם פֿון די דאָזיקע טעאָרעטישע ראַמען:</p>
+<ul><li>עלעמענטן־טעאָריע (<bdi dir="ltr">Element Theory</bdi>)</li><li><bdi dir="ltr">Government Phonology</bdi></li><li><bdi dir="ltr">Precedence-free Phonology (PfP)</bdi></li></ul>
+<p>איר קענט אַרויספֿירן אַ דיאַגראַם ווי אַ <bdi dir="ltr">PNG</bdi>־ אָדער <bdi dir="ltr">SVG</bdi>־טעקע. אויב איר ווילט שפּעטער ווײַטער אַרבעטן אויפֿן דיאַגראַם, היט אָפּ דעם פּראָיעקט ווי אַ <bdi dir="ltr">JSON</bdi>־טעקע.</p>
+<p class="ui-note">אין ביידע ווערסיעס פֿונעם רעדאַקטאָר זײַנען די מעניוען און קנעפּלעך נאָר אויף יאַפּאַניש און ענגליש.</p>
+<div class="buttons"><a href="../editor/">עפֿענען דעם רעדאַקטאָר ←</a><a href="../pwa/">עפֿענען די מאָבילע ווערסיע</a><a href="../Element_Tree_Studio_v1_64.html" download>↓ אַראָפּלאָדן די <bdi dir="ltr">HTML</bdi>־טעקע</a></div>
+<p class="note">כּדי צו אַרבעטן אָן אַן אינטערנעץ־פֿאַרבינדונג, עפֿנט די אַראָפּגעלאָדענע <bdi dir="ltr">HTML</bdi>־טעקע אינעם בלעטערער.</p>
+</div>
+
+</div>
+<div class="mobile">
+<img src="../pwa/icon-192.png" width="72" height="72" alt="">
+<div><h2><bdi dir="ltr">ETS Mobile <small id="mobile-version"></small></bdi></h2>
+<p>כּדי צוצוגעבן עלעמענטן, ניצט די קנעפּלעך אונטן אויפֿן עקראַן. זיי בלײַבן שטענדיק אויפֿן זעלבן אָרט. כּדי צו פֿאַרגרעסערן דאָס בילד, ציט צוויי פֿינגער באַזונדער. כּדי עס צו פֿאַרקלענערן, רוקט זיי צוזאַמען.</p><p>אויפֿן <bdi dir="ltr">iPhone</bdi> עפֿנט דאָס מעניו <bdi dir="ltr">Share</bdi> אין <bdi dir="ltr">Safari</bdi> און קלײַבט אויס <bdi dir="ltr">Add to Home Screen</bdi>. דאָס ערשטע מאָל עפֿנט די אַפּליקאַציע מיט אַן אינטערנעץ־פֿאַרבינדונג און וואַרט ביז עס באַווײַזט זיך <bdi dir="ltr">Offline ready</bdi>.</p><p>כּדי אַריבערצופֿירן אַ דיאַגראַם פֿון איין ווערסיע אין דער צווייטער, היט עס אָפּ ווי אַ <bdi dir="ltr">JSON</bdi>־טעקע און עפֿנט די טעקע אין דער צווייטער ווערסיע.</p></div>
+<a href="../pwa/">עפֿענען <bdi dir="ltr">ETS Mobile</bdi> ←</a>
+</div>
+<section id="guide" aria-label="אַ קורצער וועגווײַזער">
+<div><small>01</small><h2>צוגעבן עלעמענטן</h2><p>קליקט לינקס אויף <bdi dir="ltr">|A|</bdi> אָדער דריקט <kbd dir="ltr">Shift + A</kbd>. אינעם לערנפּראָגראַם קענט איר זיך אויסלערנען ווי צו פֿאַרבינדן די עלעמענטן איינער מיטן אַנדערן.</p></div>
+<div><small>02</small><h2>אָפּהיטן דעם פּראָיעקט</h2><p>דריקט <kbd dir="ltr">Shift + J</kbd> כּדי אָפּצוהיטן דעם פּראָיעקט ווי אַ <bdi dir="ltr">JSON</bdi>־טעקע. איר קענט די טעקע עפֿענען אין ביידע ווערסיעס און ווײַטער רעדאַקטירן דעם דיאַגראַם.</p></div>
+<div><small>03</small><h2>אַרויספֿירן דעם דיאַגראַם</h2><p>דריקט <kbd dir="ltr">Shift + P</kbd> פֿאַר אַ <bdi dir="ltr">PNG</bdi>־טעקע אָדער <kbd dir="ltr">Shift + X</kbd> פֿאַר אַן <bdi dir="ltr">SVG</bdi>־טעקע. אויב איר ווילט אַרײַנשטעלן דעם דיאַגראַם אין <bdi dir="ltr">Word</bdi>, קענט איר בײַם אַרויספֿירן אין <bdi dir="ltr">SVG</bdi> פֿאַרוואַנדלען דעם טעקסט אין קאָנטורן.</p></div>
+</section>
+<details style="padding:16px 0;border-top:1px solid var(--line);font-size:14px">
+<summary style="cursor:pointer;color:var(--green)">ליצענץ און קאָנטאַקט  ·  <bdi dir="ltr">RTSL-1.0</bdi></summary>
+<p style="max-width:68em">איר מעגט ניצן דעם רעדאַקטאָר אין אײַער פּראָפֿעסיאָנעלער אַרבעט און פֿאַרקויפֿן אײַערע דיאַגראַמען. כּדי צו פֿאַרקויפֿן די פּראָגראַם אַליין אָדער צו פֿאָדערן געלט פֿאַרן צוטריט צו איר, דאַרפֿט איר פֿריִער באַקומען אַ שריפֿטלעכע דערלויבעניש. די זעלבע תּנאָים גילטן אויך ווען איר פֿאַרשפּרייט געענדערטע ווערסיעס.</p>
+<a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/LICENSE.md">די גאַנצע ליצענץ</a> · <bdi dir="ltr">© 2026 Daisuke SAKUMOTO</bdi><br>
+פֿראַגעס וועגן קאָמערציעלן באַניץ <span dir="ltr" style="overflow-wrap:anywhere">sakumoto.daisuke.p60[at]kyoto-u.jp</span>
+</details>
+<nav class="language-links" aria-label="שפּראַך פֿונעם וועבזײַטל"><a href="../" hreflang="ja" lang="ja" data-site-language="ja">日本語</a><a href="../en/" hreflang="en" lang="en" data-site-language="en">English</a><a href="../fr/" hreflang="fr" lang="fr" data-site-language="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-site-language="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-site-language="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-site-language="de">Deutsch</a><a href="../hu/" hreflang="hu" lang="hu" data-site-language="hu">Magyar</a><a href="../yi/" hreflang="yi" lang="yi" dir="rtl" data-site-language="yi" aria-current="page">ייִדיש</a></nav>
+</main>
+<footer><bdi dir="ltr">Element Tree Studio · v1.64</bdi><nav><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/SHORTCUTS.md">קלאַוויאַטור־קאָמבינאַציעס (אויף יאַפּאַניש)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/CHANGELOG.md">וואָס ס׳איז נײַ אין <bdi dir="ltr">ETS Desktop</bdi> (אויף יאַפּאַניש)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/pwa/CHANGELOG.md">וואָס ס׳איז נײַ אין <bdi dir="ltr">ETS Mobile</bdi> (אויף יאַפּאַניש)</a><a href="../sitemap.xml">מאַפּע פֿונעם וועבזײַטל (<bdi dir="ltr">XML</bdi>)</a></nav></footer>
+</body></html>
