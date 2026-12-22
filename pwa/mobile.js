@@ -27,7 +27,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.1.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.1.2</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -94,6 +94,7 @@
   $(id).addEventListener('click',()=>{if(mobile)open()});
  }
  const touches=new Map();
+ let pendingDeselect=null;
  let pinching=false,distance=0;
  function span(){const [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)}
  function inspect(){open('edit');if(selected.size===1&&$('nodeText').offsetWidth)$('nodeText').focus()}
@@ -104,13 +105,18 @@
    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
    svg.setPointerCapture(e.pointerId);
    if(touches.size>1){
-    clearTimeout(hold);lastTap=null;if(gesture)finish();
+    pendingDeselect=null;clearTimeout(hold);lastTap=null;if(gesture)finish();
     pinching=true;distance=span();e.stopImmediatePropagation();return;
    }
   }
   const id=e.target.closest('[data-node]')?.dataset.node;
   if(!id||mode!=='select')return;
   if(multi){
+   // Let the editor start its normal group drag. Only a tap removes the node.
+   if(selected.has(id)&&e.button===0&&!e.shiftKey){
+    pendingDeselect={id,pointer:e.pointerId,x:e.clientX,y:e.clientY};
+    return;
+   }
    e.stopImmediatePropagation();chooseSelection('node',id,{toggle:true});updateSelectionModeHint();render();sync();return;
   }
   if(lastTap?.id===id&&performance.now()-lastTap.time<320){
@@ -121,6 +127,12 @@
  },true);
  svg.addEventListener('pointermove',e=>{
   if(!mobile)return;
+  if(pendingDeselect?.pointer===e.pointerId){
+   if(Math.hypot(e.clientX-pendingDeselect.x,e.clientY-pendingDeselect.y)<8){
+    e.stopImmediatePropagation();return;
+   }
+   pendingDeselect=null;
+  }
   if(lastTap&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)>6){clearTimeout(hold);lastTap=null}
   if(!touches.has(e.pointerId))return;
   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -133,6 +145,15 @@
  },true);
  for(const type of ['pointerup','pointercancel','lostpointercapture']){
   svg.addEventListener(type,e=>{
+   if(pendingDeselect?.pointer===e.pointerId){
+    const tap=pendingDeselect;
+    pendingDeselect=null;
+    if(type==='pointerup'&&mobile&&multi&&gesture?.type==='node'&&!gesture.moved&&
+       selected.has(tap.id)&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<8){
+     chooseSelection('node',tap.id,{toggle:true});
+     updateSelectionModeHint();
+    }
+   }
    clearTimeout(hold);touches.delete(e.pointerId);if(!touches.size)pinching=false;
    if(mobile)requestAnimationFrame(sync);
   },true);
