@@ -1,0 +1,27 @@
+# 公式サイトの検索エンジン向け設定
+
+- 公開URL: https://nebrew.github.io/Element_Tree_Studio/
+- サイトマップ: https://nebrew.github.io/Element_Tree_Studio/sitemap.xml
+- 7言語それぞれに自己参照canonical、相互hreflang（自己参照とx-defaultを含む）、翻訳済みtitle・description・OGPを設定。
+- 日本語はルートURLを正本とする。旧URLの ?lang=ja も同じページを表示する。言語による自動転送は行わない。言語選択とブラウザ言語に応じた案内リンクを用意し、本文をJSなしでも読めるようにする。アプリの言語設定は変更しない。
+- サイトマップは紹介ページ7件のみを対象とする。アプリ入口・ダウンロードHTMLをrobots.txtで遮断しない。
+- robots.txt はホストルートにある場合にのみ有効。プロジェクト配下の robots.txt は設定例であり、このホストのクロール制御には作用しない。ホスト直下の別リポジトリを無断で作成・変更しない。ホストルートにrobots.txtがない場合も通常クロール可能。
+- Search ConsoleでURLプレフィックスプロパティ（https://nebrew.github.io/Element_Tree_Studio/）の所有権を確認し、sitemap.xmlを送信する。URL検査でインデックス状況を確認する。所有権確認用HTMLやmetaタグを追加する場合はGoogleが発行した値を使用する。
+- 新しい言語を追加する際は全ページのcanonical・hreflang・言語リンク、サイトマップを更新する。
+- 現状調査では公開トップページは200、ホストおよびプロジェクトのrobots.txt・sitemap.xmlは404、site:検索と名称検索で該当結果を確認できなかった。検索結果だけでは未登録と断定できない。Search Consoleの登録状況は未確認。
+- 外部SEOサービス・有料プランや計測タグは不要。検索順位・登録は保証されない。
+
+## 公式資料
+
+- https://developers.google.com/search/docs/specialty/international/localized-versions
+- https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- https://developers.google.com/crawling/docs/robots-txt/create-robots-txt
+- https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site
+
+## 検証結果
+
+- XMLの構文、7件の正規URL、各URLの8件の代替言語指定（x-defaultを含む）の一致を確認。
+- Chromiumで7言語×JavaScript有効・無効の表示、canonical、hreflang、OGP URL、静的言語リンクと3つの起動・取得リンクを確認。
+- 320・390・1280pxで横方向のはみ出しなし。モバイル版番号の自動表示を維持。言語切り替え、保存済み言語の案内、旧 ?lang=ja、アプリ側言語設定の保持を確認。
+- 本番配信、クローラーによる取得・登録、SNSの実際のカード表示、母語話者による翻訳校閲は未検証。

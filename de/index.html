@@ -3,16 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Element Tree Studio — Editor für phonologische Baumdiagramme</title>
-<meta name="description" content="Zeichnen Sie Elementbäume für die Precedence-free Phonology (PfP) im Browser. Verbinden Sie Elemente und exportieren Sie die Diagramme für Publikationen und Vorträge.">
-<link rel="alternate" hreflang="ja" href="../?lang=ja">
-<link rel="alternate" hreflang="en" href="../en/">
-<link rel="alternate" hreflang="fr" href="../fr/">
-<link rel="alternate" hreflang="it" href="../it/">
-<link rel="alternate" hreflang="pt" href="../pt/">
-<link rel="alternate" hreflang="de" href="../de/">
-<link rel="alternate" hreflang="hu" href="../hu/">
-<link rel="alternate" hreflang="x-default" href="../">
+<title>Element Tree Studio — Editor für phonologische Baumdiagramme und Elementtheorie</title>
+<meta name="description" content="Zeichnen Sie phonologische Baumdiagramme für die Elementtheorie, die Government Phonology und die Precedence-free Phonology (PfP). JSON-, PNG- und SVG-Export.">
 <script src="../site-language.js"></script>
 <meta name="theme-color" content="#0d161e">
 <style>
@@ -63,8 +55,32 @@ h1{text-wrap:balance}
 header nav{flex-wrap:wrap}
 .mobile a{white-space:normal}
 main,footer{overflow-wrap:anywhere}
+.language-links{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0;margin-top:6px;border-top:1px solid var(--line);font-size:14px}
+.language-links a[aria-current="page"]{color:var(--ink);text-decoration:none;font-weight:600}
+#preferredLanguage{font-size:14px}
 </style>
 <script defer src="../mobile-version.js"></script>
+<link rel="canonical" href="https://nebrew.github.io/Element_Tree_Studio/de/">
+<link rel="alternate" hreflang="ja" href="https://nebrew.github.io/Element_Tree_Studio/">
+<link rel="alternate" hreflang="en" href="https://nebrew.github.io/Element_Tree_Studio/en/">
+<link rel="alternate" hreflang="fr" href="https://nebrew.github.io/Element_Tree_Studio/fr/">
+<link rel="alternate" hreflang="it" href="https://nebrew.github.io/Element_Tree_Studio/it/">
+<link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/">
+<link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/">
+<link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/">
+<link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Element Tree Studio">
+<meta property="og:title" content="Element Tree Studio — Editor für phonologische Baumdiagramme und Elementtheorie">
+<meta property="og:description" content="Zeichnen Sie phonologische Baumdiagramme für die Elementtheorie, die Government Phonology und die Precedence-free Phonology (PfP). JSON-, PNG- und SVG-Export.">
+<meta property="og:url" content="https://nebrew.github.io/Element_Tree_Studio/de/">
+<meta property="og:image" content="https://nebrew.github.io/Element_Tree_Studio/pwa/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Element Tree Studio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../pwa/icon-192.png">
 </head>
 <body>
 <header><b><img src="../pwa/icon-192.png" width="32" height="32" alt="" style="border-radius:7px">Element Tree Studio</b>
@@ -74,7 +90,7 @@ main,footer{overflow-wrap:anywhere}
 <div>
 <div class="label">PHONOLOGIE &nbsp; / &nbsp; v1.64</div>
 <h1 lang="en">Element Tree Studio</h1>
-<p>Zeichnen Sie Elementbäume für die Precedence-free Phonology (PfP) im Browser. Verbinden Sie Elemente und exportieren Sie die Diagramme für Publikationen und Vorträge.</p>
+<p>Erstellen Sie phonologische Baumdiagramme für Forschung und Lehre in der Elementtheorie, der Government Phonology und der Precedence-free Phonology (PfP).</p>
 <p class="ui-note">Die Benutzeroberfläche beider Versionen ist nur auf Japanisch und Englisch verfügbar.</p>
 <div class="buttons"><a href="../editor/">Editor öffnen →</a><a href="../pwa/">Mobile Version</a><a href="../Element_Tree_Studio_v1_64.html" download>↓ HTML herunterladen</a></div>
 <p class="note">Öffnen Sie die heruntergeladene HTML-Datei im Browser, um offline zu arbeiten.</p>
@@ -98,6 +114,7 @@ main,footer{overflow-wrap:anywhere}
 <a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/LICENSE.md">Vollständige Lizenz</a> · © 2026 Daisuke SAKUMOTO<br>
 Anfragen zur kommerziellen Nutzung <span style="overflow-wrap:anywhere">sakumoto.daisuke.p60[at]kyoto-u.jp</span>
 </details>
+<nav class="language-links" aria-label="Sprache der Website"><a href="https://nebrew.github.io/Element_Tree_Studio/" hreflang="ja" lang="ja" data-site-language="ja">日本語</a><a href="https://nebrew.github.io/Element_Tree_Studio/en/" hreflang="en" lang="en" data-site-language="en">English</a><a href="https://nebrew.github.io/Element_Tree_Studio/fr/" hreflang="fr" lang="fr" data-site-language="fr">Français</a><a href="https://nebrew.github.io/Element_Tree_Studio/it/" hreflang="it" lang="it" data-site-language="it">Italiano</a><a href="https://nebrew.github.io/Element_Tree_Studio/pt/" hreflang="pt" lang="pt" data-site-language="pt">Português</a><a href="https://nebrew.github.io/Element_Tree_Studio/de/" hreflang="de" lang="de" data-site-language="de" aria-current="page">Deutsch</a><a href="https://nebrew.github.io/Element_Tree_Studio/hu/" hreflang="hu" lang="hu" data-site-language="hu">Magyar</a></nav>
 </main>
 <footer>Element Tree Studio · v1.64<nav><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/SHORTCUTS.md">Tastenkürzel (Japanisch)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/CHANGELOG.md">ETS Desktop · Versionsverlauf (Japanisch)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/pwa/CHANGELOG.md">ETS Mobile · Versionsverlauf (Japanisch)</a></nav></footer>
 </body></html>

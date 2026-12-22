@@ -1,18 +1,31 @@
 (() => {
  const codes=['ja','en','fr','it','pt','de','hu'];
+ const names=['日本語','English','Français','Italiano','Português','Deutsch','Magyar'];
  const key='ets.site.language';
  const current=document.documentElement.lang;
- if(current==='ja' && new URLSearchParams(location.search).get('lang')!=='ja'){
+ const href=code=>(current==='ja'?'./':'../')+(code==='ja'?'':code+'/');
+ const save=code=>{try{localStorage.setItem(key,code)}catch{}};
+ // Keep language URLs stable. No automatic redirects, including for crawlers.
+ document.addEventListener('DOMContentLoaded',()=>{
+  const link=document.getElementById('preferredLanguage');
+  if(!link)return;
   let lang;
   try{lang=localStorage.getItem(key)||localStorage.getItem('ets.ui.language')}catch{}
   if(!codes.includes(lang))lang=navigator.language.toLowerCase().split('-')[0];
   if(!codes.includes(lang))lang='en';
-  if(lang!=='ja')location.replace(lang+'/'+location.search+location.hash);
- }
+  if(lang!=='ja'){
+   link.href=href(lang);link.lang=lang;link.hreflang=lang;
+   link.textContent=names[codes.indexOf(lang)]+' →';link.hidden=false;
+   link.dataset.siteLanguage=lang;
+  }
+ });
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a[data-site-language]');
+  if(link&&codes.includes(link.dataset.siteLanguage))save(link.dataset.siteLanguage);
+ });
  document.addEventListener('change',e=>{
   if(e.target.id!=='siteLang'||!codes.includes(e.target.value))return;
-  const code=e.target.value;
-  try{localStorage.setItem(key,code)}catch{}
-  location.assign((current==='ja'?'./':'../')+(code==='ja'?'?lang=ja':code+'/')+location.hash);
+  const code=e.target.value;save(code);
+  location.assign(href(code)+location.hash);
  });
 })();
