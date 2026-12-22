@@ -1,6 +1,6 @@
 (() => {
- const codes=['ja','en','fr','it','pt','de','hu','yi'];
- const names=['日本語','English','Français','Italiano','Português','Deutsch','Magyar','ייִדיש'];
+ const codes=['ja','en','fr','it','pt','de','hu','yi','la'];
+ const names=['日本語','English','Français','Italiano','Português','Deutsch','Magyar','ייִדיש','Lingua Latina'];
  const key='ets.site.language';
  const current=document.documentElement.lang;
  const href=code=>(current==='ja'?'./':'../')+(code==='ja'?'':code+'/');

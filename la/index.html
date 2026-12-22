@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="la">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Element Tree Studio — Instrumentum ad arbores phonologicas delineandas</title>
+<meta name="description" content="Arbores elementorum delinea et muta. Opus forma JSON serva, diagrammata forma PNG vel SVG exporta.">
+<script src="../site-language.js"></script>
+<meta name="theme-color" content="#0d161e">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eff8f7;--green:#70dfc7;--line:#30434a}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#173639,transparent 62%),#0d161e;color-scheme:dark;min-height:100vh;color:var(--ink);font:16px/1.8 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,nav,.buttons{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header,footer{padding:22px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+b{display:flex;align-items:center;gap:10px}
+a{color:var(--green);text-underline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+.hero{text-align:center;padding:55px 0}.hero p{margin:auto}.buttons{justify-content:center}
+h1{font:normal clamp(60px,7.7vw,102px)/.96 Georgia,serif;letter-spacing:-.055em;margin:20px 0 28px}
+.label,small{font:600 12px/1.5 monospace;letter-spacing:.08em;color:var(--green)}
+p{max-width:30em;margin:12px 0}
+.buttons{margin:30px 0 14px;gap:12px}
+.buttons a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--green);border-radius:6px;padding:12px 20px}
+.buttons a:first-child{color:#092420;background:var(--green)}
+.buttons a:hover{background:#173d37;color:white}
+section,footer{border-top:1px solid var(--line)}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:36px 0}
+h2{font-size:19px;margin:8px 0}
+section p,footer,.note{font-size:14px;color:#b2c7ca}
+kbd{font:13px monospace;background:#203139;padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+@media(max-width:840px){section{grid-template-columns:1fr;gap:28px}header,nav{gap:12px}header{font-size:13px}}
+.language{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.language:hover{background:#203139}
+kbd{white-space:nowrap}
+.hero p{text-wrap:balance}
+
+h1{text-wrap:balance}
+.mobile{display:flex;align-items:center;gap:24px;padding:22px 26px;margin:0 0 36px;border:1px solid #365659;border-radius:16px;background:linear-gradient(110deg,#152d31,#111f2b)}
+.mobile img{border-radius:16px}
+.mobile p{margin:0;max-width:52em;color:#bed2d5;font-size:14px}
+.mobile h2{margin:0 0 5px}
+.mobile a{margin-left:auto;white-space:nowrap;font-weight:600}
+@media(max-width:640px){
+ .hero{padding:34px 0}h1{font-size:clamp(42px,12vw,60px)}
+ .mobile{display:block;padding:18px}.mobile img{float:left;margin:0 14px 8px 0;width:46px;height:46px}
+ .mobile a{display:inline-block;margin-top:12px}
+ .buttons a{padding:10px;font-size:14px}nav{flex-wrap:wrap}
+}
+.hero .ui-note{font-size:14px;color:var(--green);margin-top:18px;max-width:48em}
+#siteLang{color:var(--ink);background:#14262f;border:0;font:inherit;padding:6px;cursor:pointer}
+header nav{flex-wrap:wrap}
+.mobile a{white-space:normal}
+main,footer{overflow-wrap:anywhere}
+.language-links{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0;margin-top:6px;border-top:1px solid var(--line);font-size:14px}
+.language-links a[aria-current="page"]{color:var(--ink);text-decoration:none;font-weight:600}
+#preferredLanguage{font-size:14px}
+</style>
+<script defer src="../mobile-version.js"></script>
+<link rel="canonical" href="https://nebrew.github.io/Element_Tree_Studio/la/">
+<link rel="alternate" hreflang="ja" href="https://nebrew.github.io/Element_Tree_Studio/">
+<link rel="alternate" hreflang="en" href="https://nebrew.github.io/Element_Tree_Studio/en/">
+<link rel="alternate" hreflang="fr" href="https://nebrew.github.io/Element_Tree_Studio/fr/">
+<link rel="alternate" hreflang="it" href="https://nebrew.github.io/Element_Tree_Studio/it/">
+<link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/">
+<link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/">
+<link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/">
+<link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/">
+<link rel="alternate" hreflang="la" href="https://nebrew.github.io/Element_Tree_Studio/la/">
+<link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Element Tree Studio">
+<meta property="og:title" content="Element Tree Studio — Instrumentum ad arbores phonologicas delineandas">
+<meta property="og:description" content="Arbores elementorum delinea et muta. Opus forma JSON serva, diagrammata forma PNG vel SVG exporta.">
+<meta property="og:url" content="https://nebrew.github.io/Element_Tree_Studio/la/">
+<meta property="og:image" content="https://nebrew.github.io/Element_Tree_Studio/pwa/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Element Tree Studio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../pwa/icon-192.png">
+</head>
+<body>
+<header><b><img src="../pwa/icon-192.png" width="32" height="32" alt="" style="border-radius:7px">Element Tree Studio</b>
+<nav><a href="#guide">Prima initia</a><a href="https://github.com/Nebrew/Element_Tree_Studio">GitHub ↗</a><label class="language">🌐 <select id="siteLang" aria-label="Lingua situs"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="de" value="de">Deutsch</option><option lang="hu" value="hu">Magyar</option><option lang="yi" dir="rtl" value="yi">ייִדיש</option><option lang="la" value="la" selected>Lingua Latina</option></select></label></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="label">PHONOLOGIA &nbsp; / &nbsp; v1.64</div>
+<h1 lang="en">Element Tree Studio</h1>
+<p>Arbores elementorum delinea et muta secundum theoriam elementorum (<span lang="en">Element Theory</span>), <span lang="en">Government Phonology</span> vel <span lang="en">Precedence-free Phonology (PfP)</span>. Diagrammata forma PNG vel SVG exporta. Ut opus continues, fasciculum JSON aperi.</p>
+<p class="ui-note">Utroque instrumento linguis Iaponica et Anglica tantum uti potes.</p>
+<div class="buttons"><a href="../editor/">Aperi instrumentum →</a><a href="../pwa/">Aperi versionem mobilem</a><a href="../Element_Tree_Studio_v1_64.html" download>↓ Deprome fasciculum HTML</a></div>
+<p class="note">Ut sine interreti opereris, fasciculum HTML quem deprompsisti in navigatro aperi.</p>
+</div>
+
+</div>
+<div class="mobile">
+<img src="../pwa/icon-192.png" width="72" height="72" alt="">
+<div><h2>ETS Mobile <small id="mobile-version"></small></h2>
+<p>Elementa e serie fixa instrumentorum adde. Duos digitos diduc ut imaginem amplifices, admove ut minuas. Si iPhone uteris, in Safari elige <span lang="en">Share → Add to Home Screen</span>. Primum instrumentum aperi dum interreti conexus es et exspecta donec <span lang="en">“Offline ready”</span> appareat. Ut diagrammata ab altero instrumento ad alterum transferas, fasciculo JSON utere.</p></div>
+<a href="../pwa/">Experire versionem mobilem →</a>
+</div>
+<section id="guide" aria-label="Prima initia">
+<div><small>01 / IN COMPUTATRO · DELINEA</small><h2>Adde elementa</h2><p>Elige |A| in tabula sinistra aut preme <kbd>Shift + A</kbd> ut illud areae delineandi addas. Aperi exercitationem ut discas elementa inter se coniungere.</p></div>
+<div><small>02 / SERVA</small><h2>Serva opus tuum</h2><p>Preme <kbd>Shift + J</kbd> ut opus in fasciculo JSON serves. Ut opus continues, fasciculum vel in situ interretiali vel in instrumento deprompto aperi.</p></div>
+<div><small>03 / EXPORTA</small><h2>Exporta diagramma</h2><p>Preme <kbd>Shift + P</kbd> pro forma PNG aut <kbd>Shift + X</kbd> pro forma SVG. Si Word uteris, in parte <span lang="en">Image export</span> textum SVG in lineamenta convertere potes.</p></div>
+</section>
+<details style="padding:16px 0;border-top:1px solid var(--line);font-size:14px">
+<summary style="cursor:pointer;color:var(--green)">Licentia et inscriptio electronica · RTSL-1.0</summary>
+<p style="max-width:68em">Licet tibi instrumento ad opera mercede facienda uti et diagrammata tua vendere. Ut programma vendas aut pecuniam pro accessu exigas, prius veniam auctoris scripto impetrare debes. Versiones mutatas iisdem condicionibus distribue.</p>
+<a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/LICENSE.md">Licentia integra</a> · © 2026 Daisuke SAKUMOTO<br>
+De licentia ad usum commercialem scribe ad: <span style="overflow-wrap:anywhere">sakumoto.daisuke.p60[at]kyoto-u.jp</span>
+</details>
+<nav class="language-links" aria-label="Lingua situs"><a href="../" hreflang="ja" lang="ja" data-site-language="ja">日本語</a><a href="../en/" hreflang="en" lang="en" data-site-language="en">English</a><a href="../fr/" hreflang="fr" lang="fr" data-site-language="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-site-language="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-site-language="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-site-language="de">Deutsch</a><a href="../hu/" hreflang="hu" lang="hu" data-site-language="hu">Magyar</a><a href="../yi/" hreflang="yi" lang="yi" dir="rtl" data-site-language="yi">ייִדיש</a><a href="../la/" hreflang="la" lang="la" data-site-language="la" aria-current="page">Lingua Latina</a></nav>
+</main>
+<footer>Element Tree Studio · v1.64<nav><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/SHORTCUTS.md">Compendia clavium (Iaponice)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/CHANGELOG.md">ETS Desktop · Index mutationum (Iaponice)</a><a href="https://github.com/Nebrew/Element_Tree_Studio/blob/main/pwa/CHANGELOG.md">ETS Mobile · Index mutationum (Iaponice)</a><a href="../sitemap.xml">Tabula situs (XML)</a></nav></footer>
+</body></html>
