@@ -16,7 +16,7 @@ dialog button{background:#147d80}
 </style>
 <nav><b>ETS</b><span id="status" role="status">…</span><button id="view">PC</button><button id="help">?</button></nav>
 <iframe title="Element Tree Studio"></iframe>
-<dialog><h2>ETS Mobile v1.1.1</h2><small>Element Tree Studio v1.64</small><p></p><form method="dialog"><button>OK</button></form></dialog>
+<dialog><h2>ETS Mobile v1.1.2</h2><small>Element Tree Studio v1.64</small><p></p><form method="dialog"><button>OK</button></form></dialog>
 <script>
 const ja=navigator.language.startsWith('ja');
 document.documentElement.lang=ja?'ja':'en';
@@ -25,8 +25,8 @@ const help=document.querySelector('#help');
 help.textContent=ja?'使い方':'Help';
 help.onclick=()=>document.querySelector('dialog').showModal();
 document.querySelector('dialog p').textContent=ja?
-'モバイル表示では同じ記号を素早く2回押すと上下2段を作成。複数で複数選択、ノードをダブルタップして編集、2本指で拡大縮小。PCボタンで従来の表示に戻せます。iPhoneではSafariの共有から「ホーム画面に追加」を選択。追加したアイコンから通信できる状態で一度開き、オフライン準備完了を確認してください。自動保存は通常版と別です。図の移動やバックアップにはJSONを使ってください。更新時は保存後にPWAの全画面を閉じて開き直してください。':
-'Tap an element button twice quickly to project it. In Mobile view use Multi for multiple selection, double tap a node to edit or pinch to zoom. PC restores the original layout. On iPhone choose Share → Add to Home Screen in Safari. Launch once online from the icon and wait for Offline ready. Autosave is separate from the regular editor. Use JSON for transfers and backups. To update, save and close all PWA windows, then reopen.';
+'モバイル表示では同じ記号を素早く2回押すと上下2段を作成。「複数」ではタップで選択・解除、選択済みのノードをドラッグするとまとめて移動できます。ノードをダブルタップして編集、2本指で拡大縮小。PCボタンで従来の表示に戻せます。iPhoneではSafariの共有から「ホーム画面に追加」を選択。追加したアイコンから通信できる状態で一度開き、オフライン準備完了を確認してください。自動保存は通常版と別です。図の移動やバックアップにはJSONを使ってください。更新時は保存後にPWAの全画面を閉じて開き直してください。':
+'Tap an element button twice quickly to project it. In Multi mode, tap to toggle selection or drag a selected node to move the group. Double tap a node to edit or pinch to zoom. PC restores the original layout. On iPhone choose Share → Add to Home Screen in Safari. Launch once online from the icon and wait for Offline ready. Autosave is separate from the regular editor. Use JSON for transfers and backups. To update, save and close all PWA windows, then reopen.';
 async function boot(){
  const response=await fetch('../Element_Tree_Studio_v1_64.html');
  const html=await response.text();
