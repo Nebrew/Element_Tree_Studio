@@ -1,0 +1,5 @@
+# Project-site copy only. Crawlers read robots.txt at the host root.
+# For https://nebrew.github.io/, the effective file is /robots.txt.
+User-agent: *
+Allow: /
+Sitemap: https://nebrew.github.io/Element_Tree_Studio/sitemap.xml

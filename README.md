@@ -1,5 +1,7 @@
 # Element Tree Studio
 
+[Official website / 公式サイト](https://nebrew.github.io/Element_Tree_Studio/) · [SEO and multilingual site maintenance](SEO.md)
+
 A standalone, offline-capable tool for creating and editing phonological element trees, designed primarily for Precedence-free Phonology (PfP).
 
 ## 利用方法
