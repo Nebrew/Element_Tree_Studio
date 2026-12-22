@@ -9,6 +9,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
   <url>
@@ -20,6 +21,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
   <url>
@@ -31,6 +33,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
   <url>
@@ -42,6 +45,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
   <url>
@@ -53,6 +57,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
   <url>
@@ -64,6 +69,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
   <url>
@@ -75,6 +81,19 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
+  </url>
+  <url>
+    <loc>https://nebrew.github.io/Element_Tree_Studio/yi/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nebrew.github.io/Element_Tree_Studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nebrew.github.io/Element_Tree_Studio/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nebrew.github.io/Element_Tree_Studio/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://nebrew.github.io/Element_Tree_Studio/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://nebrew.github.io/Element_Tree_Studio/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nebrew.github.io/Element_Tree_Studio/de/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://nebrew.github.io/Element_Tree_Studio/hu/"/>
+    <xhtml:link rel="alternate" hreflang="yi" href="https://nebrew.github.io/Element_Tree_Studio/yi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nebrew.github.io/Element_Tree_Studio/"/>
   </url>
 </urlset>

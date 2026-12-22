@@ -1,6 +1,6 @@
 (() => {
- const codes=['ja','en','fr','it','pt','de','hu'];
- const names=['日本語','English','Français','Italiano','Português','Deutsch','Magyar'];
+ const codes=['ja','en','fr','it','pt','de','hu','yi'];
+ const names=['日本語','English','Français','Italiano','Português','Deutsch','Magyar','ייִדיש'];
  const key='ets.site.language';
  const current=document.documentElement.lang;
  const href=code=>(current==='ja'?'./':'../')+(code==='ja'?'':code+'/');
@@ -17,7 +17,8 @@
   if(!codes.includes(lang))lang='en';
   if(lang!=='ja'){
    link.href=href(lang);link.lang=lang;link.hreflang=lang;
-   link.textContent=names[codes.indexOf(lang)]+' →';link.hidden=false;
+   link.dir=lang==='yi'?'rtl':'ltr';
+   link.textContent=names[codes.indexOf(lang)]+(lang==='yi'?' ←':' →');link.hidden=false;
    link.dataset.siteLanguage=lang;
   }
  }
