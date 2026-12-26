@@ -6,7 +6,7 @@ Daisuke SAKUMOTO releases the original code and interface assets of Element Tree
 
 本条件の適用対象は Element Tree Studio v1.64 の独自コードと画面構成用の素材です。旧版は対象外です。第三者の構成要素には各ライセンスが適用されます。
 
-Commercial licensing inquiries / 商用利用の許諾窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
+Contact / 問い合わせ窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
 
 ## English — authoritative terms
 

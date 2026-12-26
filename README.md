@@ -28,4 +28,4 @@ You may use the editor for paid work and sell your diagrams. Selling the softwar
 
 業務での作図や成果物の販売は自由です。アプリ自体の販売・有料提供などには事前の書面許諾が必要です。改変版の配布・公開には同じ条件が適用されます。 第三者ライセンス全文はHTML内に収録しています。
 
-Commercial licensing inquiries / 商用利用の許諾窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
+Contact / 問い合わせ窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
