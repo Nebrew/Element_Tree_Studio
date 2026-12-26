@@ -1,14 +1,19 @@
 # 更新履歴
 
-## v1.70
+## v1.71　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_71.html)
+- タイトル・JSON保存・JSONを開く・図に結合を固定。設定とメモだけスクロール。
+- ページを選んで標準フォント・中央基準・主要部・縦棒・間隔をコピー。個別フォントと間隔は既定で維持。
+- スタイルプリセットをブラウザ内に保存。PC版とモバイル版の更新履歴に各版のWebリンクを追加。
+
+## v1.70　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_70.html)
 - 複数ページを一つのJSONに保存。複製、並べ替え、個別履歴、削除復元、表示同期に対応。
 - 旧形式の読み込み・単独書き出し、同一座標ペースト、PNG/SVGの一括出力を追加。
 - PC版の公式リンクを更新。モバイル版は従来どおりv1.64を使用。
 
-## v1.64
+## v1.64　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_64.html)
 - ヘッダーで日本語と英語を切り替え。チュートリアル、IPA入力、ヘルプ、ショートカット検索、通知を含む。
 - 表示言語は端末に記憶。JSON形式はv20のまま。従来の単一HTMLとオフライン動作を維持。
 - 公式ページの起動・保存先を更新。旧版v1.63.3も保持。
 
-## v1.63.3
+## v1.63.3　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_63_3.html)
 GitHub移行基準版。原本とGit blob SHA一致（b5b090f81c13c1723a9d25eb7439f6ea0c166f27）。過去版との差分は未調査。アプリ機能変更なし。
