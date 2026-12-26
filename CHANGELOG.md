@@ -1,5 +1,10 @@
 # 更新履歴
 
+## v1.72　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_72.html)
+- 選択パネルの「位置を固定」スイッチ、右クリック、Fキーでノードの位置を固定・解除。複数選択とJSON保存に対応。
+- 鍵マークは作図中のみ表示。「基本設定・ファイル」で非表示にできます。
+- ノードの右クリックからラベル編集、コピー、複製、削除にも対応。
+
 ## v1.71　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_71.html)
 - タイトル・JSON保存・JSONを開く・図に結合を固定。設定とメモだけスクロール。
 - ページを選んで標準フォント・中央基準・主要部・縦棒・間隔をコピー。個別フォントと間隔は既定で維持。
