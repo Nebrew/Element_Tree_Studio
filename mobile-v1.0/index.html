@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#147d80">
+<title>Element Tree Studio</title>
+<style>
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font:13px system-ui;background:#103e42;color:white}
+nav{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;gap:6px}
+button{background:transparent;border:1px solid #8cbcbc;color:white;border-radius:6px;padding:6px 10px;white-space:nowrap}
+iframe{border:none;flex:1;width:100%;min-height:0;background:white}
+dialog{max-width:min(85vw,420px);border:0;border-radius:14px;line-height:1.8}
+dialog button{background:#147d80}
+</style>
+<nav><b>ETS</b><span id="status" role="status">…</span><button id="help">?</button></nav>
+<iframe title="Element Tree Studio"></iframe>
+<dialog><h2>Element Tree Studio</h2><p></p><form method="dialog"><button>OK</button></form></dialog>
+<script>
+const ja=navigator.language.startsWith('ja');
+document.documentElement.lang=ja?'ja':'en';
+const say=(jp,en)=>document.querySelector('#status').textContent=ja?jp:en;
+const help=document.querySelector('#help');
+help.textContent=ja?'使い方':'Help';
+help.onclick=()=>document.querySelector('dialog').showModal();
+document.querySelector('dialog p').textContent=ja?
+'iPhoneではSafariの共有から「ホーム画面に追加」を選択。追加したアイコンから通信できる状態で一度開き、オフライン準備完了を確認してください。自動保存は通常版と別です。図の移動やバックアップにはJSONを使ってください。更新時は保存後にPWAの全画面を閉じて開き直してください。':
+'On iPhone choose Share → Add to Home Screen in Safari. Launch once online from the icon and wait for Offline ready. Autosave is separate from the regular editor. Use JSON for transfers and backups. To update, save and close all PWA windows, then reopen.';
+async function boot(){
+ const response=await fetch('../Element_Tree_Studio_v1_64.html');
+ const html=await response.text();
+ const key="KEY='element-tree-studio-v1'";
+ if(!response.ok||!html.includes(key))throw Error('Invalid editor');
+ const frame=document.querySelector('iframe');
+ frame.onload=()=>frame.contentWindow.focus();
+ frame.srcdoc=html.replace(key,"KEY='ets-archive-1.0'");
+ document.querySelector('dialog p').textContent=ja?'旧版のWebエディタです。作業はJSONで保存してください。オフライン利用には現行版をご利用ください。':'Archived web editor. Save your work as JSON. Use the current version for offline access.';
+ say('旧版 v1.0 · オンライン専用','Archive v1.0 · Online only');
+}
+boot().catch(()=>say('接続して再読み込みしてください','Reconnect and reload'));
+</script></html>
