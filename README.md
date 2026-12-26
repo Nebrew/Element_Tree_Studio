@@ -5,7 +5,12 @@
 A standalone, offline-capable tool for creating and editing phonological element trees, designed primarily for Precedence-free Phonology (PfP).
 
 ## 利用方法
-[Element_Tree_Studio_v1_64.html](Element_Tree_Studio_v1_64.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
+[Element_Tree_Studio_v1_70.html](Element_Tree_Studio_v1_70.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
+
+## Pages / ページ
+キャンバス下の＋で新規ページ、⧉で複製。ページ一覧で派生段階をまとめて画像にできます。Shift+Jで全体を保存。v1.64やモバイル版に渡す図はタブを右クリックして「単独JSONを保存」を選択してください。
+
+Use + to add a page and ⧉ to duplicate it. Open Pages to export a sequence. Shift+J saves the entire project. Right-click a tab to save a single diagram compatible with [v1.64](Element_Tree_Studio_v1_64.html). The mobile edition remains separate.
 
 ## Language / 言語
 Use the 🌐 menu next to Dark mode to switch between English and Japanese without reloading. The initial language follows the browser (Japanese for ja, English otherwise). Your choice is stored locally when available. It is independent of diagram JSON.
@@ -21,7 +26,7 @@ Use the 🌐 menu next to Dark mode to switch between English and Japanese witho
 
 ## License / 配布ライセンス
 
-Element Tree Studio v1.64 · © 2026 Daisuke SAKUMOTO  
+Element Tree Studio v1.70 · © 2026 Daisuke SAKUMOTO  
 [Research Tool Sharing License 1.0 (RTSL-1.0)](LICENSE.md)
 
 You may use the editor for paid work and sell your diagrams. Selling the software or charging for access requires prior written permission. Share modified versions under the same terms. Third-party notices are included in the standalone HTML.
