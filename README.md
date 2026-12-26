@@ -5,7 +5,11 @@
 A standalone, offline-capable tool for creating and editing phonological element trees, designed primarily for Precedence-free Phonology (PfP).
 
 ## 利用方法
-[Element_Tree_Studio_v1_71.html](Element_Tree_Studio_v1_71.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
+[Element_Tree_Studio_v1_72.html](Element_Tree_Studio_v1_72.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
+
+## Position lock / 位置を固定
+ノードを選択して F、右クリック、または「位置を固定」スイッチで切り替えます。混在時に F を押すとすべて固定します。
+Select nodes and press F, right-click, or use Lock position. F locks the entire selection when mixed.
 
 ## Styles / スタイル
 「基本設定・ファイル」で図の標準フォントなどを設定し、選択したページに適用できます。プリセットはブラウザ内に保存されます。
@@ -30,7 +34,7 @@ Use the 🌐 menu next to Dark mode to switch between English and Japanese witho
 
 ## License / 配布ライセンス
 
-Element Tree Studio v1.71 · © 2026 Daisuke SAKUMOTO  
+Element Tree Studio v1.72 · © 2026 Daisuke SAKUMOTO  
 [Research Tool Sharing License 1.0 (RTSL-1.0)](LICENSE.md)
 
 You may use the editor for paid work and sell your diagrams. Selling the software or charging for access requires prior written permission. Share modified versions under the same terms. Third-party notices are included in the standalone HTML.
