@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.74　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_74.html)
+- IPA入力の補助記号・結合記号を拡大。母音、子音、パネルの高さは維持。
+- 「このアプリについて」を5タブに整理。作者紹介の下に公式サイトとGitHubへのリンクを追加。
+
 ## v1.73　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_73.html)
 - IPA入力の全142キーにカーソルを合わせると記号名を表示。日本語では英語名を併記。
 - 操作ボタン・スイッチ・ノードの右クリックメニューに対応するショートカットを表示。画面配置とキー割り当ては変更なし。
