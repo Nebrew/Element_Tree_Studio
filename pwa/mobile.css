@@ -43,3 +43,30 @@ html:not(.etsPhone) .mHistory{display:none}
 html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
 .etsPhone .work .bar :is(#fit,.mRedraw){flex:0 0 auto;padding-inline:6px}
 .etsPhone .work .bar .mRedraw{color:var(--accent);background:var(--wash);border-color:var(--accent)}
+.etsPhone #pageBar{gap:3px}
+.etsPhone #pageBar button{min-height:38px;min-width:36px;padding:3px 6px}
+.etsPhone #pageBar .pageStrip button{max-width:135px;min-width:0}
+.etsPhone #pageDialog{max-width:96vw;max-height:90vh;overflow:auto}
+.etsPhone #pageDialog .pRow{flex-wrap:wrap}
+.etsPhone #ipaKeys button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.etsPhone #ipaPanel .ipaSplitLayout{grid-template-columns:1fr;height:auto;gap:4px}
+.etsPhone #ipaPanel .ipaComposerPane{border:0;padding:0}
+.etsPhone #ipaPanel #ipaInput{font-size:16px;height:64px}
+.etsPhone #ipaPanel .ipaKeyboardPane>.ipaCategories{flex-wrap:wrap}
+.etsPhone #ipaPanel .ipaKeyboardPane>.ipaCategories button{font-size:12px;min-height:36px}
+.etsPhone #ipaPanel .ipaKeyboardPane>#ipaKeys{flex:none;overflow:visible}
+.etsPhone #ipaPanel .ipaKeyboardPane>#ipaKeys button{min-height:40px;min-width:39px}
+.etsPhone body #toast{z-index:40;max-width:92vw;white-space:normal;overflow-wrap:anywhere;bottom:auto;top:48px}
+.etsPhone #pageBar button{touch-action:manipulation}
+.etsPhone .mOpen #selectionPanel .selectionHeading{flex-wrap:wrap}
+.etsPhone .mOpen #filePanel :is(#save,#load,#append){min-height:36px}
+@media(max-width:360px){
+ .etsPhone #pageBar>button:nth-child(2),.etsPhone #pageBar>.pageStrip+button{display:none}
+ .etsPhone #mDock>div{gap:2px}
+ .etsPhone #mDock button{font-size:12px}
+}
+.etsPhone .work .bar #resetView{flex:0 0 auto;padding-inline:5px}
+@media(max-width:360px){
+ .etsPhone .work .bar button{font-size:12px}
+ .etsPhone .work .bar :is(#fit,.mRedraw){padding-inline:3px}
+}

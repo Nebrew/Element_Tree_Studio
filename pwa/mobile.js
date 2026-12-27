@@ -1,4 +1,4 @@
-// Adapter for the shared v1.64 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.77 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -27,7 +27,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.1.2</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.2</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -94,6 +94,34 @@
   $(id).addEventListener('click',()=>{if(mobile)open()});
  }
  const touches=new Map();
+ dialog.addEventListener('toggle',()=>{
+  const help=$('pagesHelp');
+  if(mobile&&dialog.open&&help)help.textContent=lang('＋で新規作成、⧉で複製。各ページの⋯から移動や単独保存ができます。チェックしたページをまとめて出力できます。','Tap + to add, ⧉ to duplicate, or ⋯ to move or save one page. Check pages for batch export.');
+ });
+ // A hold shows the localized name without inserting the symbol.
+ const ipa=$('ipaKeys');
+ let press,handled;
+ const cancelPress=()=>{clearTimeout(press?.timer);press=null};
+ ipa.addEventListener('pointerdown',e=>{
+  cancelPress();handled=null;
+  const key=e.target.closest('button');
+  if(!mobile||!key||e.button!==0)return;
+  press={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
+   handled=key;notify(key.textContent+'  '+key.title);
+  },500)};
+ });
+ ipa.addEventListener('pointermove',e=>{
+  if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)cancelPress();
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,cancelPress,true);
+ ipa.addEventListener('contextmenu',e=>{if(mobile)e.preventDefault()});
+ ipa.addEventListener('click',e=>{
+  if(handled===e.target&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+  handled=null;
+ },true);
+ svg.addEventListener('contextmenu',e=>{
+  if(mobile&&e.pointerType!=='mouse'){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
  let pendingDeselect=null;
  let pinching=false,distance=0;
  function span(){const [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)}
