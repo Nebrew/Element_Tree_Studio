@@ -1,5 +1,11 @@
 # 更新履歴
 
+## v1.76　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_76.html)
+- IPA補助記号をゴールド、結合記号をローズピンクに統一。領域の色設定を折りたたみ式に変更。
+- 表示と間隔の設定を基本設定へ移動。画像出力設定を整理し、SVG詳細を折りたたみ式に変更。
+- チュートリアル全5段階で操作対象と該当する説明を強調。動きを減らす設定に対応。
+- v1.75予定分を本版に同梱。
+
 ## v1.74　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_74.html)
 - IPA入力の補助記号・結合記号を拡大。母音、子音、パネルの高さは維持。
 - 「このアプリについて」を5タブに整理。作者紹介の下に公式サイトとGitHubへのリンクを追加。
