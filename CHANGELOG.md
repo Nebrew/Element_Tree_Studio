@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.77　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_77.html)
+- ラベル全体の書式に「ぼかし」と強さの調整を追加。右クリック、複数選択、JSON保存・読み込み、PNG・SVG出力に対応。
+- チュートリアル起動直後や「次へ」「前へ」を押した直後にも作図用ショートカットが使えるように修正。
+
 ## v1.76.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_76_1.html)
 - チュートリアルのボタンの強調枠を内側に収め、タブでの見切れや枠の重なりを改善。
 - 各手順の達成を緑のチェックで示し、必要な操作が済むと「次へ」「完了」を強調。未完了でも次へ進めます。
