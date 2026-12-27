@@ -1,3 +1,8 @@
+# PC v1.78
+
+- Python + Playwright Chromium で `python tests/updates.py` を実行。ローカル版とWeb版で通信を模擬し、起動・概要表示時の自動確認なし、同版・旧版・新版、通信失敗・不正な応答、再試行、日英表示、図の保持、ダウンロードを検証。
+- `python tests/maintenance.py` でv1.77.1からの復元、編集、画像出力の回帰確認。Windows版Edge・Safari実機は未検証。
+
 # PC v1.77.1
 
 Linux Chromium で実施。再実行用の [tests/maintenance.py](tests/maintenance.py) は Python 3 と Playwright が必要。Chromiumをインストールしてリポジトリ直下で `python tests/maintenance.py` を実行する。任意のブラウザ実行ファイルは環境変数 ETS_BROWSER、DejaVuSans.ttf は ETS_FONT で指定可能。フォントがないときはパス化のみスキップ。ローカルHTTPと一時プロファイルを使用。
