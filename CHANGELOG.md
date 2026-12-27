@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.73　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_73.html)
+- IPA入力の全142キーにカーソルを合わせると記号名を表示。日本語では英語名を併記。
+- 操作ボタン・スイッチ・ノードの右クリックメニューに対応するショートカットを表示。画面配置とキー割り当ては変更なし。
+
 ## v1.72　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_72.html)
 - 選択パネルの「位置を固定」スイッチ、右クリック、Fキーでノードの位置を固定・解除。複数選択とJSON保存に対応。
 - 鍵マークは作図中のみ表示。「基本設定・ファイル」で非表示にできます。
