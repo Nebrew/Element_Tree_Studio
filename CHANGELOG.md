@@ -1,5 +1,10 @@
 # 更新履歴
 
+## v1.76.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_76_1.html)
+- チュートリアルのボタンの強調枠を内側に収め、タブでの見切れや枠の重なりを改善。
+- 各手順の達成を緑のチェックで示し、必要な操作が済むと「次へ」「完了」を強調。未完了でも次へ進めます。
+- ステップ3ではノードの編集も判定。ステップ5ではJSON保存後の複製や画像出力を任意に変更。
+
 ## v1.76　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_76.html)
 - IPA補助記号をゴールド、結合記号をローズピンクに統一。領域の色設定を折りたたみ式に変更。
 - 表示と間隔の設定を基本設定へ移動。画像出力設定を整理し、SVG詳細を折りたたみ式に変更。
