@@ -27,13 +27,33 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.2</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.2.1</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
   handle.onpointerup=e=>{if(e.clientY-start>42||e.target===handle)open()};
  }
  const bar=document.querySelector('.bar');
+ const handle=header.querySelector('.mHandle');
+ new ResizeObserver(()=>header.style.setProperty('--mobile-handle',handle.offsetHeight+'px')).observe(handle);
+ const settings=header.querySelector('.settingsTabs');
+ function startOfTab(){
+  if(!mobile||current!=='files')return;
+  header.scrollTop=settings.parentElement.offsetTop-handle.offsetHeight;
+ }
+ settings.addEventListener('click',()=>requestAnimationFrame(startOfTab));
+ settings.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key))startOfTab();
+ });
+ // Drop the long license disclosure and its previous scroll position on exit.
+ const help=$('helpDialog');
+ new MutationObserver(()=>{
+  if(!mobile)return;
+  for(const panel of help.querySelectorAll('[role=tabpanel]')){
+   if(panel.hidden)panel.querySelectorAll('details[open]').forEach(d=>d.open=false);
+   else panel.scrollTop=0;
+  }
+ }).observe(help,{subtree:true,attributes:true,attributeFilter:['hidden']});
  for(const [id,title] of [['undo','↶'],['redo','↷']]){
   const b=button(bar,title,()=>$(id).click());b.className='mHistory';b.style.order='-1';
   b.setAttribute('aria-label',id);

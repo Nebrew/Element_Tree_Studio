@@ -70,3 +70,34 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
  .etsPhone .work .bar button{font-size:12px}
  .etsPhone .work .bar :is(#fit,.mRedraw){padding-inline:3px}
 }
+
+/* One scroll owner for the entire settings drawer. */
+.etsPhone header.mOpen .settingsStack,
+.etsPhone header.mOpen .settingsTabContent,
+.etsPhone header.mOpen #styleScroll,
+.etsPhone header.mOpen #ipaPanel,
+.etsPhone header.mOpen #filePanel,
+.etsPhone header.mOpen #pngPanel{
+ flex:none;height:auto!important;max-height:none!important;
+ overflow:visible!important;overscroll-behavior:auto;
+}
+.etsPhone header.mOpen .settingsTabs{
+ position:sticky;top:var(--mobile-handle);z-index:3;background:var(--panel)
+}
+.etsPhone header.mOpen .settingsTabContent{padding-bottom:10px}
+/* Keep the active help article in its own clipped scroll area. */
+.etsPhone #helpDialog[open]{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+ grid-template-columns:minmax(0,1fr);isolation:isolate;
+}
+.etsPhone #helpDialog>[role=tabpanel][hidden]{display:none!important}
+.etsPhone #helpDialog>[role=tabpanel]:not([hidden]){
+ min-width:0;overflow:auto;contain:paint;background:var(--panel);
+}
+.etsPhone #helpDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.etsPhone #helpDialog :is(#helpTabs,.helpFoot){background:var(--panel);z-index:1}
+@media(max-height:430px){
+ .etsPhone #helpTabs{flex-wrap:nowrap;overflow-x:auto}
+ .etsPhone #helpTabs button{flex:none}
+}
+.etsPhone header.mOpen{overflow-anchor:none}
