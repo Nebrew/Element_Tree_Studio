@@ -1,3 +1,6 @@
+# PC v1.81
+Linux Chromium で tests/ipa_history.py を実行。1024・1366・1920pxで旧版と表示寸法を比較し、履歴の上限・重複排除・結合記号・再読込・ピン留め・消去・日英切替を確認。Edge・Safari 実機は未検証。
+
 # PC v1.80.1
 Linux Chromium で tests/comparison.py を実行。位置比較の切替、段変更、左右開閉と動きを減らす設定、PNG・SVGの説明を確認。Edge・Safari 実機は未検証。
 
