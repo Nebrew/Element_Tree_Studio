@@ -8,10 +8,12 @@ A standalone, offline-capable tool for creating and editing phonological element
 
 ## 左右反転とページ比較
 
+Hで左右反転、Oで前ページの透過表示、Iで前ページとの差分表示を操作できます。ページを複製してから編集すると変更箇所を比較できます。キャンバス上部の両端の矢印から左右パネルを開閉できます。
+
 複数ノードを選んで右クリックし「左右反転」を選択。2ページ目以降はキャンバス下の「前ページを透過表示」で直前の図と重ねて比較できます。透過表示は画像に出力されません。
 
 ## 利用方法
-[Element_Tree_Studio_v1_79.html](Element_Tree_Studio_v1_79.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
+[Element_Tree_Studio_v1_80.html](Element_Tree_Studio_v1_80.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
 
 ## Position lock / 位置を固定
 ノードを選択して F、右クリック、または「位置を固定」スイッチで切り替えます。混在時に F を押すとすべて固定します。
@@ -40,7 +42,7 @@ Use the 🌐 menu next to Dark mode to switch between English and Japanese witho
 
 ## License / 配布ライセンス
 
-Element Tree Studio v1.79 · © 2026 Daisuke SAKUMOTO  
+Element Tree Studio v1.80 · © 2026 Daisuke SAKUMOTO  
 [Research Tool Sharing License 1.0 (RTSL-1.0)](LICENSE.md)
 
 You may use the editor for paid work and sell your diagrams. Selling the software or charging for access requires prior written permission. Share modified versions under the same terms. Third-party notices are included in the standalone HTML.

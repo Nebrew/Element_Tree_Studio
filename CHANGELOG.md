@@ -1,5 +1,10 @@
 # 更新履歴
 
+## v1.80　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_80.html)
+- 直前のページとノード・接続線を比較する「差分表示」を追加。ページ複製後の変更を色と件数で確認できます。
+- キャンバス上部の矢印から左右の操作パネルを個別に開閉できます。
+- Hで左右反転、Oで前ページの透過表示、Iで差分表示。Shiftとの組み合わせは従来どおりです。
+
 ## v1.79　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_79.html)
 - 複数ノードの左右反転を整列欄と右クリックメニューに追加。文字の向きと接続関係を維持し、固定ノードや垂直接続を保護。
 - ページ欄に前ページの透過表示を追加。濃度は10〜60%で調整でき、画像やJSONには含まれません。
