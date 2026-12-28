@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.82　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_82.html)
+- チュートリアルの各段階から自動実演を開始できます。実演用の図で、エレメントの追加から保存・画像出力の手順までを紹介します。
+- 一時停止・再開、段階移動、速度変更、手動練習への切り替えに対応。実演ではファイルの保存やダウンロードは行いません。
+
 ## v1.81　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_81.html)
 - IPA入力に最近使用した記号の一覧を追加。時計ボタンで最大32件を表示し、余白にも最大8件を表示。
 - 履歴の右クリックでピン留め・解除・個別削除に対応。履歴を消去してもピン留めは維持。
