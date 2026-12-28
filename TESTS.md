@@ -1,3 +1,9 @@
+# PC v1.80
+
+- tests/comparison.py で H・O・I、Shift併用、入力欄、先頭ページ、ノード・接続の差分、透過併用、画像とJSONへの非混入、両パネルの独立開閉（幅1024、1366、1920px）を検査。
+- tests/mirror_previous.py、tests/maintenance.py、tests/updates.py で反転・透過、旧版からの復元、編集、画像出力、更新確認を検査。
+- Linux Chromium で実施。Windows版Edge、Safari実機は未検証。
+
 # PC v1.79
 
 - Linux Chromiumで `python tests/mirror_previous.py` を実行。反転、固定・垂直接続の保護、強調囲みの追従、左右反転の取り消しとやり直しを確認。

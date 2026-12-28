@@ -10,7 +10,7 @@ def check(p, tmp):
     errors = []
     p.on('pageerror', lambda error: errors.append(str(error)))
     p.on('dialog', lambda d: d.accept())
-    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_79.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_80.html').as_uri())
     run = p.evaluate
     assert p.is_disabled('#previousToggle')
     run("""()=>{
@@ -51,7 +51,7 @@ def check(p, tmp):
         return out.read_bytes()
 
     svg, png = export('SVG'), export('PNG')
-    p.click('#previousTools .toggleTrack')
+    p.click('#previousToggle + .toggleTrack')
     assert run('''$("previousArtwork").getAttribute("opacity")==="0.25" &&
       $("previousArtwork").children.length>4 && !$("previousArtwork").textContent.includes("CHANGED") &&
       getComputedStyle($("previousArtwork").querySelector('text')).pointerEvents==="none"''')
