@@ -1,3 +1,9 @@
+# PC v1.79
+
+- Linux Chromiumで `python tests/mirror_previous.py` を実行。反転、固定・垂直接続の保護、強調囲みの追従、左右反転の取り消しとやり直しを確認。
+- 前ページの濃度、操作対象外、ズーム、ページ切り替え・並べ替え・削除、日英表示を検査。テスト図で表示前後のJSON・PNG・SVGが一致。
+- tests/maintenance.py と tests/updates.py も実施。Windows版Edge・Safari実機は未検証。
+
 # PC v1.78
 
 - Python + Playwright Chromium で `python tests/updates.py` を実行。ローカル版とWeb版で通信を模擬し、起動・概要表示時の自動確認なし、同版・旧版・新版、通信失敗・不正な応答、再試行、日英表示、図の保持、ダウンロードを検証。
