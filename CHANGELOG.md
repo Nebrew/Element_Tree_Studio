@@ -1,5 +1,10 @@
 # 更新履歴
 
+## v1.83　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_83.html)
+- 基本編に「再描画・整列」を追加。領域の練習は「＋ 任意領域」で枠を作り、名前を「領域1」に変更する例に更新しました。
+- 応用編「接続線」を追加。線種、二重斜線とNGの×印、×印の向き、垂直接続を手動ガイドと自動実演で紹介します。
+- 直接起動の段階番号は基本編の4が整列、5が領域、6が保存です。[応用編の実演](https://nebrew.github.io/Element_Tree_Studio/editor/?course=edges&demo=1&site=ja)
+
 ## v1.82.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_82_2.html)
 - 自動実演の操作説明とショートカットを図の左右の余白に大きく表示。余白が足りないときは画面下部に表示します。
 - 説明を日英ともに短くし、プレビュー内に説明があるときは再生バーに進捗を表示します。

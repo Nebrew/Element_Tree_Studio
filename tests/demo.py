@@ -10,7 +10,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','filechooser','dialog']:
         p.on(event,lambda obj:errors.append(str(obj)))
-    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_82_2.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_83.html').as_uri())
     run=p.evaluate
     run("add('H');addPage(true);add('I');zoom(1.2)")
     p.click('#tutorial')
@@ -28,7 +28,7 @@ with sync_playwright() as w:
     assert f.evaluate('JSON.stringify(state)')==frozen
     p.click('.demoBar button:nth-of-type(2)')
     p.wait_for_function("document.querySelector('.demoInfo span').textContent.includes('終了しました')",timeout=85000)
-    assert f.evaluate('state.nodes.length===2 && state.nodes[1].size===48 && state.edges.length===1 && state.domains.length===1 && pages.length===2')
+    assert f.evaluate('state.nodes.length===2 && state.nodes[1].size===48 && state.edges.length===1 && state.domains[0]?.label==="領域1" && state.nodes[0].x===state.nodes[1].x && pages.length===2')
     assert run(snapshot)==before
     p.click('.demoBar button:nth-of-type(2)')
     p.wait_for_function("document.querySelector('.demoBar kbd').textContent.includes('U')")
@@ -44,7 +44,7 @@ with sync_playwright() as w:
     p.click('#demoStart')
     for step,button in [(3,None),(4,3),(3,1)]:
         if button:p.click('.demoBar button:nth-of-type(%d)'%button)
-        p.wait_for_function("""n=>document.querySelector('.demoInfo strong').innerText.includes(n+' / 5') &&
+        p.wait_for_function("""n=>document.querySelector('.demoInfo strong').innerText.includes(n+' / 6') &&
             !document.querySelector('.demoInfo span').innerText.includes('Preparing')""",arg=step)
         assert p.frames[-1].evaluate('state.edges.length===1 && matchMedia("(prefers-reduced-motion: reduce)").matches')
     p.click('.demoBar button:nth-of-type(4)')
