@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.82.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_82_2.html)
+- 自動実演の操作説明とショートカットを図の左右の余白に大きく表示。余白が足りないときは画面下部に表示します。
+- 説明を日英ともに短くし、プレビュー内に説明があるときは再生バーに進捗を表示します。
+
 ## v1.82.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_82_1.html)
 - 公式サイトの全9言語に操作デモへのリンクを追加。日本語ページは日本語、その他は英語で再生します。
 - デモから元の言語の公式サイトへ戻るか、空の図で手動チュートリアルを始められます。
