@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.81　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_81.html)
+- IPA入力に最近使用した記号の一覧を追加。時計ボタンで最大32件を表示し、余白にも最大8件を表示。
+- 履歴の右クリックでピン留め・解除・個別削除に対応。履歴を消去してもピン留めは維持。
+
 ## v1.80.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_80_1.html)
 - ページ差分で同じ段の位置変更を比較するか選択可能に。初期設定では再整列による座標移動を無視。
 - チュートリアルボタンを金色に変更。左右パネルの開閉にスライドを追加し、動きを減らす設定に対応。
