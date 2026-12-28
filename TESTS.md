@@ -1,3 +1,6 @@
+# PC v1.84.1
+Linux Chromium で基本編7段階の手動操作・自動実演、接続線の削除と復元、複数選択での段移動、左右反転、V領域、各段階からの起動とEsc終了を検査。Edge・Safari 実機は未検証。
+
 # PC v1.84
 Linux Chromium で tests/interaction84.py を追加。全6ボタンのダブルクリック、Undo、遅い連続入力、逆順指定での線の削除、基本編の手動操作、ページ実演、元のデータの保持を検査。Edge・Safari 実機は未検証。
 

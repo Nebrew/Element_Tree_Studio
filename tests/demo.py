@@ -10,7 +10,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','filechooser','dialog']:
         p.on(event,lambda obj:errors.append(str(obj)))
-    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_1.html').as_uri())
     run=p.evaluate
     run("add('H');addPage(true);add('I');zoom(1.2)")
     p.click('#tutorial')
@@ -18,7 +18,7 @@ with sync_playwright() as w:
     before=run(snapshot)
     p.click('#demoStart')
     p.select_option('.demoBar select','2')
-    p.wait_for_function("document.querySelector('.demoBar kbd').textContent.includes('U')")
+    p.wait_for_function("document.querySelector('.demoBar kbd').textContent.includes('A')")
     p.click('.demoBar button:nth-of-type(2)')
     p.wait_for_timeout(200)
     f=p.frames[-1]
@@ -28,10 +28,10 @@ with sync_playwright() as w:
     assert f.evaluate('JSON.stringify(state)')==frozen
     p.click('.demoBar button:nth-of-type(2)')
     p.wait_for_function("document.querySelector('.demoInfo span').textContent.includes('終了しました')",timeout=120000)
-    assert f.evaluate("""state.nodes.length===3 && state.nodes.every(n=>n.size===30 && !n.head) && state.edges.length===2 && state.domains[0]?.label==="V" && state.domains[0].members.length===3 && state.nodes[0].tier===state.nodes[1].tier && pages.length===1""")
+    assert f.evaluate("""state.nodes.length===3 && state.nodes.every(n=>n.size===30 && !n.head) && state.edges.length===2 && state.domains[0]?.label==="V" && state.domains[0].members.length===3 && state.nodes.map(n=>n.tier).join()==='3,2,3' && state.nodes[2].x<state.nodes[0].x && pages.length===1""")
     assert run(snapshot)==before
     p.click('.demoBar button:nth-of-type(2)')
-    p.wait_for_function("document.querySelector('.demoBar kbd').textContent.includes('U')")
+    p.wait_for_function("document.querySelector('.demoBar kbd').textContent.includes('A')")
     p.keyboard.press('Escape')
     p.wait_for_selector('#demoPlayer',state='detached')
     assert run(snapshot)==before
@@ -44,7 +44,7 @@ with sync_playwright() as w:
     p.click('#demoStart')
     for step,button in [(3,None),(4,3),(3,1)]:
         if button:p.click('.demoBar button:nth-of-type(%d)'%button)
-        p.wait_for_function("""n=>document.querySelector('.demoInfo strong').innerText.includes(n+' / 6') &&
+        p.wait_for_function("""n=>document.querySelector('.demoInfo strong').innerText.includes(n+' / 7') &&
             !document.querySelector('.demoInfo span').innerText.includes('Preparing')""",arg=step)
         assert p.frames[-1].evaluate('state.edges.length===2 && matchMedia("(prefers-reduced-motion: reduce)").matches')
     p.click('.demoBar button:nth-of-type(4)')

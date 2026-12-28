@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as w:
     b=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
     p=b.new_page(locale='ja-JP',viewport=dict(width=1920,height=1080))
-    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84.html').as_uri()
+    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_1.html').as_uri()
     p.set_default_timeout(5000)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
@@ -30,8 +30,8 @@ with sync_playwright() as w:
         p.click('label[for="'+name+'"]')
     p.wait_for_selector('#tutorialNext.etsGuide')
     p.click('#basicsCourse')
-    assert p.inner_text('#tutorialCount')=='1 / 6'
-    for _ in range(4):p.click('#tutorialNext')
+    assert p.inner_text('#tutorialCount')=='1 / 7'
+    for _ in range(5):p.click('#tutorialNext')
     assert 'CV' not in p.inner_text('#tutorialBody')
     p.evaluate("changeLanguage('en')")
     assert 'CV' not in p.inner_text('#tutorialBody')
@@ -43,7 +43,7 @@ with sync_playwright() as w:
     assert p.frames[-1].evaluate("state.edges[0].style==='dash' && state.edges[0].vertical && !state.edges[0].ng && !state.edges[0].ngRotate && !state.edges[0].delink")
     p.keyboard.press('Escape')
     assert p.evaluate('JSON.stringify(state)')==saved
-    p.goto(url+'?demo=6&site=en')
+    p.goto(url+'?demo=7&site=en')
     p.wait_for_selector('#demoHome')
     p.frames[-1].wait_for_selector('.demoCard')
     assert p.frames[-1].evaluate("state.domains[0].label==='V'")
