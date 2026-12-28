@@ -1,4 +1,4 @@
-"""Playwright tests for PC v1.80."""
+"""Playwright tests for PC v1.80.1."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
@@ -9,7 +9,7 @@ def check(p, tmp):
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.set_default_timeout(4000)
-    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_80.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_80_1.html').as_uri())
     key, run = p.keyboard.press, p.evaluate
     run('svg.focus()')
     key('o')
@@ -62,18 +62,37 @@ def check(p, tmp):
     assert 'Added' in p.inner_text('#diffLegend')
     key('i')
     assert run('!diffEnabled && previousEnabled')
-    for width in (1024,1366,1920):
+    run("changeLanguage('ja');addPage(true);svg.focus()")
+    key('i')
+    run("state.nodes[0].x+=25;state.nodes[0].y+=18;render()")
+    edits = """drawing.querySelectorAll('[data-diff-mark="edit"]').length"""
+    assert not run(edits)
+    for count in (1,0):
+        p.click('#positionDiffField .toggleTrack')
+        assert run(edits)==count
+    run("++state.nodes[0].tier;render()")
+    assert run(edits)==1
+    for motion,width in [('no-preference',1024),('no-preference',1366),('reduce',1920)]:
+        p.emulate_media(reduced_motion=motion)
+        run("window.anim=[];workspace.ontransitionrun=e=>{if(e.target===workspace)window.anim.push(e.propertyName)};true")
         p.set_viewport_size({'width':width,'height':840})
         p.wait_for_timeout(150)
         before = run('svg.clientWidth')
         for side in ['Left','Right']:
             p.click('#fold'+side)
+            p.wait_for_timeout(330)
             assert run('svg.clientWidth') > before
             before = run('svg.clientWidth')
-        assert run('Array.from(workspace.querySelectorAll("aside")).every(a=>!a.clientWidth)')
+        assert run('Array.from(workspace.querySelectorAll("aside")).every(a=>a.inert && getComputedStyle(a).visibility==="hidden")')
         p.click('#foldLeft')
         p.click('#foldRight')
-        assert run('Array.from(workspace.querySelectorAll("aside")).every(a=>a.clientWidth)')
+        p.wait_for_timeout(330)
+        assert ('grid-template-columns' in run('window.anim')) == (motion=='no-preference')
+        assert run('Array.from(workspace.querySelectorAll("aside")).every(a=>!a.inert && a.clientWidth)')
+    for selection,label in [("all","現在のページ全体"),("selection","選択した項目のみ")]:
+        run("""value=>{ $("exportRange").value=value; $("exportRange").dispatchEvent(new Event("change")) }""",selection)
+        for button in ("png","svgExport"):
+            assert label in p.get_attribute("#"+button,"title")
     assert not errors, errors
 
 
