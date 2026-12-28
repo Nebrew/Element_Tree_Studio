@@ -22,18 +22,18 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         saved='en' if lang=='ja' else 'ja'
         p.evaluate("x=>localStorage.setItem('ets.ui.language',x)",saved)
         p.click('.demoLink')
-        p.wait_for_function("document.querySelector('.demoBar kbd')?.textContent.includes('U')")
+        p.wait_for_function("document.querySelector('.demoBar kbd')?.textContent.includes('A')")
         assert p.evaluate('uiLang')==lang and p.frames[-1].evaluate('uiLang')==lang
         assert p.evaluate('localStorage.getItem(UI_LANGUAGE_KEY)')==saved
         assert p.evaluate("location.search==='' && !tutorialOpen")
         p.click('#demoHome')
         p.wait_for_url(home)
         print(code,'OK')
-    for n in range(1,7):
+    for n in range(1,8):
         p.goto(base+'editor/?demo='+str(n))
         p.wait_for_selector('#demoHome')
         p.wait_for_function("!document.querySelector('.demoInfo span').textContent.includes('準備')")
-        assert str(n)+' / 6' in p.inner_text('.demoInfo strong')
+        assert str(n)+' / 7' in p.inner_text('.demoInfo strong')
         assert p.frames[-1].evaluate('state.nodes.length')== (0 if n==1 else 3)
         p.keyboard.press('Escape')
         p.wait_for_selector('#demoPlayer',state='detached')
@@ -41,7 +41,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     p.goto(base+'editor/?demo=5&site=ja')
     p.click('.demoBar button:nth-of-type(4)')
     assert p.evaluate('tutorialOpen && tutorialStep===0 && state.nodes.length===0')
-    for query in ['', '?demo=7','?demo=0','?demo=x','?site=en']:
+    for query in ['', '?demo=8','?demo=0','?demo=x','?site=en']:
         p.goto(base+'editor/'+query)
         p.wait_for_selector('#tutorial')
         assert p.evaluate('!document.querySelector("#demoPlayer") && uiLang==="ja"')

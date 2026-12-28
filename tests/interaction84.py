@@ -9,7 +9,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','dialog']:
         p.on(event,lambda e:errors.append(str(e)))
-    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84.html').as_uri()
+    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_1.html').as_uri()
     run=p.evaluate
     p.goto(url)
     def button(ch):return p.locator('.elementButton',has_text='|'+ch+'|')
@@ -26,8 +26,10 @@ with sync_playwright() as w:
     p.click('#undo')
     p.click('#undo')
     p.click('#tutorial')
-    button('U').click()
     button('A').dblclick()
+    button('U').click()
+    p.click('#tierDown')
+    assert run('state.nodes[2].tier===state.nodes[0].tier && state.nodes[2].x>state.nodes[0].x')
     assert run('state.nodes.length===3 && state.edges.length===1')
     def advance():
         p.wait_for_selector('#tutorialNext.etsGuide')
@@ -35,25 +37,35 @@ with sync_playwright() as w:
     advance()
     p.click('#connect')
     def pick(i):p.locator('#drawing [data-node]').nth(i).click()
-    for a,c,count in [(2,0,2),(0,2,1),(2,0,2)]:
+    for a,c,count in [(1,2,2),(2,1,1)]:
         pick(a);pick(c)
         assert run('state.edges.length')==count
+    p.click('#undo.etsGuide')
+    assert run('state.edges.length===2')
     p.click('#selectMode')
     advance()
-    pick(1)
-    box=p.locator('#drawing [data-node]').nth(1).bounding_box()
+    pick(0)
+    box=p.locator('#drawing [data-node]').nth(0).bounding_box()
     x,y=box['x']+box['width']/2,box['y']+box['height']/2
-    p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+40,y);p.mouse.up()
+    p.mouse.move(x,y);p.mouse.down();p.mouse.move(x-40,y);p.mouse.up()
     p.fill('#nodeSize','48')
     p.keyboard.press('Enter')
-    assert run('state.nodes[1].size===48')
+    assert run('state.nodes[0].size===48')
     p.click('#undo')
-    assert run('state.nodes[1].size===30')
+    assert run('state.nodes[0].size===30')
     advance()
     p.click('#redraw')
     advance()
-    pick(2)
+    pick(1)
     p.click('#component')
+    p.wait_for_function('!!guide.groupStart')
+    box=p.locator('#drawing [data-node]').nth(1).bounding_box()
+    x,y=box['x']+box['width']/2,box['y']+box['height']/2
+    dy=run('state.tierGap*svg.getScreenCTM().d')
+    p.mouse.move(x,y);p.mouse.down();p.mouse.move(x,y+dy,steps=8);p.mouse.up()
+    p.click('#mirrorX.etsGuide')
+    assert run('state.nodes[2].x<state.nodes[0].x')
+    advance()
     p.click('#regionV')
     advance()
     assert run('state.domains[0].members.length===3')
