@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8">
 <title>Element Tree Studio</title>
-<script>location.replace('../Element_Tree_Studio_v1_82.html')</script>
-<a href="../Element_Tree_Studio_v1_82.html">エディタを開く</a>
+<script>
+const target=new URL('../Element_Tree_Studio_v1_82_1.html',location.href);
+const query=new URLSearchParams(location.search);
+if(/^[1-5]$/.test(query.get('demo'))){
+ target.searchParams.set('demo',query.get('demo'));
+ if(query.has('site'))target.searchParams.set('site',query.get('site'));
+}
+location.replace(target);
+</script>
+<a href="../Element_Tree_Studio_v1_82_1.html">エディタを開く</a>
 </html>

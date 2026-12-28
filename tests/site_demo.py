@@ -1,0 +1,49 @@
+"""Check official website demo links, normal editor entry and language isolation."""
+import os, threading
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,directory=str(Path(__file__).resolve().parents[1]),**kwargs)
+    def log_message(self,*args):pass
+with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as w:
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    base='http://127.0.0.1:%d/'%server.server_port
+    browser=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
+    p=browser.new_page(locale='ja-JP',viewport=dict(width=1366,height=850))
+    p.set_default_timeout(7000)
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    for code in 'ja en de fr it la hu pt yi'.split():
+        home=base+('' if code=='ja' else code+'/')
+        p.goto(home)
+        lang='ja' if code=='ja' else 'en'
+        saved='en' if lang=='ja' else 'ja'
+        p.evaluate("x=>localStorage.setItem('ets.ui.language',x)",saved)
+        p.click('.demoLink')
+        p.wait_for_function("document.querySelector('.demoBar kbd')?.textContent.includes('U')")
+        assert p.evaluate('uiLang')==lang and p.frames[-1].evaluate('uiLang')==lang
+        assert p.evaluate('localStorage.getItem(UI_LANGUAGE_KEY)')==saved
+        assert p.evaluate("location.search==='' && !tutorialOpen")
+        p.click('#demoHome')
+        p.wait_for_url(home)
+        print(code,'OK')
+    for n in range(1,6):
+        p.goto(base+'editor/?demo='+str(n))
+        p.wait_for_selector('#demoHome')
+        p.wait_for_function("!document.querySelector('.demoInfo span').textContent.includes('準備')")
+        assert str(n)+' / 5' in p.inner_text('.demoInfo strong')
+        assert p.frames[-1].evaluate('state.nodes.length')== (0 if n==1 else 2)
+        p.keyboard.press('Escape')
+        p.wait_for_selector('#demoPlayer',state='detached')
+        assert p.evaluate('state.nodes.length===0 && !tutorialOpen')
+    p.goto(base+'editor/?demo=5&site=ja')
+    p.click('.demoBar button:nth-of-type(4)')
+    assert p.evaluate('tutorialOpen && tutorialStep===0 && state.nodes.length===0')
+    for query in ['', '?demo=6','?demo=0','?demo=x','?site=en']:
+        p.goto(base+'editor/'+query)
+        p.wait_for_selector('#tutorial')
+        assert p.evaluate('!document.querySelector("#demoPlayer") && uiLang==="ja"')
+    assert not errors,errors
+    print('PASS')
