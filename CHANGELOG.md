@@ -1,5 +1,11 @@
 # 更新履歴
 
+## v1.84　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_84.html)
+- 選択モードで同じエレメントボタンを350ミリ秒以内に2回押すと、上下2段の投射構造を生成します。元に戻す操作は1回です。
+- 接続モードで同じ2点を再指定すると、順序にかかわらず既存の接続線を削除します。矢印注釈は保持します。
+- 基本編を3ノードの作図例に更新。投射、接続線の削除と再接続、文字サイズ変更とUndo、整列、V領域の作成を実演します。
+- [応用編・ページ操作](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=pages&site=ja) に複製、編集、透過・差分表示、一括出力をまとめました。
+
 ## v1.83　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_83.html)
 - 基本編に「再描画・整列」を追加。領域の練習は「＋ 任意領域」で枠を作り、名前を「領域1」に変更する例に更新しました。
 - 応用編「接続線」を追加。線種、二重斜線とNGの×印、×印の向き、垂直接続を手動ガイドと自動実演で紹介します。
