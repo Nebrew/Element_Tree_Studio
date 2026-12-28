@@ -1,3 +1,6 @@
+# PC v1.82.2
+Linux Chromium の tests/demo_captions.py で2560×1300、1920×1080、1366×850、1024×768の日英表示を確認。図・強調枠との重なり、下部表示、リサイズを検査。Edge・Safari の実機は未検証。
+
 # PC v1.82.1
 Linux Chromium で tests/site_demo.py を実行。全9言語で実演起動と戻り先、言語設定の保持、全5段階の直接起動、通常起動、無効な指定、手動ガイドへの移行を確認。Edge・Safari 実機は未検証。
 
