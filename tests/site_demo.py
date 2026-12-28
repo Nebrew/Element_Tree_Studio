@@ -29,11 +29,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         p.click('#demoHome')
         p.wait_for_url(home)
         print(code,'OK')
-    for n in range(1,6):
+    for n in range(1,7):
         p.goto(base+'editor/?demo='+str(n))
         p.wait_for_selector('#demoHome')
         p.wait_for_function("!document.querySelector('.demoInfo span').textContent.includes('準備')")
-        assert str(n)+' / 5' in p.inner_text('.demoInfo strong')
+        assert str(n)+' / 6' in p.inner_text('.demoInfo strong')
         assert p.frames[-1].evaluate('state.nodes.length')== (0 if n==1 else 2)
         p.keyboard.press('Escape')
         p.wait_for_selector('#demoPlayer',state='detached')
@@ -41,9 +41,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     p.goto(base+'editor/?demo=5&site=ja')
     p.click('.demoBar button:nth-of-type(4)')
     assert p.evaluate('tutorialOpen && tutorialStep===0 && state.nodes.length===0')
-    for query in ['', '?demo=6','?demo=0','?demo=x','?site=en']:
+    for query in ['', '?demo=7','?demo=0','?demo=x','?site=en']:
         p.goto(base+'editor/'+query)
         p.wait_for_selector('#tutorial')
         assert p.evaluate('!document.querySelector("#demoPlayer") && uiLang==="ja"')
+    for n in range(1,4):
+        p.goto(base+f'editor/?demo={n}&course=edges&site=en')
+        p.wait_for_selector('#demoHome')
+        p.wait_for_function("!document.querySelector('.demoInfo span').textContent.includes('Preparing')")
+        assert str(n)+' / 3' in p.inner_text('.demoInfo strong')
+        assert p.frames[-1].evaluate('advanced && state.edges.length===1')
     assert not errors,errors
     print('PASS')

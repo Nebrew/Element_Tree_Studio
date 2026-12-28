@@ -1,10 +1,10 @@
 # Research Tool Sharing License 1.0 (RTSL-1.0)
 
-Element Tree Studio v1.64 / v1.70 / v1.71 / v1.72 / v1.73 / v1.74 / v1.76 / v1.76.1 / v1.77 / v1.77.1 / v1.78 / v1.79 / v1.80 / v1.80.1 / v1.81 / v1.82 / v1.82.1 / v1.82.2 · © 2026 Daisuke SAKUMOTO
+Element Tree Studio v1.64 / v1.70 / v1.71 / v1.72 / v1.73 / v1.74 / v1.76 / v1.76.1 / v1.77 / v1.77.1 / v1.78 / v1.79 / v1.80 / v1.80.1 / v1.81 / v1.82 / v1.82.1 / v1.82.2 / v1.83 · © 2026 Daisuke SAKUMOTO
 
-Daisuke SAKUMOTO releases the original code and interface assets of Element Tree Studio v1.64 / v1.70 / v1.71 / v1.72 / v1.73 / v1.74 / v1.76 / v1.76.1 / v1.77 / v1.77.1 / v1.78 / v1.79 / v1.80 / v1.80.1 / v1.81 / v1.82 / v1.82.1 / v1.82.2 under the terms below. Earlier releases are outside this notice. Third-party components retain their own licenses.
+Daisuke SAKUMOTO releases the original code and interface assets of Element Tree Studio v1.64 / v1.70 / v1.71 / v1.72 / v1.73 / v1.74 / v1.76 / v1.76.1 / v1.77 / v1.77.1 / v1.78 / v1.79 / v1.80 / v1.80.1 / v1.81 / v1.82 / v1.82.1 / v1.82.2 / v1.83 under the terms below. Earlier releases are outside this notice. Third-party components retain their own licenses.
 
-本条件の適用対象は Element Tree Studio v1.64 / v1.70 / v1.71 / v1.72 / v1.73 / v1.74 / v1.76 / v1.76.1 / v1.77 / v1.77.1 / v1.78 / v1.79 / v1.80 / v1.80.1 / v1.81 / v1.82 / v1.82.1 / v1.82.2 の独自コードと画面構成用の素材です。旧版は対象外です。第三者の構成要素には各ライセンスが適用されます。
+本条件の適用対象は Element Tree Studio v1.64 / v1.70 / v1.71 / v1.72 / v1.73 / v1.74 / v1.76 / v1.76.1 / v1.77 / v1.77.1 / v1.78 / v1.79 / v1.80 / v1.80.1 / v1.81 / v1.82 / v1.82.1 / v1.82.2 / v1.83 の独自コードと画面構成用の素材です。旧版は対象外です。第三者の構成要素には各ライセンスが適用されます。
 
 Contact / 問い合わせ窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
 
