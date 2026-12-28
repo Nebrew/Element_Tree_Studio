@@ -1,5 +1,10 @@
 # 更新履歴
 
+## v1.80.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_80_1.html)
+- ページ差分で同じ段の位置変更を比較するか選択可能に。初期設定では再整列による座標移動を無視。
+- チュートリアルボタンを金色に変更。左右パネルの開閉にスライドを追加し、動きを減らす設定に対応。
+- PNG・SVGの出力範囲を設定欄とボタンの説明に明示。
+
 ## v1.80　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_80.html)
 - 直前のページとノード・接続線を比較する「差分表示」を追加。ページ複製後の変更を色と件数で確認できます。
 - キャンバス上部の矢印から左右の操作パネルを個別に開閉できます。

@@ -1,3 +1,6 @@
+# PC v1.80.1
+Linux Chromium で tests/comparison.py を実行。位置比較の切替、段変更、左右開閉と動きを減らす設定、PNG・SVGの説明を確認。Edge・Safari 実機は未検証。
+
 # PC v1.80
 
 - tests/comparison.py で H・O・I、Shift併用、入力欄、先頭ページ、ノード・接続の差分、透過併用、画像とJSONへの非混入、両パネルの独立開閉（幅1024、1366、1920px）を検査。
