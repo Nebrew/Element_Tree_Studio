@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.88　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88.html)
+
+- 選択モードで領域ラベルをドラッグし、内外の設定を保ったまま最寄りの角に配置。
+
 ## v1.87.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_87_1.html)
 
 - 一部の環境でノードの文字が上にずれ、接続線と下側の文字が接近する不具合を修正。

@@ -1,8 +1,12 @@
 # ETS Mobile 更新履歴
 
-> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.6以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
+> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.6.1以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
 
-## v1.6.1（作図本体 v1.87.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+## v1.7（作図本体 v1.88）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+
+- 領域ラベルの四隅へのドラッグ移動に対応。「使い方」を操作別に整理。
+
+## v1.6.1（作図本体 v1.87.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.6.1/)
 
 - 一部の環境でノードの文字が上にずれ、接続線と下側の文字が接近する不具合を修正。
 

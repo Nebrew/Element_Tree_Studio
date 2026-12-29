@@ -1,4 +1,4 @@
-// Adapter for the shared v1.87.1 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.88 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.6.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.7</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -238,7 +238,7 @@
      if(!state.domains.some(d=>d.id===region)||domainId&&domainId!==region)return;
      if(!domainId){chooseSelection('region',region);updateSelectionModeHint();render()}
     }else if(edgeId!==line)return;
-    heldTouch=e.pointerType==='touch';open('edit');
+    cancelLabelDrag();heldTouch=e.pointerType==='touch';open('edit');
    },550);
    return;
   }
@@ -261,7 +261,7 @@
    if(!mobile||current||mode!=='select'||lastTap?.id!==id||!selected.has(id)||pinching)return;
    lastTap=null;
    if(gesture?.type==='node')finish();
-   heldTouch=e.pointerType==='touch';open('edit');
+   cancelLabelDrag();heldTouch=e.pointerType==='touch';open('edit');
   },550);
  },true);
  svg.addEventListener('pointermove',e=>{
