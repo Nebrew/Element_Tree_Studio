@@ -1,60 +1,52 @@
 # Element Tree Studio
 
-[Official website / 公式サイト](https://nebrew.github.io/Element_Tree_Studio/) · [SEO and multilingual site maintenance](SEO.md)
+Element Tree Studio (ETS) is a browser-based editor for phonological element trees, designed for Precedence-free Phonology (PfP). Draw a tree, duplicate the page to compare derivational stages, and export your figures as PNG or SVG.
 
-A standalone, offline-capable tool for creating and editing phonological element trees, designed primarily for Precedence-free Phonology (PfP).
+Element Tree Studio（ETS）は、Precedence-free Phonology（PfP）を念頭に開発した音韻論向けの作図ツールです。ブラウザでエレメントの樹形図を作成し、派生の各段階をページごとに比較できます。図はPNG・SVGで書き出せます。
 
-「このアプリについて」→「概要」→「更新を確認」で、必要なときだけ最新版を確認できます。作業を引き継ぐにはJSONを保存し、新版で開いてください。
+**[Open editor / PC版を開く](https://nebrew.github.io/Element_Tree_Studio/editor/)** · **[ETS Mobile / モバイル版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)**
 
-## 左右反転とページ比較
+[Website](https://nebrew.github.io/Element_Tree_Studio/en/) · [公式サイト](https://nebrew.github.io/Element_Tree_Studio/)
 
-Hで左右反転、Oで前ページの透過表示、Iで前ページとの差分表示を操作できます。ページを複製してから編集すると変更箇所を比較できます。キャンバス上部の両端の矢印から左右パネルを開閉できます。
+## Guided demos / 操作デモ
 
-複数ノードを選んで右クリックし「左右反転」を選択。2ページ目以降はキャンバス下の「前ページを透過表示」で直前の図と重ねて比較できます。透過表示は画像に出力されません。
+| English | 日本語 |
+| --- | --- |
+| [Draw and save a tree](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&site=en) | [基本編：作図から保存まで](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&site=ja) |
+| [Edit connections](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=edges&site=en) | [接続線の編集](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=edges&site=ja) |
+| [Work with pages](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=pages&site=en) | [ページ操作](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=pages&site=ja) |
 
-## 利用方法
-[Element_Tree_Studio_v1_84_1.html](Element_Tree_Studio_v1_84_1.html) をダウンロードしてブラウザで開く。インターネット接続不要。内蔵チュートリアルを参照。作業はJSON、図はPNG/SVGで保存できる。
+These demos use the desktop editor. On mobile, tap **Learn** to watch the touch gestures, then **Try** to practice on a separate copy.
 
-## Position lock / 位置を固定
-ノードを選択して F、右クリック、または「位置を固定」スイッチで切り替えます。混在時に F を押すとすべて固定します。
-Select nodes and press F, right-click, or use Lock position. F locks the entire selection when mixed.
+上のデモはPC版です。モバイル版では **「練習」** でタッチ操作の実演を開始し、**「試す」** で作業中の図を変えずに各段階を練習できます。
 
-## Styles / スタイル
-「基本設定・ファイル」で図の標準フォントなどを設定し、選択したページに適用できます。プリセットはブラウザ内に保存されます。
-Use the File tab to copy style settings to selected pages or store named presets in this browser.
+## Getting started
 
-## Pages / ページ
-キャンバス下の＋で新規ページ、⧉で複製。ページ一覧で派生段階をまとめて画像にできます。Shift+Jで全体を保存。[ETS Mobile v1.4](pwa/) と複数ページのJSONを共有できます。PC版v1.64やMobile v1.1.2以前に渡す図はタブを右クリックして「単独JSONを保存」を選択してください。
+- **Work offline.** Select **Download HTML** on the [website](https://nebrew.github.io/Element_Tree_Studio/en/) and open the saved file in your browser.
+- **Save editable work.** Save the project as JSON to keep all pages together. Desktop and mobile have separate autosaves. To switch devices or versions, open the JSON file in the other editor.
+- **Compare stages.** Duplicate a page with **⧉**, edit the copy, then show changes or overlay the previous page. The overlay stays out of exported figures.
+- **Change language.** Use the 🌐 menu to switch between English and Japanese.
 
-Use + to add a page and ⧉ to duplicate it. Open Pages to export a sequence. Shift+J saves the entire project. Right-click a tab to save a single diagram compatible with [v1.64](Element_Tree_Studio_v1_64.html). [ETS Mobile v1.4](pwa/) supports the same multi-page projects with independent autosave.
+## 使い方
 
-## Language / 言語
-Use the 🌐 menu next to Dark mode to switch between English and Japanese without reloading. The initial language follows the browser (Japanese for ja, English otherwise). Your choice is stored locally when available. It is independent of diagram JSON.
+- **オフラインで使う**　[公式サイト](https://nebrew.github.io/Element_Tree_Studio/)の「HTMLを保存」からPC版をダウンロードし、保存したファイルをブラウザで開きます。
+- **編集を続ける**　JSONで保存すると、全ページが1ファイルにまとまります。PC版とモバイル版の自動保存は別々です。端末やバージョンを替えるときは、移行先でJSONを開いてください。
+- **派生段階を比較する**　「⧉」でページを複製して編集すると、前ページとの差分を表示したり、前ページを透過して重ねたりできます。透過表示は出力画像に含まれません。
+- **言語を切り替える**　🌐 メニューから日本語と英語を選べます。
 
-ダークモード横の🌐から日本語と英語を切り替えられます。選択はブラウザに保存されます。旧版は [v1.63.3](Element_Tree_Studio_v1_63_3.html) を参照。
+## Reference / 関連資料
 
-## 開発資料
-- [AGENTS.md](AGENTS.md)
-- [SPECIFICATION.md](SPECIFICATION.md)
-- [SHORTCUTS.md](SHORTCUTS.md)
-- [TESTS.md](TESTS.md)
-- [CHANGELOG.md](CHANGELOG.md)
+- [Keyboard shortcuts / キーボードショートカット](SHORTCUTS.md)
+- [Desktop releases / PC版の更新履歴・旧版](CHANGELOG.md)
+- [Mobile releases / モバイル版の更新履歴・旧版](pwa/CHANGELOG.md)
+- [Editor specification / 機能仕様](SPECIFICATION.md)
 
-## License / 配布ライセンス
+## License and contact / ライセンス・問い合わせ
 
-Element Tree Studio v1.84.1 · © 2026 Daisuke SAKUMOTO  
-[Research Tool Sharing License 1.0 (RTSL-1.0)](LICENSE.md)
+© 2026 Daisuke SAKUMOTO · [Research Tool Sharing License 1.0 (RTSL-1.0)](LICENSE.md)
 
-You may use the editor for paid work and sell your diagrams. Selling the software or charging for access requires prior written permission. Share modified versions under the same terms. Third-party notices are included in the standalone HTML.
+You may use ETS for paid work and sell your diagrams. Selling the software or charging for access requires prior written permission. See the license for the desktop versions covered and the conditions for redistribution and modification.
 
-業務での作図や成果物の販売は自由です。アプリ自体の販売・有料提供などには事前の書面許諾が必要です。改変版の配布・公開には同じ条件が適用されます。 第三者ライセンス全文はHTML内に収録しています。
+業務での作図や成果物の販売は自由です。アプリ自体の販売・有料提供には事前の書面許諾が必要です。対象となるPC版の範囲と再配布・改変の条件はライセンスをご覧ください。
 
-Contact / 問い合わせ窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
-
-「チュートリアル」の「▶ 自動実演」で、作業中の図を変えずに基本操作を確認できます。
-
-[操作デモを見る（約91秒）](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&site=ja) · [Watch the demo in English](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&site=en)
-
-[接続線の操作デモ（約26秒）](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=edges&site=ja) · [Connection editing demo](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=edges&site=en)
-
-[ページ操作のデモ（約37秒）](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=pages&site=ja) · [Page operations demo](https://nebrew.github.io/Element_Tree_Studio/editor/?demo=1&course=pages&site=en)
+Contact / 問い合わせ窓口　`sakumoto.daisuke.p60[at]kyoto-u.jp`
