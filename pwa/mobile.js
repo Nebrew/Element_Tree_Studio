@@ -1,4 +1,4 @@
-// Adapter for the shared v1.88.1 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.88.2 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
