@@ -1,8 +1,12 @@
 # ETS Mobile 更新履歴
 
-> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.4.3以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
+> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.5以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
 
-## v1.5（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+## v1.5.1（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+
+- 選択モードでの長押しによる編集を領域名と接続線にも拡張。
+
+## v1.5（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.5/)
 
 - 「編集」から既存領域へのノードの追加・除外に対応。
 - 編集対象の領域にプレビュー表示を追加。

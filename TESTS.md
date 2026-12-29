@@ -1,3 +1,6 @@
+# Mobile v1.5.1
+Linux Chromium のタッチエミュレーションで tests/mobile_hold.py を実施。領域名・接続線・ノードの長押し、短いタップ、移動・2本指操作での中止、接続モードを確認。iOS・Android実機は未検証。
+
 # PC v1.86
 Linux Chromium の tests/membership.py でノード・領域のY操作、混在状態の保持と復帰、上下キー、Space、Enter、Esc、複数領域をまとめたUndoと空領域の防止を確認。実機のSafari・Firefoxは未検証。
 
