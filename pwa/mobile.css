@@ -123,3 +123,27 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
 @keyframes touchSlide{from{translate:0}to{translate:0 var(--delta)}}
 @keyframes touchLeft{to{translate:var(--dx) 0}}
 @media(prefers-reduced-motion:reduce){#touchRing{animation:none!important}}
+#mModes{display:flex;position:relative;isolation:isolate;flex:0 0 23%;border-radius:9px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--border)}
+#mModes::before{content:"";position:absolute;inset:2px auto 2px 2px;width:calc(50% - 2px);border-radius:7px;background:#75dfbf;z-index:-1}
+#mModes[data-mode=connect]::before{transform:translateX(100%);background:#ffb460}
+#mModes:not([data-mode=connect],[data-mode=select])::before{display:none}
+@media(prefers-reduced-motion:no-preference){#mModes::before{transition:transform .18s ease,background-color .18s}}
+.etsPhone #mDock #mModes button{background:transparent;border:none;padding:0;color:inherit}
+.etsPhone #mDock #mModes button[aria-pressed=true]{color:#17242b;font-weight:800}
+.etsPhone #mDock>div:first-child{gap:2px}
+.etsPhone #mDock>div:first-child button{padding-inline:0;font-size:clamp(11px,3.2vw,13px)}
+@media(orientation:landscape) and (max-height:550px){
+ #mModes{flex-direction:column;flex-basis:23%}
+ #mModes::before{inset:2px 2px auto;width:auto;height:calc(50% - 2px)}
+ #mModes[data-mode=connect]::before{transform:translateY(100%)}
+}
+#mIPA{display:none}
+.etsPhone #mIPA{display:flex;gap:5px}
+.etsPhone #mIPA button{flex:1;min-height:42px;padding:2px;font-size:20px}
+#mKeyboard[aria-pressed=true]{background:#75dfbf;color:#10271e}
+.etsPhone #mDock #mFiles{flex:0 0 11%}
+.etsPhone .ipaComposerPane{position:relative}
+.etsPhone #ipaInput:read-only{caret-color:transparent}
+#mCaret{position:absolute;box-sizing:border-box;pointer-events:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;color:transparent;user-select:none}
+#mCaret span{position:relative}
+#mCaret span::before{content:"";position:absolute;left:0;top:0;height:1em;border-left:2px solid var(--accent)}

@@ -16,6 +16,7 @@
  }
  const panels={files:header,edit:header,tools,regions};
  function open(name=''){
+  if(typing)keyboard(false);
   current=current===name?'':name;
   for(const panel of [header,tools,regions]){
    panel.classList.toggle('mOpen',panels[current]===panel);
@@ -27,7 +28,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.4</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.4.1</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -61,15 +62,25 @@
  const redraw=button(bar,'',()=>{open();$('redraw').click()});
  redraw.className='mRedraw';$('fit').after(redraw);
  const menu=button(actions,'',()=>open('files'));
- const select=button(actions,'',()=>{multi=false;$('selectMode').click();open()});
+ const modes=document.createElement('div');
+ modes.id='mModes';modes.setAttribute('role','group');actions.append(modes);
+ const select=button(modes,'',()=>{multi=false;$('selectMode').click();open()});
+ const link=button(modes,'',()=>{multi=false;if(mode!=='connect')$('connect').click();open()});
  const many=button(actions,'',()=>{multi=!multi;$('selectMode').click();open()});
- const link=button(actions,'',()=>{multi=false;$(mode==='select'?'connect':'selectMode').click();open()});
+ select.id='mSelect';link.id='mLink';many.id='mMulti';
  const edit=button(actions,'',()=>open('edit'));
  const copy=button(actions,'⧉',()=>{$('duplicate').click();open()});
  const remove=button(actions,'',()=>{$('remove').click();open()});
  const region=button(actions,'',()=>open('regions'));
  const more=button(actions,'•••',()=>open('tools'));
+ more.id='mTools';menu.id='mFiles';
  function sync(){
+  if(mode!=='select')multi=false;
+  modes.dataset.mode=mode;
+  modes.setAttribute('aria-label',lang('操作モード','Mode'));
+  for(const [b,jp,en] of helpers){
+   b.title=lang(jp,en);b.setAttribute('aria-label',b.title);
+  }
   redraw.textContent=lang('再整列','Redraw');redraw.title=$('redraw').textContent;
   const has=selected.size||domainId||edgeId||enclosureId;
   menu.textContent=lang('設定','File');select.textContent=lang('選択','Pick');
@@ -77,8 +88,8 @@
   edit.textContent=lang('編集','Edit');remove.textContent=lang('削除','Del');
   region.textContent=lang('領域','Area');copy.title=lang('複製','Copy');more.title=lang('操作','Tools');
   edit.hidden=!has;remove.hidden=!has||!!domainId;copy.hidden=!selected.size||!!edgeId||!!domainId;
-  select.hidden=!!has;
-  for(const [b,on] of [[many,multi],[link,mode!=='select'],[menu,current==='files'],[edit,current==='edit'],[region,current==='regions'],[more,current==='tools']])b.setAttribute('aria-pressed',!!on);
+
+  for(const [b,on] of [[many,multi],[select,mode==='select'],[link,mode==='connect'],[menu,current==='files'],[edit,current==='edit'],[region,current==='regions'],[more,current==='tools']])b.setAttribute('aria-pressed',!!on);
  }
  for(const key of [...$('elements').children,$('emptyElementAdd')]){
   const b=key.cloneNode(false);b.removeAttribute('id');b.textContent=key.id?'＋':key.textContent;
@@ -101,6 +112,7 @@
  function apply(){
   mobile=isDemoFrame||(override??narrow.matches);
   if(mobile){workspace.classList.remove('hideLeft','hideRight');syncPanels()}
+  keyboard(false);
   root.classList.toggle('etsPhone',mobile);if(!isDemoFrame)view.textContent=mobile?'PC':'Mobile';
   multi=false;placeLegend();open();requestAnimationFrame(()=>{updateHeaderHeight();render()});
  }
@@ -201,9 +213,73 @@
    if(mobile)requestAnimationFrame(sync);
   },true);
  }
+ // Keep the native selection API available without summoning the device IME.
+ const field=$('ipaInput'),pad=document.createElement('div');
+ pad.id='mIPA';field.after(pad);
+ let typing=false;
+ // Some browsers hide the caret on a readonly textarea. Mirror line wrapping
+ // in a clipped layer so taps and the arrow buttons share a visible position.
+ const mirror=document.createElement('div'),caret=document.createElement('span');
+ mirror.id='mCaret';mirror.setAttribute('aria-hidden','true');
+ field.after(mirror);
+ function markPosition(){
+  mirror.hidden=!mobile||typing||!field.offsetWidth||field.selectionStart!==field.selectionEnd||!field.value;
+  if(mirror.hidden)return;
+  const at=field.selectionStart,css=getComputedStyle(field);
+  Object.assign(mirror.style,{font:css.font,lineHeight:css.lineHeight,letterSpacing:css.letterSpacing,
+   padding:css.padding,top:(field.offsetTop+field.clientTop)+'px',left:(field.offsetLeft+field.clientLeft)+'px',
+   width:field.clientWidth+'px',height:field.clientHeight+'px'});
+  mirror.replaceChildren(field.value.slice(0,at),caret,field.value.slice(at)||'\u200b');
+  mirror.scrollTop=field.scrollTop;
+ }
+ for(const type of ['focus','input','selectionchange','click','scroll','select'])field.addEventListener(type,markPosition);
+ new ResizeObserver(markPosition).observe(field);
+
+ function keyboard(on){
+  const start=field.selectionStart,end=field.selectionEnd;
+  if(document.activeElement===field)field.blur();
+  typing=on;
+  field.readOnly=mobile&&!typing;
+  field.inputMode=field.readOnly?'none':'text';
+  toggle.setAttribute('aria-pressed',String(typing));
+  if(on)field.focus();
+  field.setSelectionRange(start,end);markPosition();
+ }
+ const helpers=[];
+ function helper(id,label,jp,en,fn){
+  const b=button(pad,label,fn);
+  b.id=id;b.type='button';b.setAttribute('aria-controls','ipaInput');
+  b.onmousedown=e=>e.preventDefault();
+  helpers.push([b,jp,en]);return b;
+ }
+ // Selection offsets count UTF-16 units. Move by code point so a combining
+ // mark can be removed separately without splitting a supplementary letter.
+ function change(action){
+  const a=field.selectionStart,b=field.selectionEnd,s=field.value;
+  const left=Math.max(0,a-(a>1&&s.codePointAt(a-2)>65535?2:1));
+  const right=b+(s.codePointAt(b)>65535?2:b<s.length?1:0);
+  field.focus({preventScroll:true});
+  if(action==='left'||action==='right'){
+   const at=action==='left'?(a===b?left:a):(a===b?right:b);
+   field.setSelectionRange(at,at);markPosition();
+  }else{
+   const del=action==='delete';
+   if(del&&!b)return;
+   field.setRangeText(del?'':' ',del&&a===b?left:a,b,'end');
+   field.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+ }
+ helper('mLeft','←','左へ','Move left',()=>change('left'));
+ helper('mRight','→','右へ','Move right',()=>change('right'));
+ helper('mSpace','␣','スペース','Space',()=>change('space'));
+ helper('mDelete','⌫','直前の文字を削除','Backspace',()=>change('delete'));
+ const toggle=helper('mKeyboard','⌨','端末キーボード','Device keyboard',()=>keyboard(!typing));
+ new MutationObserver(()=>{
+  if(typing&&$('ipaPanel').hidden)keyboard(false);
+ }).observe($('ipaPanel'),{attributes:true,attributeFilter:['hidden']});
  const legend=$('diffLegend');
  const holder=legend.parentNode;
  function placeLegend(){(mobile?$('pageTools'):holder).append(legend)}
  apply();
- if(isDemoFrame)startTouchLesson({open,menu,more,link,edit,region,redraw,keys,close:header.querySelector('.mHandle button')});
+ if(isDemoFrame)startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,close:header.querySelector('.mHandle button')});
 })();

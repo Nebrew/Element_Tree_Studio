@@ -1,5 +1,5 @@
 // Loaded only inside the disposable practice editor. The outer editor stays mounted.
-function startTouchLesson({open,menu,more,link,edit,region,redraw,keys,close}){
+function startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,close}){
  if(!isDemoFrame)return;
  const outer=id=>parent.document.getElementById(id),frame=window.frameElement;
  const play=outer('play'),practice=outer('practice'),tip=outer('tip');
@@ -34,7 +34,7 @@ function startTouchLesson({open,menu,more,link,edit,region,redraw,keys,close}){
    [item(1),'もう一度、上の |A| をタップ。','Tap the upper |A| again.',begin],
    [item(2),'同じ2点を選ぶと線が消えます。','Tap |U| again to unlink.',end],
    [history,'↶ で線を復元します。','Tap ↶ to restore the link.'],
-   [link,'接続をもう一度押して選択に戻ります。','Tap Link again to leave link mode.']],
+   [select,'選択をタップして接続を終了します。','Tap Pick to leave link mode.']],
   [[item(0),'下の |A| を左にドラッグします。','Drag the lower |A| left.',()=>{pick(0);mutate(()=>state.nodes[0].x-=50)},'left'],
    [edit,'編集を開きます。','Tap Edit.'],
    [$('nodeSize'),'文字サイズなどを変更できます。','You can change the font size.',b=>{b.value=48;b.dispatchEvent(new Event('change'))}],
