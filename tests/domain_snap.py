@@ -31,7 +31,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
                 session.send('Input.dispatchTouchEvent',dict(type='touch'+kind,touchPoints=[] if kind=='End' else [dict(x=x,y=y)]))
         else:
             p=b.new_page(locale='en-US',viewport=dict(width=1440,height=940))
-            p.goto(base+'Element_Tree_Studio_v1_88.html')
+            p.goto(base+'Element_Tree_Studio_v1_88_1.html')
             f=p.main_frame
         f.evaluate("""()=>{add('U');add('A');chooseSelection('node',state.nodes.map(n=>n.id));createDomain('V');fit()}""")
         for inside in [False,True]:
@@ -44,15 +44,30 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
                 tx=r['x']+r['width']*(.85 if pos[1]=='r' else .15)
                 ty=r['y']+r['height']*(.85 if pos[0]=='b' else .15)
                 if mobile:
-                    touch('Start',x,y);touch('Move',tx,ty);touch('End')
+                    touch('Start',x,y);touch('Move',tx,ty)
                 else:
-                    p.mouse.move(x,y);p.mouse.down();p.mouse.move(tx,ty,steps=5);p.mouse.up()
+                    p.mouse.move(x,y);p.mouse.down();p.mouse.move(tx,ty,steps=5)
+                f.wait_for_function("!!labelDrag?.preview")
+                preview=f.evaluate("""()=>{const t=labelDrag.preview.querySelector('text');
+                    return ['x','y'].map(k=>t.getAttribute(k))}""")
+                if mobile:touch('End')
+                else:p.mouse.up()
                 p.wait_for_timeout(90)
+                assert preview==f.evaluate("""()=>{const t=drawing.querySelector('[data-domain-label] text');
+                    return ['x','y'].map(k=>t.getAttribute(k))}"""),(inside,pos,preview)
                 actual=f.evaluate("""()=>{const d=project().pages[0].data.domains[0];
                 const t=buildExportSVG(state.nodes,state.edges).root.querySelector('.domain-label-text');
                 return [d.pos,!!d.labelInside,$('regionPos').value,t.getAttribute('text-anchor')]}""")
                 assert actual==[pos,inside,pos,'end' if pos[1]=='r' else 'start'],(mobile,pos,actual,errors,box,r)
             assert f.evaluate("()=>{undo();return state.domains[0].pos}")=='bl'
             f.evaluate('undo(true)')
+        if not mobile:
+            p.wait_for_timeout(200)
+            box=f.locator('#drawing [data-domain-label]').first.bounding_box()
+            x,y=box['x']+box['width']/2,box['y']+box['height']/2
+            p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+150,y+100)
+            assert f.evaluate("!!labelDrag?.preview")
+            p.keyboard.press('Escape');p.mouse.up()
+            assert f.evaluate("!labelDrag&&state.domains[0].pos==='tl'")
         print('PASS',mobile,flush=True)
     assert not errors,errors

@@ -1,4 +1,5 @@
-# PC v1.88 / Mobile v1.6.1
+# PC v1.88.1 / Mobile v1.7.1
+tests/domain_snap.py で内外四隅の候補座標と確定座標、取り消し、Esc中断を検証。tests/mobile_offline.py でオフライン再起動とピンチによる移動中止を検証。tests/maintenance.py で古い予備保存がある場合の前版復元を検証。
 Chromiumで tests/baseline.py により中央揃え指定が無効な場合を再現。U・I・Aの上下の余白差を4倍描画で計測。tests/maintenance.py で旧版復元、PNG・パス化SVGの出力を確認。iOS実機未検証。
 
 # PC v1.87 / Mobile v1.6
