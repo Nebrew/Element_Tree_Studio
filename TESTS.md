@@ -1,3 +1,6 @@
+# Mobile v1.5.2
+Linux Chromium のタッチエミュレーションで tests/mobile_shape.py を実施。英語表示の直線・省略構造、透明ラベル、同じ側の連続タップ、言語切り替え、説明矢印を検証。iOS・Android実機は未検証。
+
 # Mobile v1.5.1
 Linux Chromium のタッチエミュレーションで tests/mobile_hold.py を実施。領域名・接続線・ノードの長押し、短いタップ、移動・2本指操作での中止、接続モードを確認。iOS・Android実機は未検証。
 
