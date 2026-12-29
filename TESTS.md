@@ -1,3 +1,6 @@
+# Mobile v1.3 / v1.4
+Linux Chromium のタッチエミュレーションで tests/mobile14.py を実行。投射、接続と解除、Undo、複製、透過、差分、オフラインでの練習と作業データの保持を確認。別途、v1.2.1からのPWA更新、日英の起動、IPA履歴、縦横表示も確認。iOS Safari・Android実機は未検証。
+
 # PC v1.84.1
 Linux Chromium で基本編7段階の手動操作・自動実演、接続線の削除と復元、複数選択での段移動、左右反転、V領域、各段階からの起動とEsc終了を検査。Edge・Safari 実機は未検証。
 
