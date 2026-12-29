@@ -26,7 +26,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         box=f.locator('#mDock .elementButton').nth(2).bounding_box()
         for _ in range(2):p.touchscreen.tap(box['x']+15,box['y']+15)
         assert f.evaluate('state.nodes.length===2&&state.edges.length===1')
-    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','mobile-v1.4.1','mobile-v1.4.2','mobile-v1.4.3','mobile-v1.5','mobile-v1.5.1','mobile-v1.5.2','pwa'):
+    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','mobile-v1.4.1','mobile-v1.4.2','mobile-v1.4.3','mobile-v1.5','mobile-v1.5.1','mobile-v1.5.2','mobile-v1.6','pwa'):
         f=load(path)
         tap_pair(f)
         print(path,'projection OK')

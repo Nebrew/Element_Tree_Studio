@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.87.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_87_1.html)
+
+- 一部の環境でノードの文字が上にずれ、接続線と下側の文字が接近する不具合を修正。
+
 ## v1.87　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_87.html)
 
 - 選択・接続モードの切り替えを縦型スイッチに変更。

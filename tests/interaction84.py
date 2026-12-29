@@ -9,7 +9,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','dialog']:
         p.on(event,lambda e:errors.append(str(e)))
-    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_87.html').as_uri()
+    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_87_1.html').as_uri()
     run=p.evaluate
     p.goto(url)
     def button(ch):return p.locator('.elementButton',has_text='|'+ch+'|')
