@@ -1,4 +1,4 @@
-# PC v1.87.1 / Mobile v1.6.1
+# PC v1.88 / Mobile v1.6.1
 Chromiumで tests/baseline.py により中央揃え指定が無効な場合を再現。U・I・Aの上下の余白差を4倍描画で計測。tests/maintenance.py で旧版復元、PNG・パス化SVGの出力を確認。iOS実機未検証。
 
 # PC v1.87 / Mobile v1.6
