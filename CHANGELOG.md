@@ -1,5 +1,10 @@
 # 更新履歴
 
+## v1.88.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88_1.html)
+
+- 領域枠の自動調整を吸着候補にも反映。ドラッグの中断処理を整理。
+- 現行版の復元データがない場合、前版と予備保存の日時を比較し、新しい有効なデータを提示。
+
 ## v1.88　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88.html)
 
 - 選択モードで領域ラベルをドラッグし、内外の設定を保ったまま最寄りの角に配置。

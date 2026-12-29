@@ -19,7 +19,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             p.goto('http://127.0.0.1:%d/pwa/'%server.server_port)
             f=p.frames[1];f.wait_for_selector('#mDock')
         else:
-            p.goto((root/'Element_Tree_Studio_v1_88.html').as_uri())
+            p.goto((root/'Element_Tree_Studio_v1_88_1.html').as_uri())
             f=p.main_frame
         run=f.evaluate
         tap=f.tap if mobile else f.click

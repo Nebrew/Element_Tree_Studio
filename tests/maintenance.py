@@ -9,8 +9,8 @@ from xml.etree import ElementTree
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OLD = 'Element_Tree_Studio_v1_87_1.html'
-NEW = 'Element_Tree_Studio_v1_88.html'
+OLD = 'Element_Tree_Studio_v1_88.html'
+NEW = 'Element_Tree_Studio_v1_88_1.html'
 
 
 def check(page, url, folder):
@@ -24,6 +24,8 @@ def check(page, url, folder):
     # Real storage, same origin, separate versioned paths. No user profile is used.
     page.goto(url + OLD)
     run('recoveryReady')
+    # A stale fallback must not mask the newer IndexedDB project on upgrade.
+    run("localStorage.setItem(fallbackKey,JSON.stringify({time:1,json:JSON.stringify(project())}))")
     key('Shift+u')
     run('storeProject()')
     page.goto(url + NEW)

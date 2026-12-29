@@ -1,4 +1,4 @@
-// Adapter for the shared v1.88 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.88.1 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.7</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.7.1</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -208,6 +208,26 @@
  svg.addEventListener('touchcancel',()=>{heldTouch=false},true);
  let pendingDeselect=null;
  let pinching=false,distance=0;
+ const HOLD_MS=550,DOUBLE_TAP_MS=320;
+ function cancelCanvasPress(){
+  clearTimeout(hold);lastTap=null;
+ }
+ function scheduleEdit(e,id,prepare){
+  cancelCanvasPress();
+  const press=lastTap={id,time:performance.now(),x:e.clientX,y:e.clientY,pointer:e.pointerId};
+  hold=setTimeout(()=>{
+   if(lastTap!==press||!mobile||current||mode!=='select'||pinching)return;
+   cancelCanvasPress();
+   if(!prepare())return;
+   cancelLabelDrag();
+   heldTouch=e.pointerType==='touch';
+   open('edit');
+  },HOLD_MS);
+ }
+ function resetTouches(){
+  cancelCanvasPress();pendingDeselect=null;heldTouch=false;touches.clear();pinching=false;
+ }
+ window.addEventListener('blur',resetTouches);
  function span(){const [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 
  svg.addEventListener('pointerdown',e=>{
@@ -217,7 +237,7 @@
    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
    svg.setPointerCapture(e.pointerId);
    if(touches.size>1){
-    pendingDeselect=null;clearTimeout(hold);lastTap=null;if(gesture)finish();
+    pendingDeselect=null;cancelCanvasPress();if(gesture)finish();
     pinching=true;distance=span();e.stopImmediatePropagation();return;
    }
   }
@@ -226,20 +246,14 @@
   if(!id){
    const region=e.target.closest('[data-domain-label]')?.dataset.domainLabel;
    const line=e.target.closest('[data-edge]')?.dataset.edge;
-   lastTap=null;
-   if(!region&&!line)return;
-   // Keep tap selection in the editor. A second tap on a label deselects it,
-   // so restore the held label only after the long press has been recognized.
-   const press=lastTap={x:e.clientX,y:e.clientY};
-   hold=setTimeout(()=>{
-    if(lastTap!==press||!mobile||current||mode!=='select'||pinching||gesture)return;
-    lastTap=null;
-    if(region){
-     if(!state.domains.some(d=>d.id===region)||domainId&&domainId!==region)return;
-     if(!domainId){chooseSelection('region',region);updateSelectionModeHint();render()}
-    }else if(edgeId!==line)return;
-    cancelLabelDrag();heldTouch=e.pointerType==='touch';open('edit');
-   },550);
+   if(!region&&!line){cancelCanvasPress();return}
+   scheduleEdit(e,null,()=>{
+    if(gesture)return false;
+    if(!region)return edgeId===line;
+    if(!state.domains.some(d=>d.id===region)||domainId&&domainId!==region)return false;
+    if(!domainId){chooseSelection('region',region);updateSelectionModeHint();render()}
+    return true;
+   });
    return;
   }
   if(multi){
@@ -250,19 +264,17 @@
    }
    e.stopImmediatePropagation();chooseSelection('node',id,{toggle:true});updateSelectionModeHint();render();sync();return;
   }
-  if(lastTap?.id===id&&performance.now()-lastTap.time<320){
-   e.stopImmediatePropagation();lastTap=null;clearTimeout(hold);
+  if(lastTap?.id===id&&performance.now()-lastTap.time<DOUBLE_TAP_MS){
+   e.stopImmediatePropagation();cancelCanvasPress();
    chooseSelection('node',id);setPositionLock();render();
    notify(node(id).locked?lang('位置を固定しました','Position locked'):lang('位置固定を解除しました','Position unlocked'));
    return;
   }
-  lastTap={id,time:performance.now(),x:e.clientX,y:e.clientY};
-  hold=setTimeout(()=>{
-   if(!mobile||current||mode!=='select'||lastTap?.id!==id||!selected.has(id)||pinching)return;
-   lastTap=null;
+  scheduleEdit(e,id,()=>{
+   if(!selected.has(id))return false;
    if(gesture?.type==='node')finish();
-   cancelLabelDrag();heldTouch=e.pointerType==='touch';open('edit');
-  },550);
+   return true;
+  });
  },true);
  svg.addEventListener('pointermove',e=>{
   if(!mobile)return;
@@ -272,7 +284,7 @@
    }
    pendingDeselect=null;
   }
-  if(lastTap&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)>6){clearTimeout(hold);lastTap=null}
+  if(lastTap?.pointer===e.pointerId&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)>LABEL_DRAG_THRESHOLD)cancelCanvasPress();
   if(!touches.has(e.pointerId))return;
   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(!pinching)return;
@@ -293,8 +305,12 @@
      updateSelectionModeHint();
     }
    }
-   if(type==='pointercancel')lastTap=null;
-   clearTimeout(hold);touches.delete(e.pointerId);if(!touches.size)pinching=false;
+   if(lastTap?.pointer===e.pointerId){
+    clearTimeout(hold);
+    // Keep only a completed node tap for double-tap recognition.
+    if(type==='pointercancel'||!lastTap.id)lastTap=null;
+   }
+   touches.delete(e.pointerId);if(!touches.size)pinching=false;
    if(mobile)requestAnimationFrame(sync);
   },true);
  }
