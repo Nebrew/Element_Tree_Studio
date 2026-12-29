@@ -15,12 +15,34 @@
   const b=document.createElement('button');b.textContent=text;b.onclick=fn;row.append(b);return b;
  }
  const panels={files:header,edit:header,tools,regions};
+ const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+ const verticalDock=matchMedia('(orientation:landscape) and (max-height:550px)');
+ const slides=new Map();
+ function drawer(panel,show){
+  const wasOpen=panel.classList.contains('mOpen')&&!panel.classList.contains('mLeaving');
+  slides.get(panel)?.cancel();slides.delete(panel);
+  panel.classList.remove('mLeaving');
+  if(!mobile||!motion.matches||show===wasOpen||!panel.animate){
+   panel.classList.toggle('mOpen',show);return;
+  }
+  panel.classList.add('mOpen');
+  panel.classList.toggle('mLeaving',!show);
+  const off={translate:verticalDock.matches?'100% 0':'0 100%',opacity:0};
+  const visible={translate:'0 0',opacity:1};
+  const anim=panel.animate(show?[off,visible]:[visible,off],{duration:180,easing:'ease-out'});
+  slides.set(panel,anim);
+  anim.onfinish=()=>{
+   if(slides.get(panel)!==anim)return;
+   slides.delete(panel);
+   if(!show)panel.classList.remove('mOpen','mLeaving','mEdit');
+  };
+ }
  function open(name=''){
   if(typing)keyboard(false);
   current=current===name?'':name;
   for(const panel of [header,tools,regions]){
-   panel.classList.toggle('mOpen',panels[current]===panel);
-   panel.classList.toggle('mEdit',current==='edit');
+   drawer(panel,panels[current]===panel);
+   if(!panel.classList.contains('mLeaving'))panel.classList.toggle('mEdit',current==='edit');
    if(panels[current]===panel)panel.scrollTop=0;
   }
   if(!current)document.activeElement?.blur();
@@ -28,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.4.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.4.2</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -36,7 +58,7 @@
  }
  const bar=document.querySelector('.bar');
  const handle=header.querySelector('.mHandle');
- new ResizeObserver(()=>header.style.setProperty('--mobile-handle',handle.offsetHeight+'px')).observe(handle);
+ new ResizeObserver(()=>requestAnimationFrame(()=>header.style.setProperty('--mobile-handle',handle.offsetHeight+'px'))).observe(handle);
  const settings=header.querySelector('.settingsTabs');
  function startOfTab(){
   if(!mobile||current!=='files')return;
@@ -64,8 +86,14 @@
  const menu=button(actions,'',()=>open('files'));
  const modes=document.createElement('div');
  modes.id='mModes';modes.setAttribute('role','group');actions.append(modes);
- const select=button(modes,'',()=>{multi=false;$('selectMode').click();open()});
- const link=button(modes,'',()=>{multi=false;if(mode!=='connect')$('connect').click();open()});
+ function switchMode(side){
+  multi=false;
+  const connect=mode==='select'||(mode==='arrow'&&side==='link');
+  $(connect?'connect':'selectMode').click();
+  open();
+ }
+ const select=button(modes,'',()=>switchMode('pick'));
+ const link=button(modes,'',()=>switchMode('link'));
  const many=button(actions,'',()=>{multi=!multi;$('selectMode').click();open()});
  select.id='mSelect';link.id='mLink';many.id='mMulti';
  const edit=button(actions,'',()=>open('edit'));
@@ -73,7 +101,7 @@
  const remove=button(actions,'',()=>{$('remove').click();open()});
  const region=button(actions,'',()=>open('regions'));
  const more=button(actions,'•••',()=>open('tools'));
- more.id='mTools';menu.id='mFiles';
+ remove.id='mRemove';more.id='mTools';menu.id='mFiles';
  function sync(){
   if(mode!=='select')multi=false;
   modes.dataset.mode=mode;
@@ -107,7 +135,7 @@
    }
   };keys.append(b);
  }
- new ResizeObserver(()=>root.style.setProperty('--dockHeight',dock.offsetHeight+'px')).observe(dock);
+ new ResizeObserver(()=>requestAnimationFrame(()=>root.style.setProperty('--dockHeight',dock.offsetHeight+'px'))).observe(dock);
  new MutationObserver(sync).observe($('statusBar'),{childList:true,subtree:true,characterData:true});
  function apply(){
   mobile=isDemoFrame||(override??narrow.matches);
@@ -233,16 +261,22 @@
   mirror.scrollTop=field.scrollTop;
  }
  for(const type of ['focus','input','selectionchange','click','scroll','select'])field.addEventListener(type,markPosition);
- new ResizeObserver(markPosition).observe(field);
+ new ResizeObserver(()=>requestAnimationFrame(markPosition)).observe(field);
 
  function keyboard(on){
   const start=field.selectionStart,end=field.selectionEnd;
+  // Refocus even after a tap on the readonly field: an existing focus
+  // does not request a keyboard when inputMode changes.
+  typing=false;
   if(document.activeElement===field)field.blur();
   typing=on;
   field.readOnly=mobile&&!typing;
   field.inputMode=field.readOnly?'none':'text';
   toggle.setAttribute('aria-pressed',String(typing));
-  if(on)field.focus();
+  if(on){
+   field.focus({preventScroll:true});
+   if(document.activeElement!==field){keyboard(false);return}
+  }
   field.setSelectionRange(start,end);markPosition();
  }
  const helpers=[];
@@ -273,7 +307,24 @@
  helper('mRight','→','右へ','Move right',()=>change('right'));
  helper('mSpace','␣','スペース','Space',()=>change('space'));
  helper('mDelete','⌫','直前の文字を削除','Backspace',()=>change('delete'));
- const toggle=helper('mKeyboard','⌨','端末キーボード','Device keyboard',()=>keyboard(!typing));
+ const toggle=helper('mKeyboard','⌨','端末キーボード','Device keyboard',()=>{
+  keyboard(!(typing&&document.activeElement===field));
+ });
+ // Keep focus until click so the tap can distinguish closing from reopening.
+ toggle.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)e.preventDefault()});
+ field.addEventListener('blur',()=>{if(typing)keyboard(false)});
+ // Some device keyboards dismiss without blurring. Watch the top-level
+ // viewport (the embedded editor's own viewport may not shrink).
+ const viewport=parent.visualViewport;
+ let fullHeight=viewport?.height,shrunk=false;
+ viewport?.addEventListener('resize',()=>{
+  if(viewport.scale!==1)return;
+  if(!typing){fullHeight=viewport.height;shrunk=false;return}
+  if(fullHeight-viewport.height>120)shrunk=true;
+  else if(shrunk&&viewport.height>=fullHeight-50){
+   shrunk=false;keyboard(false);
+  }
+ });
  new MutationObserver(()=>{
   if(typing&&$('ipaPanel').hidden)keyboard(false);
  }).observe($('ipaPanel'),{attributes:true,attributeFilter:['hidden']});

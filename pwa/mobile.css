@@ -147,3 +147,30 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
 #mCaret{position:absolute;box-sizing:border-box;pointer-events:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;color:transparent;user-select:none}
 #mCaret span{position:relative}
 #mCaret span::before{content:"";position:absolute;left:0;top:0;height:1em;border-left:2px solid var(--accent)}
+.etsPhone #mDock #mRemove,.etsPhone #mIPA #mDelete{
+ background:#b12839;color:white;border-color:#f9919d
+}
+/* Keep the editor above a scrolling key grid. */
+.etsPhone #ipaPanel .ipaKeyboardPane>#ipaKeys{
+ overflow-y:auto;overscroll-behavior-y:contain;max-height:clamp(96px,calc(100dvh - 550px),175px);
+ align-content:start;touch-action:pan-y
+}
+.etsPhone body header.appHeader.mOpen:not(.mEdit):has(#ipaTab[aria-selected=true]){
+ max-height:min(550px,calc(100% - var(--dockHeight) - 6px))!important
+}
+@media(max-height:740px){
+ .etsPhone #ipaPanel #ipaInput{height:46px}
+ .etsPhone #ipaPanel .ipaComposerPane>label{display:none}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .etsPhone body header.appHeader.mOpen:not(.mEdit):has(#ipaTab[aria-selected=true]){
+  max-height:100%!important;width:min(720px,calc(100% - 112px))!important
+ }
+ .etsPhone #ipaPanel .ipaSplitLayout{grid-template-columns:44% minmax(0,1fr)}
+ .etsPhone #ipaPanel .ipaKeyboardPane>#ipaKeys{max-height:max(82px,calc(100dvh - 210px))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .etsPhone .mOpen details[open]>:not(summary){animation:mReveal 160ms ease-out}
+ @keyframes mReveal{from{translate:0 -8px;opacity:0}}
+}
+.etsPhone .mLeaving{pointer-events:none}
