@@ -1,4 +1,4 @@
-// Adapter for the shared v1.84.2 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.85 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.4.3</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.5</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -111,6 +111,7 @@
   }
   redraw.textContent=lang('再整列','Redraw');redraw.title=$('redraw').textContent;
   const has=selected.size||domainId||edgeId||enclosureId;
+  if(mobile&&current==="edit"&&!has){open();return}
   menu.textContent=lang('設定','File');select.textContent=lang('選択','Pick');
   many.textContent=lang('複数','Multi');link.textContent=lang('接続','Link');
   edit.textContent=lang('編集','Edit');remove.textContent=lang('削除','Del');

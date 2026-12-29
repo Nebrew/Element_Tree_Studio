@@ -174,3 +174,5 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
  @keyframes mReveal{from{translate:0 -8px;opacity:0}}
 }
 .etsPhone .mLeaving{pointer-events:none}
+.etsPhone #memberActions{flex-basis:100%}
+.etsPhone #memberActions button,.etsPhone #regionTopEditor #regionEditor .regionEditActions button{min-height:42px;flex:auto}
