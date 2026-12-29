@@ -24,9 +24,9 @@ Select nodes and press F, right-click, or use Lock position. F locks the entire 
 Use the File tab to copy style settings to selected pages or store named presets in this browser.
 
 ## Pages / ページ
-キャンバス下の＋で新規ページ、⧉で複製。ページ一覧で派生段階をまとめて画像にできます。Shift+Jで全体を保存。[ETS Mobile v1.2](pwa/) と複数ページのJSONを共有できます。PC版v1.64やMobile v1.1.2以前に渡す図はタブを右クリックして「単独JSONを保存」を選択してください。
+キャンバス下の＋で新規ページ、⧉で複製。ページ一覧で派生段階をまとめて画像にできます。Shift+Jで全体を保存。[ETS Mobile v1.4](pwa/) と複数ページのJSONを共有できます。PC版v1.64やMobile v1.1.2以前に渡す図はタブを右クリックして「単独JSONを保存」を選択してください。
 
-Use + to add a page and ⧉ to duplicate it. Open Pages to export a sequence. Shift+J saves the entire project. Right-click a tab to save a single diagram compatible with [v1.64](Element_Tree_Studio_v1_64.html). [ETS Mobile v1.2](pwa/) supports the same multi-page projects with independent autosave.
+Use + to add a page and ⧉ to duplicate it. Open Pages to export a sequence. Shift+J saves the entire project. Right-click a tab to save a single diagram compatible with [v1.64](Element_Tree_Studio_v1_64.html). [ETS Mobile v1.4](pwa/) supports the same multi-page projects with independent autosave.
 
 ## Language / 言語
 Use the 🌐 menu next to Dark mode to switch between English and Japanese without reloading. The initial language follows the browser (Japanese for ja, English otherwise). Your choice is stored locally when available. It is independent of diagram JSON.

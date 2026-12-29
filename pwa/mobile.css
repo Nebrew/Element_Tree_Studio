@@ -101,3 +101,25 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
  .etsPhone #helpTabs button{flex:none}
 }
 .etsPhone header.mOpen{overflow-anchor:none}
+.etsPhone .bar .foldPanel{display:none!important}
+.etsPhone #pageTools #pageBar{flex-basis:100%;overflow:auto}
+.etsPhone #previousTools:has(#diffToggle:disabled):has(#previousToggle:disabled){display:none}
+.etsPhone #previousTools{width:100%;box-sizing:border-box;justify-content:center;gap:3px 10px}
+.etsPhone #pageTools #diffLegend:not([hidden]){display:flex;overflow:auto;white-space:nowrap;gap:8px;padding:4px;font-size:12px;align-items:center}
+.etsPhone #pageTools #diffLegend>*{flex:none}
+.etsPhone #pageTools{max-height:32%;overflow:auto}
+.etsPhone .mOpen #mirrorX{min-height:42px}
+.etsPhone .mOpen .ipaRecent{min-height:38px}
+.etsPhone .mOpen #modeHint{display:none}
+.etsPhone .mOpen :is(#tierUp,#tierDown,#component,#regionV){min-height:42px}
+.etsPhone .layout>aside.mOpen{width:auto;visibility:visible;transform:none}
+.etsPhone #pageTools #diffLegend:not([hidden]){flex-basis:100%;flex-wrap:nowrap;max-height:none}
+.touchLesson #toast{display:none!important}
+#touchRing{position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);width:36px;height:36px;border:3px solid #ffd56c;border-radius:50%;background:#ffb32344;box-shadow:0 0 0 2px #392909aa}
+#touchRing.twice{animation:touchPulse .55s 2}
+#touchRing.down{animation:touchSlide 1.25s both}
+#touchRing.left{animation:touchLeft 1.25s both}
+@keyframes touchPulse{50%{scale:.8;background:#ffd56cbb}}
+@keyframes touchSlide{from{translate:0}to{translate:0 var(--delta)}}
+@keyframes touchLeft{to{translate:var(--dx) 0}}
+@media(prefers-reduced-motion:reduce){#touchRing{animation:none!important}}

@@ -1,4 +1,4 @@
-// Adapter for the shared v1.77 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.84.1 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -27,7 +27,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.2.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.4</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -80,19 +80,13 @@
   select.hidden=!!has;
   for(const [b,on] of [[many,multi],[link,mode!=='select'],[menu,current==='files'],[edit,current==='edit'],[region,current==='regions'],[more,current==='tools']])b.setAttribute('aria-pressed',!!on);
  }
- let previous=null;
- document.addEventListener('pointerdown',e=>{if(!keys.contains(e.target))previous=null},true);
  for(const key of [...$('elements').children,$('emptyElementAdd')]){
   const b=key.cloneNode(false);b.removeAttribute('id');b.textContent=key.id?'＋':key.textContent;
   b.onclick=()=>{
    open();
    if(key.id)key.click();
    else {
-    // The editor clears its keyboard sequence on pointerdown.
-    pendingProjectionTap=previous;
-    insertElementFromKeyboard({key:key.textContent.slice(1,-1)});
-    previous=pendingProjectionTap;
-    pendingProjectionTap=null;
+    insertElementTap(key.textContent.slice(1,-1),b,performance.now());
    }
    const n=node(activeSelectionId);
    if(!n)return;
@@ -105,12 +99,13 @@
  new ResizeObserver(()=>root.style.setProperty('--dockHeight',dock.offsetHeight+'px')).observe(dock);
  new MutationObserver(sync).observe($('statusBar'),{childList:true,subtree:true,characterData:true});
  function apply(){
-  mobile=override??narrow.matches;
-  root.classList.toggle('etsPhone',mobile);view.textContent=mobile?'PC':'Mobile';
-  multi=false;open();requestAnimationFrame(()=>{updateHeaderHeight();render()});
+  mobile=isDemoFrame||(override??narrow.matches);
+  if(mobile){workspace.classList.remove('hideLeft','hideRight');syncPanels()}
+  root.classList.toggle('etsPhone',mobile);if(!isDemoFrame)view.textContent=mobile?'PC':'Mobile';
+  multi=false;placeLegend();open();requestAnimationFrame(()=>{updateHeaderHeight();render()});
  }
- narrow.onchange=apply;view.onclick=()=>{override=!mobile;apply()};
- for(const id of ['regionV','regionC','regionCV','regionCustom']){
+ narrow.onchange=apply;if(!isDemoFrame)view.onclick=()=>{override=!mobile;apply()};
+ for(const id of ['tierDown','tierUp','component','mirrorX','regionV','regionC','regionCV','regionCustom']){
   $(id).addEventListener('click',()=>{if(mobile)open()});
  }
  const touches=new Map();
@@ -206,5 +201,9 @@
    if(mobile)requestAnimationFrame(sync);
   },true);
  }
+ const legend=$('diffLegend');
+ const holder=legend.parentNode;
+ function placeLegend(){(mobile?$('pageTools'):holder).append(legend)}
  apply();
+ if(isDemoFrame)startTouchLesson({open,menu,more,link,edit,region,redraw,keys,close:header.querySelector('.mHandle button')});
 })();
