@@ -9,7 +9,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','dialog']:
         p.on(event,lambda e:errors.append(str(e)))
-    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_1.html').as_uri()
+    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_2.html').as_uri()
     run=p.evaluate
     p.goto(url)
     def button(ch):return p.locator('.elementButton',has_text='|'+ch+'|')
@@ -28,7 +28,10 @@ with sync_playwright() as w:
     p.click('#tutorial')
     button('A').dblclick()
     button('U').click()
-    p.click('#tierDown')
+    box=p.locator('#drawing [data-node]').nth(2).bounding_box()
+    x,y=box['x']+box['width']/2,box['y']+box['height']/2
+    dy=run('state.tierGap*svg.getScreenCTM().d')
+    p.mouse.move(x,y);p.mouse.down();p.mouse.move(x,y+dy,steps=8);p.mouse.up()
     assert run('state.nodes[2].tier===state.nodes[0].tier && state.nodes[2].x>state.nodes[0].x')
     assert run('state.nodes.length===3 && state.edges.length===1')
     def advance():

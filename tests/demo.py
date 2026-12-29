@@ -10,7 +10,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','filechooser','dialog']:
         p.on(event,lambda obj:errors.append(str(obj)))
-    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_1.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_84_2.html').as_uri())
     run=p.evaluate
     run("add('H');addPage(true);add('I');zoom(1.2)")
     p.click('#tutorial')
@@ -27,6 +27,12 @@ with sync_playwright() as w:
     p.wait_for_timeout(1950)
     assert f.evaluate('JSON.stringify(state)')==frozen
     p.click('.demoBar button:nth-of-type(2)')
+    f.wait_for_function('state.nodes.length===3 && state.nodes[2].y>tierY(1)+2 && state.nodes[2].tier===1',timeout=30000)
+    assert f.evaluate("""()=>{
+        const u=drawing.querySelectorAll('[data-node]')[2].getBoundingClientRect();
+        const ring=document.querySelector('.demoRing').getBoundingClientRect();
+        return Math.abs(u.top+u.height/2-ring.top-ring.height/2)<2 && u.top>drawing.querySelectorAll('[data-node]')[1].getBoundingClientRect().top;
+    }""")
     p.wait_for_function("document.querySelector('.demoInfo span').textContent.includes('終了しました')",timeout=120000)
     assert f.evaluate("""state.nodes.length===3 && state.nodes.every(n=>n.size===30 && !n.head) && state.edges.length===2 && state.domains[0]?.label==="V" && state.domains[0].members.length===3 && state.nodes.map(n=>n.tier).join()==='3,2,3' && state.nodes[2].x<state.nodes[0].x && pages.length===1""")
     assert run(snapshot)==before
