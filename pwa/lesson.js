@@ -16,7 +16,7 @@ function startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,cl
  const history=document.querySelector('.mHistory');
  const tools=[more,'••• で操作を開きます。','Open tools with •••.'];
  const title=[
-  ['|A| を2回素早くタップ。|U| を追加し、••• で1段下げます。','Double-tap |A|, add |U| and lower it via •••.'],
+  ['|A| を2回素早くタップ。|U| を追加し、下の |A| と同じ段までドラッグします。','Double-tap |A|, add |U| and drag it down to the lower |A|’s level.'],
   ['接続で上の |A| と |U| をタップ。同じ2点で解除し、↶ で復元。','Link top |A| to |U|. Repeat to unlink, then undo with ↶.'],
   ['下の |A| を左へドラッグ。編集で文字サイズを変え、閉じて ↶。','Drag lower |A| left. Edit its size, close, then tap ↶.'],
   ['再整列で接続と段を保って横位置を整えます。','Tap Redraw to align nodes without changing levels or links.'],
@@ -26,8 +26,12 @@ function startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,cl
  ];
  const scenes=[
   [[element('A'),'|A| を素早く2回タップして投射を作ります。','Double-tap |A| to project it.',b=>{b.click();b.click()},'twice'],
-   [element('U'),'|U| を1回タップします。','Tap |U| once.'],tools,
-   [$('tierDown'),'|U| を1段下げます。','Lower |U| one level.']],
+   [element('U'),'|U| を1回タップします。','Tap |U| once.'],
+   [item(2),'|U| を下の |A| と同じ段までドラッグします。','Drag |U| down to the level of the lower |A|.',()=>{
+    const u=state.nodes[2];
+    u.y=tierY(u.tier);
+    shiftTier(state.nodes[0].tier-u.tier);
+   },'lowerU']],
   [[link,'接続をタップします。','Tap Link.'],
    [item(1),'上の |A| をタップ。','Tap the upper |A|.',begin],
    [item(2),'|U| に接続します。','Connect to |U|.',end],
@@ -84,13 +88,30 @@ function startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,cl
   ring.style.setProperty('--dx',-50*svg.clientWidth/state.view.w+'px');
   ring.className=c[4]||'tap';
  }
+ // Follow the moving SVG node with the touch ring, including after rotation.
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let dragTime=0,lastFrame=0,raf;
+ function dragU(now){
+  if(paused||!phase||reduced.matches)return;
+  if(lastFrame)dragTime+=now-lastFrame;
+  lastFrame=now;
+  const [lower,,u]=state.nodes;
+  const t=Math.max(0,Math.min(1,(dragTime-220)/1000));
+  u.y=tierY(u.tier)+(tierY(lower.tier)-tierY(u.tier))*t;
+  renderDiagram();show(scenes[step][index]);
+  if(t<1)raf=requestAnimationFrame(dragU);
+ }
  function tick(){
   if(paused||done)return;
   const c=scenes[step][index];
   if(!phase){
    labels();tip.textContent=text(c[1],c[2]);center();show(c);phase=1;
+   if(c[4]==='lowerU'){
+    dragTime=lastFrame=0;
+    raf=requestAnimationFrame(dragU);
+   }
   }else{
-   ring.hidden=true;act(c);center();phase=0;
+   cancelAnimationFrame(raf);ring.hidden=true;act(c);center();phase=0;
    if(++index===scenes[step].length){
     index=0;
     if(step===6){
@@ -111,7 +132,12 @@ function startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,cl
  play.onclick=()=>{
   if(manual||done)return jump(done?0:step,false);
   paused=!paused;clearTimeout(timer);labels();
-  if(!paused)timer=setTimeout(tick,400);
+  cancelAnimationFrame(raf);
+  if(!paused){
+   const moving=phase&&scenes[step][index][4]==='lowerU';
+   if(moving){lastFrame=0;raf=requestAnimationFrame(dragU)}
+   timer=setTimeout(tick,moving?Math.max(150,1500-dragTime):400);
+  }
  };
  followEnabled=false;smoothFollowEnabled=false;
  document.documentElement.classList.add('touchLesson');

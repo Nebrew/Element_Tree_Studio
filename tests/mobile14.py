@@ -26,7 +26,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         box=f.locator('#mDock .elementButton').nth(2).bounding_box()
         for _ in range(2):p.touchscreen.tap(box['x']+15,box['y']+15)
         assert f.evaluate('state.nodes.length===2&&state.edges.length===1')
-    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','mobile-v1.4.1','pwa'):
+    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','mobile-v1.4.1','mobile-v1.4.2','pwa'):
         f=load(path)
         tap_pair(f)
         print(path,'projection OK')
@@ -79,8 +79,18 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     assert f.evaluate(locked)
     f.tap('#mFiles')
     f.tap('#mDock .elementButton:nth-child(5)')
-    f.tap('#mTools')
-    f.tap('#tierDown')
+    # Drag U down one level with a touch, without opening the tools drawer.
+    f.tap('#fit')
+    p.wait_for_timeout(300)
+    box=f.locator('#drawing [data-node]').nth(2).bounding_box()
+    x,y=box['x']+box['width']/2,box['y']+box['height']/2
+    dy=f.evaluate('state.tierGap*svg.getScreenCTM().d')
+    touch=c.new_cdp_session(p)
+    for i in range(9):
+        touch.send('Input.dispatchTouchEvent',dict(type='touchMove' if i else 'touchStart',
+            touchPoints=[dict(x=x,y=y+dy*i/8)]))
+    touch.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+    touch.detach()
     assert f.evaluate('state.nodes[0].tier===state.nodes[2].tier')
     f.tap('#mLink')
     for count in (2,1):
@@ -104,6 +114,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     c.set_offline(True)
     p.tap('#learn')
     p.wait_for_selector('#counter:text("1/7")')
+    g=p.frames[-1]
+    g.wait_for_function('state.nodes.length===3 && state.nodes[2].y>tierY(state.nodes[2].tier)+2 && state.nodes[2].tier<state.nodes[0].tier',timeout=20000)
+    assert g.evaluate('''()=>{const r=drawing.querySelectorAll('[data-node]')[2].getBoundingClientRect();
+      return Math.abs(r.top+r.height/2-parseFloat($('touchRing').style.top))<2 && !document.querySelector('.mOpen')}''')
     p.tap('#play')
     p.tap('#practice')
     p.wait_for_selector('#counter:text("練習")')

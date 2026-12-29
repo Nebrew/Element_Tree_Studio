@@ -1,5 +1,8 @@
 # 更新履歴
 
+## v1.84.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_84_2.html)
+- 基本編の最初に、|U| を下の |A| と同じ段までドラッグする操作を紹介します。手動ガイドでは移動する |U| を強調します。
+
 ## v1.84.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_84_1.html)
 - 基本編のガイドと自動実演を7段階に改訂しました。Aの投射から始め、Uを1段下げる操作、接続線の削除と復元、文字サイズの変更を紹介します。
 - V領域を作る前に、構造全体をまとめてドラッグし、左右反転する操作を追加しました。

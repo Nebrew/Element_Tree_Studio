@@ -9,8 +9,8 @@ from xml.etree import ElementTree
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OLD = 'Element_Tree_Studio_v1_84.html'
-NEW = 'Element_Tree_Studio_v1_84_1.html'
+OLD = 'Element_Tree_Studio_v1_84_1.html'
+NEW = 'Element_Tree_Studio_v1_84_2.html'
 
 
 def check(page, url, folder):
