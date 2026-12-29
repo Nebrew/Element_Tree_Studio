@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.85　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_85.html)
+- 選択ノードの右クリックメニューと編集欄に「既存領域に追加」「所属領域から除外」を追加。候補を選ぶと図で対象の領域を確認できます。
+- 領域ラベルから「所属ノードを編集」を開き、図や一覧で複数の所属をまとめて変更できます。確定後は1回の「元に戻す」で復元できます。Yの操作も引き続き使えます。
+
 ## v1.84.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_84_2.html)
 - 基本編の最初に、|U| を下の |A| と同じ段までドラッグする操作を紹介します。手動ガイドでは移動する |U| を強調します。
 

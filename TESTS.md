@@ -1,3 +1,6 @@
+# PC v1.85 / Mobile v1.5
+Linux Chromium の tests/membership.py でPC英語表示とモバイル日本語タッチ操作を検証。同名領域の識別、追加・除外、所属一括編集、空領域の防止、取消・Undo、Y操作を確認。iOS・Android実機は未検証。
+
 # PC v1.84.2 / Mobile v1.4.3
 Linux Chromiumで基本編の単独ノードの段変更をマウス・タッチ入力で検査。実演中のノードと強調枠・タッチ位置、練習データの分離、日英の説明カード配置を確認。iOS・Android実機は未検証。
 
