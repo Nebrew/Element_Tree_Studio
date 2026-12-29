@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.7.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.8</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -159,9 +159,106 @@
  }
  new ResizeObserver(()=>requestAnimationFrame(()=>root.style.setProperty('--dockHeight',dock.offsetHeight+'px'))).observe(dock);
  new MutationObserver(sync).observe($('statusBar'),{childList:true,subtree:true,characterData:true});
+ // Keep the editor's numeric fields and change handlers as the source of truth.
+ const sizeFields=[$('nodeSize'),$('regionSize')];
+ const picker=document.createElement('dialog');
+ picker.id='mSizePicker';picker.setAttribute('aria-labelledby','mSizeTitle');
+ picker.innerHTML='<div class="mSizeHead"><button type="button"></button><strong id="mSizeTitle"></strong><button type="button"></button></div><div class="mSizeBody"><div class="mSizeRail"><div id="mSizeWheel" role="spinbutton" tabindex="0" aria-labelledby="mSizeTitle"></div></div><input id="mSizeNumber" type="number" inputmode="numeric" aria-labelledby="mSizeTitle" hidden><button type="button"></button></div>';
+ document.body.append(picker);
+ const [cancelSize,saveSize,switchSize]=picker.querySelectorAll('button');
+ const wheel=$('mSizeWheel'),number=$('mSizeNumber'),rail=wheel.parentNode;
+ let sizing=null;
+ function previewSize(value){
+  const s=sizing;
+  if(!s||s.value===value)return;
+  s.value=value;
+  wheel.setAttribute('aria-valuenow',value);
+  wheel.querySelector('.chosen')?.classList.remove('chosen');
+  wheel.children[value-s.min]?.classList.add('chosen');
+  // Restore the live model before any autosave, undo or export can run.
+  const before=s.targets.map(t=>t[s.prop]);
+  try{
+   s.targets.forEach(t=>t[s.prop]=value);
+   domainRectCache=null;renderDiagram();
+  }finally{
+   s.targets.forEach((t,i)=>t[s.prop]=before[i]);
+   domainRectCache=null;
+  }
+ }
+ function readWheel(){
+  const s=sizing;
+  if(!s||rail.hidden||!wheel.clientHeight)return;
+  const i=Math.round(wheel.scrollTop/wheel.firstElementChild.offsetHeight);
+  previewSize(Math.max(s.min,Math.min(s.max,s.min+i)));
+ }
+ function alignWheel(){
+  if(sizing&&!rail.hidden)wheel.scrollTop=(sizing.value-sizing.min)*wheel.firstElementChild.offsetHeight;
+ }
+ function finishSize(commit=false){
+  const s=sizing;
+  if(!s)return;
+  if(commit){
+   if(!number.hidden&&!number.reportValidity())return;
+   readWheel();
+  }
+  sizing=null;picker.close();root.classList.remove('mSizing');
+  if(commit&&s.targets.some(t=>t[s.prop]!==s.value)){
+   s.field.value=s.value;
+   s.field.dispatchEvent(new Event('change',{bubbles:true}));
+  }else renderDiagram();
+ }
+ function showSizes(field){
+  const region=field.id==='regionSize';
+  const targets=region?[currentDomain()].filter(Boolean):selectedNodes();
+  if(!targets.length||sizing)return;
+  const min=+field.min,max=+field.max;
+  sizing={field,targets,min,max,prop:region?'fontSize':'size'};
+  $('mSizeTitle').textContent=region?lang('領域名の文字サイズ','Label size'):lang('文字サイズ','Node size');
+  cancelSize.textContent=lang('キャンセル','Cancel');
+  saveSize.textContent=lang('決定','Done');
+  switchSize.textContent=lang('数値入力','Type size');
+  number.hidden=true;rail.hidden=false;
+  Object.assign(number,{min,max,step:1,required:true});
+  wheel.setAttribute('aria-valuemin',min);wheel.setAttribute('aria-valuemax',max);
+  wheel.replaceChildren();
+  for(let n=min;n<=max;n++){
+   const row=document.createElement('div');row.textContent=n;row.setAttribute('aria-hidden','true');
+   row.onclick=()=>{previewSize(n);alignWheel()};wheel.append(row);
+  }
+  root.classList.add('mSizing');picker.showModal();
+  previewSize(Math.max(min,Math.min(max,Math.round(+field.value))));
+  alignWheel();wheel.focus({preventScroll:true});
+ }
+ wheel.onscroll=readWheel;
+ wheel.onkeydown=e=>{
+  const s=sizing;
+  const n={ArrowDown:s.value+1,ArrowUp:s.value-1,Home:s.min,End:s.max}[e.key];
+  if(n!==undefined){e.preventDefault();previewSize(Math.min(s.max,Math.max(s.min,n)));alignWheel()}
+ };
+ switchSize.onclick=()=>{
+  if(number.hidden){
+   readWheel();number.value=sizing.value;rail.hidden=true;number.hidden=false;
+   switchSize.textContent=lang('ホイール','Wheel');number.focus();number.select();
+  }else{
+   number.hidden=true;rail.hidden=false;alignWheel();wheel.focus();
+   switchSize.textContent=lang('数値入力','Type size');
+  }
+ };
+ number.oninput=()=>{if(number.validity.valid)previewSize(+number.value)};
+ cancelSize.onclick=()=>finishSize();saveSize.onclick=()=>finishSize(true);
+ picker.oncancel=e=>{e.preventDefault();finishSize()};
+ picker.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();finishSize(true)}};
+ picker.onclick=e=>{if(e.target===picker&&e.clientY<picker.getBoundingClientRect().top)finishSize()};
+ for(const field of sizeFields){
+  field.addEventListener('click',()=>{if(mobile)showSizes(field)});
+  field.addEventListener('keydown',e=>{if(mobile&&['Enter',' '].includes(e.key)){e.stopImmediatePropagation();e.preventDefault();showSizes(field)}},true);
+ }
+ window.addEventListener('pagehide',()=>finishSize());
  function apply(){
+  finishSize();
   mobile=isDemoFrame||(override??narrow.matches);
   if(mobile){workspace.classList.remove('hideLeft','hideRight');syncPanels()}
+  for(const field of sizeFields)field.readOnly=mobile;
   keyboard(false);
   root.classList.toggle('etsPhone',mobile);if(!isDemoFrame)view.textContent=mobile?'PC':'Mobile';
   multi=false;placeLegend();open();requestAnimationFrame(()=>{updateHeaderHeight();render()});
