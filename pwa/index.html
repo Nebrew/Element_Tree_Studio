@@ -53,20 +53,20 @@ const say=(jp,en)=>document.querySelector('#status').textContent=ja?jp:en;
 const help=document.querySelector('#help');
 help.textContent=ja?'使い方':'Help';
 const guide=document.querySelector('#guide');
-document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.7.1';
+document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.8';
 guide.querySelector('button').textContent=ja?'閉じる':'Close';
 const article=guide.querySelector('article');
 help.onclick=()=>{guide.showModal();article.scrollTop=0};
 const sections=ja?[
  ['基本操作','「練習」で全7段階の実演を開始します。「試す」で見本を操作できます。段階を変えると練習内容はリセットされます。','選択・接続はどちらをタップしても切り替わります。2本指で拡大・縮小できます。PCボタンで通常表示に戻ります。'],
- ['ノードと接続線','エレメントを素早く2回押すと上下2段を作成します。ノードをダブルタップすると位置を固定・解除できます。','選択モードでノード・領域名・接続線を長押しすると編集できます。「複数」ではタップで選択・解除し、選択済みのノードをまとめてドラッグできます。','接続中に同じ2点を再指定すると接続を解除します。ノードをドラッグすると選択モードに戻ります。「•••」から段の移動、構造全体の選択、左右反転ができます。'],
+ ['ノードと接続線','ノード・領域名の文字サイズ欄をタップし、ホイールか数値入力で調整します。図を確認して「決定」を押します。','エレメントを素早く2回押すと上下2段を作成します。ノードをダブルタップすると位置を固定・解除できます。','選択モードでノード・領域名・接続線を長押しすると編集できます。「複数」ではタップで選択・解除し、選択済みのノードをまとめてドラッグできます。','接続中に同じ2点を再指定すると接続を解除します。ノードをドラッグすると選択モードに戻ります。「•••」から段の移動、構造全体の選択、左右反転ができます。'],
  ['領域ラベル','選択モードで領域名をドラッグし、薄く表示された位置で指を放すと、その角に移動します。内側・外側の設定は変わりません。','ノードを選んで「編集」から既存領域に追加・除外できます。領域名を選び「編集」→「所属ノードを編集」で一括変更できます。'],
  ['IPA入力','記号を長押しすると名称が表示されます。⌨で端末のキーボードを開閉します。⌫は結合記号も1つずつ削除します。'],
  ['ページと保存','下部のページ欄で切り替え、＋で追加、⋯でページ操作ができます。2ページ目以降では差分や前ページを表示できます。','自動保存は通常版と別です。図の移動やバックアップにはJSONを使ってください。'],
  ['インストールと更新','iPhoneではSafariの共有から「ホーム画面に追加」を選びます。追加したアイコンからオンラインで一度開き、オフライン準備完了を確認してください。','更新時は保存後にPWAの全画面を閉じて開き直してください。']
 ]:[
  ['Getting started','Learn starts a seven-step demo. Try opens a practice copy that resets when you change steps.','Tap either side to switch between Pick and Link. Pinch to zoom. PC restores the original layout.'],
- ['Nodes and links','Tap an element button twice quickly to project it. Double-tap a node to lock or unlock its position.','In Pick, hold a node, domain label or line to edit it. In Multi, tap to toggle selection or drag a selected node to move the group.','Link the same pair again to unlink. Drag a node in Link to return to Pick. Open ••• for level changes, tree selection and flipping.'],
+ ['Nodes and links','Tap a node or domain font size. Scroll or type a value, preview the result and tap Done.','Tap an element button twice quickly to project it. Double-tap a node to lock or unlock its position.','In Pick, hold a node, domain label or line to edit it. In Multi, tap to toggle selection or drag a selected node to move the group.','Link the same pair again to unlink. Drag a node in Link to return to Pick. Open ••• for level changes, tree selection and flipping.'],
  ['Domain labels','In Pick, drag a label and release to snap to the highlighted corner. The inside or outside setting stays the same.','Use Edit on nodes to add or remove them from a domain. Select a label, then Edit → Edit members to change the whole set.'],
  ['IPA input','Hold a symbol for its name. Tap ⌨ to toggle the device keyboard. ⌫ removes one character or combining mark at a time.'],
  ['Pages and saving','Use the page bar to switch pages, + to add and ⋯ for actions. Compare or overlay from page 2 onward.','Autosave is separate from the regular editor. Use JSON for transfers and backups.'],
