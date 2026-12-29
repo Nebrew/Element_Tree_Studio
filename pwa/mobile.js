@@ -94,6 +94,22 @@
  }
  const select=button(modes,'',()=>switchMode('pick'));
  const link=button(modes,'',()=>switchMode('link'));
+ // A touch drag can suppress the next synthesized click on some browsers.
+ // Handle touch release directly, retaining ordinary mouse and keyboard clicks.
+ for(const [b,side] of [[select,'pick'],[link,'link']]){
+  let start=null;
+  b.addEventListener('touchstart',e=>{
+   start=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  b.addEventListener('touchcancel',()=>{start=null});
+  b.addEventListener('touchend',e=>{
+   const down=start;start=null;
+   if(!down||!e.cancelable)return;
+   e.preventDefault();
+   const end=e.changedTouches[0];
+   if(!e.touches.length&&down.identifier===end.identifier&&Math.hypot(end.clientX-down.clientX,end.clientY-down.clientY)<12)switchMode(side);
+  },{passive:false});
+ }
  const many=button(actions,'',()=>{multi=!multi;$('selectMode').click();open()});
  select.id='mSelect';link.id='mLink';many.id='mMulti';
  const edit=button(actions,'',()=>open('edit'));
