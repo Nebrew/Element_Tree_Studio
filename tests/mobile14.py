@@ -26,22 +26,59 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         box=f.locator('#mDock .elementButton').nth(2).bounding_box()
         for _ in range(2):p.touchscreen.tap(box['x']+15,box['y']+15)
         assert f.evaluate('state.nodes.length===2&&state.edges.length===1')
-    for path in ('mobile-v1.2.1','mobile-v1.3','pwa'):
+    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','pwa'):
         f=load(path)
         tap_pair(f)
         print(path,'projection OK')
+    # Touch adapter
+    # Switching modes must not toggle back on a repeated Link tap.
+    pos=f.locator('#mModes').bounding_box()
+    for selector,mode,multi in [
+        ('#mMulti','select','true'),('#mLink','connect','false'),
+        ('#mLink','connect','false'),('#mMulti','select','true'),
+        ('#mSelect','select','false')]:
+        f.tap(selector)
+        assert f.evaluate('mode')==mode
+        assert f.get_attribute('#mMulti','aria-pressed')==multi
+        assert f.locator('#mModes').bounding_box()==pos
+    f.tap('#mFiles')
+    f.tap('#ipaTab')
+    f.tap('#ipaInput')
+    locked='document.querySelector("#ipaInput").readOnly && $("ipaInput").inputMode==="none"'
+    assert f.evaluate(locked)
+    f.tap('#ipaKeys button')
+    assert f.evaluate(locked+' && $("ipaInput").value.length>0')
+    f.evaluate('''()=>{const t=$("ipaInput"); t.value="ã𝼀";t.setSelectionRange(4,4)}''')
+    f.tap('#mLeft')
+    f.tap('#mDelete')
+    assert f.input_value('#ipaInput')=='a𝼀'
+    f.tap('#mRight')
+    f.tap('#mDelete')
+    f.tap('#mSpace')
+    assert f.input_value('#ipaInput')=='a '
+    f.evaluate('$("ipaInput").setSelectionRange(0,2)')
+    f.tap('#mSpace')
+    assert f.input_value('#ipaInput')==' '
+    f.tap('#mKeyboard')
+    assert f.evaluate('!$("ipaInput").readOnly && document.activeElement===$("ipaInput")')
+    f.tap('#mKeyboard')
+    assert f.evaluate(locked)
+    f.tap('#mKeyboard')
+    f.tap('#fileTab')
+    assert f.evaluate(locked)
+    f.tap('#mFiles')
     f.tap('#mDock .elementButton:nth-child(5)')
-    f.tap('#mDock button:nth-child(9)')
+    f.tap('#mTools')
     f.tap('#tierDown')
     assert f.evaluate('state.nodes[0].tier===state.nodes[2].tier')
-    f.tap('#mDock button:nth-child(4)')
+    f.tap('#mLink')
     for count in (2,1):
         for i in (1,2):
             f.tap('[data-node="'+f.evaluate('state.nodes[%d].id'%i)+'"]')
         assert f.evaluate('state.edges.length')==count
     f.tap('.mHistory')
     assert f.evaluate('state.edges.length===2')
-    f.tap('#mDock button:nth-child(4)')
+    f.tap('#mSelect')
     f.tap('#pageBar>button:nth-last-child(2)')
     f.tap('#previousTools label:nth-child(2)')
     assert f.evaluate('previousEnabled')
