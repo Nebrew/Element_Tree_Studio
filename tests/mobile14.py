@@ -26,16 +26,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         box=f.locator('#mDock .elementButton').nth(2).bounding_box()
         for _ in range(2):p.touchscreen.tap(box['x']+15,box['y']+15)
         assert f.evaluate('state.nodes.length===2&&state.edges.length===1')
-    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','pwa'):
+    for path in ('mobile-v1.2.1','mobile-v1.3','mobile-v1.4','mobile-v1.4.1','pwa'):
         f=load(path)
         tap_pair(f)
         print(path,'projection OK')
     # Touch adapter
-    # Switching modes must not toggle back on a repeated Link tap.
+    # Switching modes must toggle back on a repeated Link tap.
     pos=f.locator('#mModes').bounding_box()
     for selector,mode,multi in [
         ('#mMulti','select','true'),('#mLink','connect','false'),
-        ('#mLink','connect','false'),('#mMulti','select','true'),
+        ('#mLink','select','false'),('#mSelect','connect','false'),
+        ('#mMulti','select','true'),('#mSelect','connect','false'),
         ('#mSelect','select','false')]:
         f.tap(selector)
         assert f.evaluate('mode')==mode
@@ -44,6 +45,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     f.tap('#mFiles')
     f.tap('#ipaTab')
     f.tap('#ipaInput')
+    assert f.evaluate('''()=>{
+      const y=$("ipaInput").getBoundingClientRect().top,keys=$("ipaKeys");
+      keys.scrollTop=keys.scrollHeight;
+      const ok=keys.scrollTop>0&&$("ipaInput").getBoundingClientRect().top===y;
+      keys.scrollTop=0;return ok;
+    }''')
     locked='document.querySelector("#ipaInput").readOnly && $("ipaInput").inputMode==="none"'
     assert f.evaluate(locked)
     f.tap('#ipaKeys button')
@@ -64,6 +71,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     f.tap('#mKeyboard')
     assert f.evaluate(locked)
     f.tap('#mKeyboard')
+    f.evaluate('$("ipaInput").blur()')
+    assert f.evaluate(locked)
+    f.tap('#mKeyboard')
+    assert f.evaluate('document.activeElement===$("ipaInput")&&!$("ipaInput").readOnly')
     f.tap('#fileTab')
     assert f.evaluate(locked)
     f.tap('#mFiles')
@@ -97,6 +108,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     p.tap('#practice')
     p.wait_for_selector('#counter:text("練習")')
     g=p.frames[-1]
+    g.wait_for_function('!document.body.inert')
     tap_pair(g)
     for n in range(2,8):
         p.tap('#forward')
