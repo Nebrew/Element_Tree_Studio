@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.88.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88_2.html)
+
+- モード切替の左端に残っていた帯を削除。初回公開時の保守版を v1.88.1 に復元し、同じ番号で一時配布された表示修正版を v1.88.2 に分離。
+
 ## v1.88.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88_1.html)
 
 - 領域枠の自動調整を吸着候補にも反映。ドラッグの中断処理を整理。

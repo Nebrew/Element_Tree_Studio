@@ -8,7 +8,7 @@ with sync_playwright() as w:
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.set_default_timeout(7000)
-    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_88_1.html').as_uri()
+    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_88_2.html').as_uri()
     for lang,width,height,step in [('en',2560,1300,5),('ja',1366,850,1),('en',1920,1080,4),('ja',1024,768,3)]:
         p.set_viewport_size(dict(width=width,height=height))
         p.goto(url+f'?demo={step}&site={lang}')
