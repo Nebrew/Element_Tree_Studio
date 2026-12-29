@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.5</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.5.1</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -194,7 +194,26 @@
    }
   }
   const id=e.target.closest('[data-node]')?.dataset.node;
-  if(!id||mode!=='select')return;
+  if(mode!=='select'||e.button!==0)return;
+  if(!id){
+   const region=e.target.closest('[data-domain-label]')?.dataset.domainLabel;
+   const line=e.target.closest('[data-edge]')?.dataset.edge;
+   lastTap=null;
+   if(!region&&!line)return;
+   // Keep tap selection in the editor. A second tap on a label deselects it,
+   // so restore the held label only after the long press has been recognized.
+   const press=lastTap={x:e.clientX,y:e.clientY};
+   hold=setTimeout(()=>{
+    if(lastTap!==press||!mobile||current||mode!=='select'||pinching||gesture)return;
+    lastTap=null;
+    if(region){
+     if(!state.domains.some(d=>d.id===region)||domainId&&domainId!==region)return;
+     if(!domainId){chooseSelection('region',region);updateSelectionModeHint();render()}
+    }else if(edgeId!==line)return;
+    open('edit');
+   },550);
+   return;
+  }
   if(multi){
    // Let the editor start its normal group drag. Only a tap removes the node.
    if(selected.has(id)&&e.button===0&&!e.shiftKey){
