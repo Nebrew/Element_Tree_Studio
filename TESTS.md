@@ -1,3 +1,6 @@
+# PC v1.87 / Mobile v1.6
+Linux Chromium の tests/segments.py でPCのスイッチ、領域色、接続中のドラッグ、タッチ操作による位置固定・解除、固定中の長押し編集を確認。iOS・Android実機は未検証。
+
 # Mobile v1.5.2
 Linux Chromium のタッチエミュレーションで tests/mobile_shape.py を実施。英語表示の直線・省略構造、透明ラベル、同じ側の連続タップ、言語切り替え、説明矢印を検証。iOS・Android実機は未検証。
 

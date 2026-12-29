@@ -176,14 +176,7 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
 .etsPhone .mLeaving{pointer-events:none}
 .etsPhone #memberActions{flex-basis:100%}
 .etsPhone #memberActions button,.etsPhone #regionTopEditor #regionEditor .regionEditActions button{min-height:42px;flex:auto}
-#mShape,.etsPhone #edgeShape{display:none}
 .etsPhone #edgeShapeEditor{grid-column:1/-1}
-.etsPhone #mShape{display:flex;position:relative;isolation:isolate;background:var(--wash);border-radius:9px;box-shadow:inset 0 0 0 1px var(--border)}
-#mShape::before{content:"";position:absolute;inset:2px auto 2px 2px;width:calc(50% - 2px);border-radius:7px;background:#75dfbf;z-index:-1}
-#mShape[data-shape=triangle]::before{transform:translateX(100%);background:#ffb460}
-@media(prefers-reduced-motion:no-preference){#mShape::before{transition:transform .18s ease,background-color .18s}}
-.etsPhone #mShape button{flex:1 1 0;min-width:0;min-height:42px;margin:0;padding:4px;font-size:14px;border:0;background:transparent;color:inherit;white-space:normal}
-.etsPhone #mShape button[aria-pressed=true]{color:#17242b;font-weight:800}
 .etsPhone .mOpen .gapSlider{margin-inline:0}
 .etsPhone #edgeStyleField{grid-column:1/-1}
 .etsPhone .pngOptions .field:has(#exportBg){grid-column:1/-1}
