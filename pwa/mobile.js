@@ -1,4 +1,4 @@
-// Adapter for the shared v1.85 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.87 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.5.2</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.6</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -102,76 +102,8 @@
  const region=button(actions,'',()=>open('regions'));
  const more=button(actions,'•••',()=>open('tools'));
  remove.id='mRemove';more.id='mTools';menu.id='mFiles';
- // SVG guides are editor-only. Measure in diagram units before mounting the SVG.
- const originalBadge=drawTransparentGuideBadge;
- const ruler=document.createElement('canvas').getContext('2d');
- drawTransparentGuideBadge=function(group,x,y){
-  originalBadge(group,x,y);
-  const badge=group.lastElementChild,[rect,text]=badge.children;
-  ruler.font='bold 11px Arial, sans-serif';
-  const width=Math.max(38,Math.ceil(ruler.measureText(text.textContent).width)+14);
-  let cx=x,scale=1;
-  const item=state.edges.find(e=>e.id===group.dataset.edge);
-  if(item&&isTriangle(item)){
-   const {apex,left,right}=triangleGeometry(item);
-   const height=left.y-apex.y;
-   // Check both ends of the badge, including skewed and inverted triangles.
-   const fits=k=>height&&[y-10*k-3,y+10*k+3].every(py=>{
-    const t=(py-apex.y)/height;
-    return t>0&&t<1&&cx-width*k/2-3>apex.x+t*(left.x-apex.x)&&
-      cx+width*k/2+3<apex.x+t*(right.x-apex.x);
-   });
-   if(!fits(1)){
-    const lo=Math.min(apex.x,left.x),hi=Math.max(apex.x,right.x);
-    const v=state.view;
-    const onRight=hi+width+10<=v.x+v.w;
-    if(!onRight&&lo-width-10<v.x){
-     // At high zoom both outside margins can be narrower than the guide.
-     while(scale>.46&&!fits(scale))scale-=.05;
-     if(!fits(scale)){
-      const ink=rect.getAttribute('stroke');
-      badge.replaceChildren(el('title',{},text.textContent),
-       el('circle',{r:8,fill:rect.getAttribute('fill'),stroke:ink}),
-       el('path',{d:'M-6 0Q0 -8 6 0Q0 8 -6 0M-5 -5L5 5',fill:'none',stroke:ink,'stroke-width':1.5}));
-      badge.setAttribute('transform','translate('+x+' '+y+')');
-      return;
-     }
-    }else{
-     cx=onRight?hi+width/2+7:lo-width/2-7;
-     const start=apex.x+2*((onRight?right:left).x-apex.x)/3;
-     badge.prepend(el('line',{x1:start,y1:y,x2:cx,y2:y,stroke:rect.getAttribute('stroke'),'stroke-width':1}));
-    }
-   }
-  }
-  if(!item||!isTriangle(item)){
-   const v=state.view;
-   if(cx>=v.x&&cx<=v.x+v.w)cx=Math.max(v.x+width/2+2,Math.min(cx,v.x+v.w-width/2-2));
-  }
-  if(scale<1)badge.setAttribute('transform','translate('+x+' '+y+') scale('+scale+') translate('+(-x)+' '+(-y)+')');
-  rect.setAttribute('width',width);rect.setAttribute('x',cx-width/2);
-  text.setAttribute('x',cx);
- };
- // Keep the editor's validation and history as the single source of truth.
- const shapeSwitch=document.createElement('div');
- shapeSwitch.id='mShape';shapeSwitch.setAttribute('role','group');
- $('edgeShape').after(shapeSwitch);
- function flipShape(){
-  const item=edge();
-  if(!item||item.kind==='arrow')return;
-  $('edgeShape').value=isTriangle(item)?'line':'triangle';
-  $('edgeShape').dispatchEvent(new Event('change',{bubbles:true}));
-  syncShape();
- }
- const straight=button(shapeSwitch,'',flipShape),collapsed=button(shapeSwitch,'',flipShape);
- function syncShape(){
-  const item=edge(),triangle=!!item&&isTriangle(item);
-  shapeSwitch.setAttribute('aria-label',$('edgeShapeEditor').querySelector('label').textContent);
-  shapeSwitch.dataset.shape=triangle?'triangle':'line';
-  straight.textContent=lang('直線','Line');collapsed.textContent=lang('省略構造','Collapsed');
-  straight.setAttribute('aria-pressed',!triangle);collapsed.setAttribute('aria-pressed',triangle);
- }
  function sync(){
-  syncShape();
+
   if(mobile&&uiLang==='en'){
    const transparent=$('exportBg').querySelector('[value=transparent]');
    if(transparent.textContent!=='Transparent (theme → black)')transparent.firstChild.data='Transparent (theme → black)';
@@ -251,10 +183,17 @@
  svg.addEventListener('contextmenu',e=>{
   if(mobile&&e.pointerType!=='mouse'){e.preventDefault();e.stopImmediatePropagation()}
  },true);
+ // A touch released above the new drawer must not activate its controls.
+ let heldTouch=false;
+ svg.addEventListener('touchend',e=>{
+  if(heldTouch&&e.cancelable)e.preventDefault();
+  heldTouch=false;
+ },{passive:false,capture:true});
+ svg.addEventListener('touchcancel',()=>{heldTouch=false},true);
  let pendingDeselect=null;
  let pinching=false,distance=0;
  function span(){const [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)}
- function inspect(){open('edit');if(selected.size===1&&$('nodeText').offsetWidth)$('nodeText').focus()}
+
  svg.addEventListener('pointerdown',e=>{
   if(!mobile)return;
   if(current){open();e.stopImmediatePropagation();return}
@@ -283,7 +222,7 @@
      if(!state.domains.some(d=>d.id===region)||domainId&&domainId!==region)return;
      if(!domainId){chooseSelection('region',region);updateSelectionModeHint();render()}
     }else if(edgeId!==line)return;
-    open('edit');
+    heldTouch=e.pointerType==='touch';open('edit');
    },550);
    return;
   }
@@ -296,10 +235,18 @@
    e.stopImmediatePropagation();chooseSelection('node',id,{toggle:true});updateSelectionModeHint();render();sync();return;
   }
   if(lastTap?.id===id&&performance.now()-lastTap.time<320){
-   e.stopImmediatePropagation();lastTap=null;inspect();return;
+   e.stopImmediatePropagation();lastTap=null;clearTimeout(hold);
+   chooseSelection('node',id);setPositionLock();render();
+   notify(node(id).locked?lang('位置を固定しました','Position locked'):lang('位置固定を解除しました','Position unlocked'));
+   return;
   }
   lastTap={id,time:performance.now(),x:e.clientX,y:e.clientY};
-  hold=setTimeout(()=>{if(gesture?.type==='node'){finish();open('edit')}},550);
+  hold=setTimeout(()=>{
+   if(!mobile||current||mode!=='select'||lastTap?.id!==id||!selected.has(id)||pinching)return;
+   lastTap=null;
+   if(gesture?.type==='node')finish();
+   heldTouch=e.pointerType==='touch';open('edit');
+  },550);
  },true);
  svg.addEventListener('pointermove',e=>{
   if(!mobile)return;
@@ -330,6 +277,7 @@
      updateSelectionModeHint();
     }
    }
+   if(type==='pointercancel')lastTap=null;
    clearTimeout(hold);touches.delete(e.pointerId);if(!touches.size)pinching=false;
    if(mobile)requestAnimationFrame(sync);
   },true);
