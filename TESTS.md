@@ -1,3 +1,6 @@
+# PC v1.86
+Linux Chromium の tests/membership.py でノード・領域のY操作、混在状態の保持と復帰、上下キー、Space、Enter、Esc、複数領域をまとめたUndoと空領域の防止を確認。実機のSafari・Firefoxは未検証。
+
 # PC v1.85 / Mobile v1.5
 Linux Chromium の tests/membership.py でPC英語表示とモバイル日本語タッチ操作を検証。同名領域の識別、追加・除外、所属一括編集、空領域の防止、取消・Undo、Y操作を確認。iOS・Android実機は未検証。
 

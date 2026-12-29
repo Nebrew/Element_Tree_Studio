@@ -19,7 +19,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             p.goto('http://127.0.0.1:%d/pwa/'%server.server_port)
             f=p.frames[1];f.wait_for_selector('#mDock')
         else:
-            p.goto((root/'Element_Tree_Studio_v1_85.html').as_uri())
+            p.goto((root/'Element_Tree_Studio_v1_86.html').as_uri())
             f=p.main_frame
         run=f.evaluate
         tap=f.tap if mobile else f.click
@@ -65,7 +65,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
         if not mobile:
             run("chooseSelection('region',state.domains[0].id);render();svg.focus()")
             p.keyboard.press('y')
-            f.locator('#drawing [data-node]').nth(1).click()
+            p.keyboard.press('ArrowDown');p.keyboard.press('Space')
             p.keyboard.press('y')
             assert run(members)==['AIU','U']
             run("chooseSelection('node',state.nodes.map(n=>n.id));render()")
@@ -73,6 +73,33 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             assert f.is_disabled('#memberApply')
             p.keyboard.press('Escape')
             f.wait_for_selector('#membershipDialog',state='detached')
+            assert run(members)==['AIU','U']
+            def select_pair():
+                run("chooseSelection('node',state.nodes.slice(0,2).map(n=>n.id));render();svg.focus()")
+                p.keyboard.press('y')
+                f.wait_for_selector('#memberList [role=checkbox]')
+            def keys(*seq):
+                for key in seq:p.keyboard.press(key)
+            select_pair()
+            checks=f.locator('#memberList [role=checkbox]')
+            assert checks.nth(0).get_attribute('aria-checked')=='true'
+            assert checks.nth(1).get_attribute('aria-checked')=='mixed'
+            keys('ArrowDown','Space','Space')
+            assert f.is_disabled('#memberApply')
+            keys('Space')
+            assert checks.nth(1).get_attribute('aria-checked')=='mixed'
+            keys('ArrowUp','Space','Enter')
+            assert run(members)==['I','U']
+            keys('Control+z')
+            assert run(members)==['AIU','U']
+            select_pair()
+            keys('Space','ArrowDown','Space','Escape')
+            f.wait_for_selector('#membershipDialog',state='detached')
+            assert run(members)==['AIU','U']
+            select_pair()
+            keys('Space','ArrowDown','Space','y')
+            assert run(members)==['I','AU']
+            keys('Control+z')
             assert run(members)==['AIU','U']
         assert not errors,errors
         print('PASS','mobile' if mobile else 'desktop')

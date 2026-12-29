@@ -1,5 +1,9 @@
 # 更新履歴
 
+## v1.86　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_86.html)
+- PC版でノードまたは領域を選択してYを押すと、所属を編集できます。複数領域への追加・除外をまとめて確定し、1回で元に戻せます。
+- 一覧では上下キーで移動し、Spaceで切替、YまたはEnterで確定、Escで中止できます。
+
 ## v1.85　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_85.html)
 - 選択ノードの右クリックメニューと編集欄に「既存領域に追加」「所属領域から除外」を追加。候補を選ぶと図で対象の領域を確認できます。
 - 領域ラベルから「所属ノードを編集」を開き、図や一覧で複数の所属をまとめて変更できます。確定後は1回の「元に戻す」で復元できます。Yの操作も引き続き使えます。
