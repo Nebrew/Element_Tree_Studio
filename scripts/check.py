@@ -3,6 +3,8 @@ import argparse, json, os, subprocess, sys, tempfile, shutil, time
 from pathlib import Path
 from build import ROOT, build, read, save, filename, digest
 from archive import verify, mobile_record
+from policy import snapshot, cache_key, load, atomic, hit, due, advance, classify
+from audit import report
 from impact import all_jobs, changes, plan, git, KINDS
 
 def preview(root,paths,tmp):
@@ -63,7 +65,16 @@ def main():
     for key in ('quick','links','ui','full','auto'):modes.add_argument('--'+key,action='store_true')
     cli.add_argument('--base',help='Git branch, tag or commit')
     cli.add_argument('--plan',action='store_true',help='Print selection only')
+    for opt in ('no-cache','force','critical','official'):
+        cli.add_argument('--'+opt,action='store_true')
     args=cli.parse_args()
+    history=ROOT/'.artifacts/history.json'
+    state=load(history)
+    identity=None
+    tree=None
+    try:tree=snapshot(ROOT)
+    except (OSError,subprocess.SubprocessError):pass
+    if (args.critical or args.official) and not args.auto:cli.error('--critical/--official require --auto')
     if (args.base or args.plan) and not args.auto:cli.error('--base/--plan require --auto')
     suites=all_jobs(ROOT)
     pivot=None
@@ -73,7 +84,17 @@ def main():
         except (OSError,subprocess.CalledProcessError,ValueError):
             if args.base:cli.error('Cannot resolve base or merge base')
             paths,fallback={'src/'},True
-        info=plan(paths,reason='no main reference' if fallback else None)
+        raw=paths
+        reason='no main reference' if fallback or not tree else None
+        if not reason:
+            try:paths,identity=classify(pivot,raw)
+            except Exception as exc:reason='release replay failed: '+str(exc)
+        if not identity and paths and args.official:identity=tree
+        reason=reason or ('critical fix' if args.critical else due(state,time.time(),identity))
+        info=plan(paths,reason=reason)
+        info['routine']=sorted(raw-paths)
+        info['paths']=sorted(raw)
+        if args.official:info['jobs']=sorted(set(info['jobs'])|{'tests/release_check.py'})
         info['base']=pivot
         print('Changes:',len(paths),'Features:',', '.join(info['features']),'Reason:',info['reason'] or 'mapped',flush=True)
         if args.plan:
@@ -81,23 +102,61 @@ def main():
             return 0
     else:
         jobs=['scripts/check_links.py','tests/archive.py']
-        if not args.links:jobs+=['tests/impact.py','tests/release_check.py']
+        if not args.links:jobs+=['tests/quality.py']+['tests/impact.py','tests/release_check.py']
         if args.ui:jobs+=['tests/'+n+'.py' for n in 'annotations domain_snap segments mobile_size mobile_hold tutorial_courses'.split()]
         info=dict(jobs=sorted(suites) if args.full else jobs,views=[],paths=[])
     out=ROOT/'.artifacts'/('check-'+str(time.time_ns()))
     out.mkdir(parents=True)
     print('Selected',len(info['jobs']),'/',len(suites),'Logs:',out,flush=True)
+    full=args.full or info.get('full',False)
+    info['full']=full
+    info.setdefault('reason','manual full' if full else 'manual subset')
+    if args.auto or args.full:atomic(history,advance(state,0,None,False,False))
+    cache=history.with_name('quality.json')
+    key=cache_key(tree) if tree and args.auto and not (full or args.no_cache or args.official) else None
+    cached=not args.force and hit(load(cache),key)
+    cache.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
         work=ROOT
-        if args.auto:
+        if args.auto and not args.official and 'releases.json' not in info['paths']:
             try:work=preview(ROOT,info['paths'],tmp)
             except Exception as exc:
                 print('Preview error:',exc)
                 info.update(jobs=sorted(suites),views=sorted(KINDS),mobile_only=False,preview_error=str(exc))
-        results=execute(info['jobs'],suites,lambda j:run_job(work,out,j),args.auto)
-        if args.auto and not all(results.values()):
-            info.update(views=sorted(KINDS),mobile_only=False)
+        if 'preview_error' in info:cached=False
+        def run(j):
+            if cached and j=='tests/quality.py':
+                info['cached']=[j]
+                return True
+            return run_job(work,out,j)
+        results=execute(info['jobs'],suites,run,False)
+        try:
+            audit=report(work)
+            save(out/'audit.json',audit)
+            counts=audit['storage']
+            prior=load(history.with_name('storage.json'))
+            if pivot:
+                listing=git(ROOT,'ls-tree','-rlz',pivot).split(b'\0')
+                old=json.loads(git(ROOT,'show',pivot+':releases.json'))
+                roots=[v['path'] for k in ('pc','mobile') for n,v in old[k].items() if n!=old['current'][k]]
+                sizes=[int(x.split(b'\t',1)[0].split()[-1]) for x in listing if x and any(x.split(b'\t',1)[1].decode()==r or x.split(b'\t',1)[1].decode().startswith(r+'/') for r in roots)]
+                prior=dict(files=len(sizes),bytes=sum(sizes),versions=len(roots))
+            info['storage']=counts
+            info['delta']={k:v-prior[k] for k,v in counts.items()} if prior else None
+            print('Storage',counts,'growth',info['delta'])
+            info['audit']={k:len(audit[k]) for k in ('shortcuts','translations','review')}
+            print(info['audit'])
+            if audit['shortcuts']:results['shortcuts']=False
+            atomic(history.with_name('storage.json'),counts)
+        except Exception as exc:
+            print('Audit error',exc)
+            results['audit']=False
+        if not all(results.values()) and not full:
+            for j in sorted((suites-results.keys())|set(info.get('cached',[]))):
+                results[j]=run_job(work,out,j)
+            info['escalated']=True
+            if args.auto:info.update(views=sorted(KINDS),mobile_only=False)
         if info['views']:
             options=['--views',*info['views']]
             if info['mobile_only']:options+=['--mobile-only']
@@ -119,8 +178,13 @@ def main():
                     info['changed_frames']=[k for k,v in diffs.items() if v]
                     print('Visual:',len(diffs),'Changed:',info['changed_frames'])
             if not all(results.values()):
-                for j in sorted(suites-results.keys()):results[j]=run_job(work,out,j)
+                for j in sorted((suites-results.keys())|set(info.get("cached",[]))):results[j]=run_job(work,out,j)
         if 'preview_error' in info:results['preview']=False
+    if tree and snapshot(ROOT)!=tree:results['concurrent edit']=False
+    if args.auto or args.full or failed:
+        atomic(history,advance(state,time.time(),identity,full,all(results.values()) and bool(tree)))
+    if key and all(results.values()) and results.get('tests/quality.py'):
+        atomic(cache,dict(key=key,passed=True))
     failed=[j for j,v in results.items() if not v]
     info.update(results=results,skipped=sorted(suites-results.keys()))
     save(out/'summary.json',info)

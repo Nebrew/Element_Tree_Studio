@@ -30,3 +30,25 @@ with tempfile.TemporaryDirectory() as tmp:
     try:verify(root,data)
     except ValueError:pass
     else:raise AssertionError('Mutation not detected')
+
+# Build a real Git baseline and check mixed release and source edits.
+from policy import classify,git
+from audit import storage
+from impact import changes,plan
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)/'repo'
+    shutil.copytree(ROOT,root,ignore=shutil.ignore_patterns('.git','.artifacts','__pycache__','.venv','node_modules'))
+    git(root,'init','-q')
+    git(root,'add','.')
+    git(root,'-c','user.name=test','-c','user.email=t@example.org','commit','-qm','base')
+    current=read(root/'releases.json')['current']
+    prior=storage(root)
+    prepare(root,advance(current['pc']),advance(current['mobile']),'Fixture only')
+    assert storage(root)['versions']==prior['versions']+2 and storage(root)['bytes']>prior['bytes']
+    def residual():
+        return classify('HEAD',changes(root,'HEAD')[1],root)[0]
+    assert not residual(),residual()
+    with (root/'index.html').open('a') as f:f.write('<!-- real edit -->')
+    assert residual()=={'index.html'}
+    with (root/'tests/maintenance.py').open('a') as f:f.write('# edit')
+    assert plan(residual())['full']

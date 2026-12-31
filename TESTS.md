@@ -180,3 +180,5 @@ python tests/archive.py でPC・モバイルの履歴、移動済みの依存先
 
 ## 公式サイト
 python tests/website.py で全言語のリンク、版表示、旧言語URLの転送、canonical、hreflang、サイトマップ、画面幅320pxと1366px、ラテン語への再切り替えを検証する。
+
+開発基盤 1.2d　tests/layout.py は4幅×3状態と異常例、quality.py はキー・翻訳・コード候補、impact.py は期限・回数・キャッシュ、release_check.py は容量増加と定型・混在差分を確認する。
