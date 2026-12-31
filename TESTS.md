@@ -1,4 +1,7 @@
-# PC v1.88.2 / Mobile v1.9
+# PC v1.90 / Mobile v1.10
+
+tests/annotations.py でPCとモバイルの接続切替、最上段の選択、曲線・端点ドラッグ、ラベル、JSON、表示と出力、反転、取り消し、構造の保持を検証する。
+
 tests/mobile_files.py で余白長押し、選択維持、タップ・ドラッグ・ピンチとの区別、JSON・PNG・SVGの出力とファイル選択を確認する。
 tests/mobile_size.py でホイールのスワイプ、数値入力、キャンセル、範囲検査、複数ノードと領域ラベルの取り消し、PC表示への復帰を確認。
 tests/domain_snap.py で内外四隅の候補座標と確定座標、取り消し、Esc中断を検証。tests/mobile_offline.py でオフライン再起動とピンチによる移動中止を検証。tests/maintenance.py で古い予備保存がある場合の前版復元を検証。

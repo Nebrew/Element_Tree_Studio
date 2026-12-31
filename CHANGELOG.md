@@ -2,6 +2,11 @@
 
 [移動前の旧版の自動保存を取り出す / Recover previous autosaves](https://nebrew.github.io/Element_Tree_Studio/older_version/recover.html)
 
+## v1.90　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90.html)
+
+- 接続モードの説明矢印スイッチ（V）、曲線、端点の位置、ラベル、向き、先端、太さを追加。表示と画像出力は個別に切り替え。
+- 接続から選択へ戻る際、ノードが未選択なら最上位を選択。JSON v21（旧版の読込可）。
+
 ## v1.88.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88_2.html)
 
 - モード切替の左端に残っていた帯を削除。初回公開時の保守版を v1.88.1 に復元し、同じ番号で一時配布された表示修正版を v1.88.2 に分離。

@@ -1,8 +1,12 @@
 # ETS Mobile 更新履歴
 
-> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.8以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
+> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.9以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
 
-## v1.9（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+## v1.10（作図本体 v1.90）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+
+- 接続モード内の説明矢印スイッチ、曲線・端点のドラッグ、注釈の編集と表示・出力設定。
+
+## v1.9（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.9/)
 
 - 作図画面の余白を長押しして、選択を保ったままJSONの読み込み・保存とPNG・SVGの書き出しができます。
 

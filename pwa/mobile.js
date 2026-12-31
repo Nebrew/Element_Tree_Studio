@@ -1,4 +1,4 @@
-// Adapter for the shared v1.88.2 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.90 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.9</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.10</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -88,9 +88,17 @@
  modes.id='mModes';modes.setAttribute('role','group');actions.append(modes);
  function switchMode(side){
   multi=false;
-  const connect=mode==='select'||(mode==='arrow'&&side==='link');
+  const connect=mode==='select';
   $(connect?'connect':'selectMode').click();
   open();
+ }
+ const arrowTool=button(document.body,'',()=>toggleAnnotation());
+ arrowTool.id='mArrow';arrowTool.setAttribute('role','switch');
+ function syncArrow(){
+  arrowTool.hidden=!mobile||mode!=='connect'||!!current||isDemoFrame;
+  arrowTool.setAttribute('aria-checked',String(arrowOn));
+  arrowTool.textContent=lang('説明矢印','Arrows')+(arrowOn?' ON':' OFF');
+  modes.classList.toggle('annotation',arrowOn);
  }
  const select=button(modes,'',()=>switchMode('pick'));
  const link=button(modes,'',()=>switchMode('link'));
@@ -125,7 +133,7 @@
    if(transparent.textContent!=='Transparent (theme → black)')transparent.firstChild.data='Transparent (theme → black)';
   }
   if(mode!=='select')multi=false;
-  modes.dataset.mode=mode;
+  modes.dataset.mode=mode;syncArrow();
   modes.setAttribute('aria-label',lang('操作モード','Mode'));
   for(const [b,jp,en] of helpers){
    b.title=lang(jp,en);b.setAttribute('aria-label',b.title);
@@ -134,7 +142,7 @@
   const has=selected.size||domainId||edgeId||enclosureId;
   if(mobile&&current==="edit"&&!has){open();return}
   menu.textContent=lang('設定','File');select.textContent=lang('選択','Pick');
-  many.textContent=lang('複数','Multi');link.textContent=lang('接続','Link');
+  many.textContent=lang('複数','Multi');link.textContent=arrowOn?lang('矢印','Arrow'):lang('接続','Link');syncArrow();
   edit.textContent=lang('編集','Edit');remove.textContent=lang('削除','Del');
   region.textContent=lang('領域','Area');copy.title=lang('複製','Copy');more.title=lang('操作','Tools');
   edit.hidden=!has;remove.hidden=!has||!!domainId;copy.hidden=!selected.size||!!edgeId||!!domainId;
@@ -260,7 +268,7 @@
   if(mobile){workspace.classList.remove('hideLeft','hideRight');syncPanels()}
   for(const field of sizeFields)field.readOnly=mobile;
   keyboard(false);
-  root.classList.toggle('etsPhone',mobile);if(!isDemoFrame)view.textContent=mobile?'PC':'Mobile';
+  root.classList.toggle('etsPhone',mobile);syncArrow();if(!isDemoFrame)view.textContent=mobile?'PC':'Mobile';
   multi=false;placeLegend();open();requestAnimationFrame(()=>{updateHeaderHeight();render()});
  }
  narrow.onchange=apply;if(!isDemoFrame)view.onclick=()=>{override=!mobile;apply()};
