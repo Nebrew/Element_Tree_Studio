@@ -9,7 +9,7 @@
       const response = await fetch(url, {cache: 'no-cache'});
       if (!response.ok) throw new Error('Unavailable');
       const html = await response.text();
-      const version = html.match(/ETS Mobile\s+v?(\d+\.\d+(?:\.\d+)?(?:-[\w.-]+)?)/);
+      const version = html.match(/ETS Mobile\s+v?(\d+\.\d+(?:\.\d+)?p?(?:-[\w.-]+)?)/);
       badge.textContent = version ? 'v' + version[1] : '';
     } catch {
       // Keep the editor link usable without inventing a fallback version.

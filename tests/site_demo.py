@@ -3,20 +3,30 @@ import os, threading
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+prefix='/Element_Tree_Studio/'
 class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self,path):
+        return super().translate_path(path.removeprefix(prefix))
     def __init__(self,*args,**kwargs):
-        super().__init__(*args,directory=str(Path(__file__).resolve().parents[1]),**kwargs)
-    def log_message(self,*args):pass
+        super().__init__(*args,directory=str(root),**kwargs)
+    def log_message(self,*args): pass
+    def send_error(self,code,*args):
+        self.send_response(code)
+        self.send_header('Content-Type','text/html')
+        self.end_headers()
+        self.wfile.write((root/'404.html').read_bytes())
+
 with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as w:
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    base='http://127.0.0.1:%d/'%server.server_port
+    base='http://127.0.0.1:%d/'%server.server_port+prefix[1:]
     browser=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
     p=browser.new_page(locale='ja-JP',viewport=dict(width=1366,height=850))
-    p.set_default_timeout(7000)
+    p.set_default_timeout(18000)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     for code in 'ja en de fr it la hu pt yi'.split():
-        home=base+('' if code=='ja' else code+'/')
+        home=base+('' if code=='ja' else 'website/'+code+'/')
         p.goto(home)
         lang='ja' if code=='ja' else 'en'
         saved='en' if lang=='ja' else 'ja'

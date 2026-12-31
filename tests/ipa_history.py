@@ -23,8 +23,12 @@ with sync_playwright() as w:
             results.append(run('[ipaCategories.clientHeight,ipaKeys.clientHeight,svg.clientHeight,...Array.from(ipaCategories.children).slice(0,4).map(x=>x.offsetWidth)]'))
         return results
     load('1_80_1') # Historical comparison fixture
-    old=dimensions()
+    historical=dimensions()
     load('1_90_3')
+    old=dimensions()
+    # Compare IPA controls across releases. The app header changed since 1.80.1.
+    for a,b in zip(historical,old):
+        assert a[:2]+a[3:]==b[:2]+b[3:] and b[2]>0
     p.click('#ipaHistory')
     assert not p.locator('#ipaKeys button').count()
     for i in range(4):

@@ -51,3 +51,7 @@ You may use ETS for paid work and sell your diagrams. Selling the software or ch
 業務での作図や成果物の販売は自由です。アプリ自体の販売・有料提供には事前の書面許諾が必要です。対象となるPC版の範囲と再配布・改変の条件はライセンスをご覧ください。
 
 Contact / 問い合わせ窓口　`sakumoto.daisuke.p60[at]kyoto-u.jp`
+
+## 開発者向け
+
+[開発・検査・リリース手順](DEVELOPMENT.md) · [公開版の台帳](releases.json)

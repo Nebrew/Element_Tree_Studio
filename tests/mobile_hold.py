@@ -39,10 +39,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         touch('Start',[(x,y)])
         if action=='move':touch('Move',[(x+22,y)])
         if action=='pinch':touch('Start',[(x,y),(x+55,y)])
-        p.wait_for_timeout(60 if action=='tap' else 650)
+        p.wait_for_timeout(60 if action in ('tap','connect') else 650)
         touch('End',[])
         p.wait_for_timeout(240)
-        assert f.is_visible('.appHeader.mEdit.mOpen')==(action=='hold'),(selector,action,f.evaluate('[domainId,edgeId,mode]'))
+        assert f.is_visible('.appHeader.mEdit.mOpen')==(action in ('hold','connect')),(selector,action,f.evaluate('[domainId,edgeId,mode]'))
     for target,editor in [('[data-domain-label]','#regionEditor'),('[data-edge]','#edgeEditor'),('[data-node]','#nodeEditor')]:
         if target!='[data-node]':
             press(target,'move')
@@ -52,10 +52,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             assert f.evaluate('!!(domainId||edgeId)')
         press(target)
         assert f.is_visible(editor)
-        f.tap('#mDock button:text-is("編集")')
+        f.tap('.appHeader .mHandle button')
         p.wait_for_timeout(300)
         print(target,'OK')
-    f.tap('#mLink')
-    for target in ['[data-domain-label]','[data-edge]']:press(target,'connect')
+    for target,editor in [('[data-domain-label]','#regionEditor'),('[data-edge]','#edgeEditor')]:
+        f.tap('#mLink')
+        assert f.evaluate("mode==='connect'")
+        press(target,'connect')
+        assert f.evaluate("mode==='select'") and f.is_visible(editor)
+        f.tap('.appHeader .mHandle button')
+        p.wait_for_timeout(350)
     assert not errors,errors
     print('PASS')

@@ -12,7 +12,7 @@ languages = 'ja en fr it pt de hu yi la'.split()
 routes = {code: '' if code=='ja' else 'website/'+code+'/' for code in languages}
 version = json.loads((root/'version.json').read_text())['latest']
 download = 'Element_Tree_Studio_v'+version.replace('.','_')+'.html'
-mobile = re.search(r'ETS Mobile (\d+(?:\.\d+)+)',(root/'pwa/index.html').read_text())[1]
+mobile = re.search(r'ETS Mobile (\d+(?:\.\d+)+p?)',(root/'pwa/index.html').read_text())[1]
 assert {e.text for e in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')} == {public+r for r in routes.values()}
 
 class Handler(SimpleHTTPRequestHandler):

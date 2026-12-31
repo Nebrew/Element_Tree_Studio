@@ -14,31 +14,31 @@
 
 - 説明矢印の向き・先端・形状をスライド式にし、ラベルの部分書式に対応。領域一覧は複数時のみ表示。
 
-## v1.10（作図本体 v1.90）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.10/)
+## v1.10（作図本体 v1.90）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.10/)
 
 - 接続モード内の説明矢印スイッチ、曲線・端点のドラッグ、注釈の編集と表示・出力設定。
 
-## v1.9（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.9/)
+## v1.9（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.9/)
 
 - 作図画面の余白を長押しして、選択を保ったままJSONの読み込み・保存とPNG・SVGの書き出しができます。
 
-## v1.8（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.8/)
+## v1.8（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.8/)
 
 - ノード・領域名の文字サイズをホイールまたは数値入力で調整。確定前に図をプレビューできます。
 
-## v1.7.1（作図本体 v1.88.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.7.1/)
+## v1.7.1（作図本体 v1.88.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.7.1/)
 
 - 長押し判定を共通化し、ピンチや中断時の後処理を整理。領域ラベルの吸着候補を補正。
 
-## v1.7（作図本体 v1.88）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.7/)
+## v1.7（作図本体 v1.88）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.7/)
 
 - 領域ラベルの四隅へのドラッグ移動に対応。「使い方」を操作別に整理。
 
-## v1.6.1（作図本体 v1.87.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.6.1/)
+## v1.6.1（作図本体 v1.87.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.6.1/)
 
 - 一部の環境でノードの文字が上にずれ、接続線と下側の文字が接近する不具合を修正。
 
-## v1.6（作図本体 v1.87）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.6/)
+## v1.6（作図本体 v1.87）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.6/)
 
 - ノードのダブルタップを位置の固定・解除に変更。
 - 位置を固定したノードを長押しで編集できない不具合を修正。
@@ -47,18 +47,18 @@
 - 領域作成ボタンに種類ごとの設定色を反映。
 - 接続モードからノードのドラッグによる選択モードへの切り替えに対応。
 
-## v1.5.2（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.5.2/)
+## v1.5.2（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.5.2/)
 
 - 英語表示で透明な接続線の「Transparent」が枠からはみ出す不具合を修正。
 - 省略構造の幅と画面の余白に応じて透明表示のラベル位置と大きさを調整。
 - 直線と省略構造の切り替えをスライドスイッチに変更。
 - 英語表示での線種・画像出力設定の表示と間隔スライダーの幅を改善。
 
-## v1.5.1（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.5.1/)
+## v1.5.1（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.5.1/)
 
 - 選択モードでの長押しによる編集を領域名と接続線にも拡張。
 
-## v1.5（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.5/)
+## v1.5（作図本体 v1.85）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.5/)
 
 - 「編集」から既存領域へのノードの追加・除外に対応。
 - 編集対象の領域にプレビュー表示を追加。

@@ -14,29 +14,29 @@
 
 - 説明矢印の向き・先端・形状をスライド式にし、ラベルの部分書式に対応。領域一覧は複数時のみ表示。
 
-## v1.90　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90.html)
+## v1.90　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_90.html)
 
 - 接続モードの説明矢印スイッチ（V）、曲線、端点の位置、ラベル、向き、先端、太さを追加。表示と画像出力は個別に切り替え。
 - 接続から選択へ戻る際、ノードが未選択なら最上位を選択。JSON v21（旧版の読込可）。
 
-## v1.88.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88_2.html)
+## v1.88.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_88_2.html)
 
 - モード切替の左端に残っていた帯を削除。初回公開時の保守版を v1.88.1 に復元し、同じ番号で一時配布された表示修正版を v1.88.2 に分離。
 
-## v1.88.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88_1.html)
+## v1.88.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_88_1.html)
 
 - 領域枠の自動調整を吸着候補にも反映。ドラッグの中断処理を整理。
 - 現行版の復元データがない場合、前版と予備保存の日時を比較し、新しい有効なデータを提示。
 
-## v1.88　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_88.html)
+## v1.88　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_88.html)
 
 - 選択モードで領域ラベルをドラッグし、内外の設定を保ったまま最寄りの角に配置。
 
-## v1.87.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_87_1.html)
+## v1.87.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_87_1.html)
 
 - 一部の環境でノードの文字が上にずれ、接続線と下側の文字が接近する不具合を修正。
 
-## v1.87　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_87.html)
+## v1.87　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_87.html)
 
 - 選択・接続モードの切り替えを縦型スイッチに変更。
 - 接続の表示、強調囲みの形状、領域ラベルの内外、ノードラベルの中央基準、出力範囲、領域の色の割り当て方式を2分割スイッチに統一。
@@ -45,19 +45,19 @@
 - 接続モードからノードのドラッグによる選択モードへの切り替えに対応。
 - 英語表示で透明な接続線のラベルが枠からはみ出す不具合を修正。
 
-## v1.86　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_86.html)
+## v1.86　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_86.html)
 
 - ノードと領域のどちらからでも所属を編集できるよう、Yキーの動作を変更。
 - 複数領域へのノードの一括追加・除外と、変更の一括取り消しに対応。
 - 所属編集画面でのキーボード操作を拡充。
 
-## v1.85　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_85.html)
+## v1.85　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_85.html)
 
 - ノードの右クリックメニューと編集欄に「既存領域に追加」「所属領域から除外」を追加。
 - 編集対象の領域にプレビュー表示を追加。
 - 図または一覧から所属ノードを一括編集し、変更をまとめて取り消せる機能を追加。
 
-## v1.84.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_84_2.html)
+## v1.84.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_84_2.html)
 
 - チュートリアル基本編で `|U|` を下段の `|A|` と同じ段に移す操作をドラッグに変更。
 - 手動ガイドに移動対象の強調表示を追加。
