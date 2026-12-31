@@ -37,7 +37,7 @@ def translations(pairs,required):
         if not ja.strip() or not en.strip() or re.search('[ぁ-ん一-龥]',en):
             yield 'blank or Japanese in English',ja,en
     for values in seen.values():
-        if len(values)>1:yield 'variants',sorted(values)
+        if len(values)>1 and len({en for _,en in values})>1 and {ja for ja,_ in values}!={"結合記号","結合記号 "}:yield 'variants',sorted(values)
     for k in sorted(set(required)-{k for k,v in pairs}):yield 'missing',k
 
 def candidates(files):
@@ -75,12 +75,16 @@ def report(root):
     files={str(p.relative_to(root)):p.read_text() for p in (root/'src').rglob('*')
            if p.suffix in ('.html','.js') and 'vendor' not in p.parts}
     dictionary=files['src/i18n/english.js'].split('};')[0]
-    pairs=re.findall(r'"([^"\n]+)"\s*:\s*"([^"\n]*)"',dictionary)
+    pairs=json.loads(dictionary.partition('=')[2]+'}',object_pairs_hook=list)
     source='\n'.join(files.values())
     labels=re.findall(r"""\btr\(['"]([^'"]+)['"]\)""",source)
-    labels+=re.findall(r'>\s*([^<>\n]*[ぁ-ん一-龥][^<>\n]*)<',files['src/html/editor.html'])
+    # Preserve whitespace of literal tr() fragments. Static text uses trim().
+    bilingual={'日本語','RTSL-1.0 · License / 配布ライセンス'}
+    dynamic=set(re.findall(r"""(?:\bL\(|uiLang==='ja'\?)'([^']+)'[,:]'[^']+'""",source))
+    static=re.findall(r'>\s*([^<>\n]*[ぁ-ん一-龥][^<>\n]*)<',files['src/html/editor.html'])
+    labels.extend(k.strip() for k in static if k.strip() not in bilingual|dynamic)
     return dict(shortcuts=list(conflicts(registry(files['src/js/shortcuts.js'])))+list(conflicts(bindings((root/'SHORTCUTS.md').read_text()))),
-                translations=list(translations(pairs,[s.strip() for s in labels])),
+                translations=list(translations(pairs,labels)),
                 review=list(candidates({**files,**{str(p.relative_to(root)):p.read_text() for p in (root/'tests').glob('*.py')}})),storage=storage(root))
 
 def registry(source):

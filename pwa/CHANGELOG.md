@@ -1,8 +1,12 @@
 # ETS Mobile 更新履歴
 
-> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.10.3p以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
+> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.11p以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
 
-## v1.11p（作図本体 v1.90.3）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+## v1.11.1p（作図本体 v1.90.4）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+
+モバイル長押し後の意図しないボタン操作を防止。構造選択の英訳を統一。
+
+## v1.11p（作図本体 v1.90.3）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.11p/)
 
 - 説明矢印の中央・両端の長押しで編集。接続中に線・説明矢印・領域名をタップすると選択に戻って編集欄を開く。
 - 編集対象が隠れる場合はプレビュー位置と縮尺を一時的に調整し、閉じると元の表示に戻す。
@@ -11,7 +15,7 @@
 
 - 矢印の先端から線が突き出す問題を修正。接続中の領域選択、ラベル書式の配置と領域の補足説明を整理。
 
-## v1.10.2p（作図本体 v1.90.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.10.2p/)
+## v1.10.2p（作図本体 v1.90.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.10.2p/)
 
 - 接続中の線選択、線種・記号の配置、説明矢印の太さと曲線操作、補足説明を改善。新規ページの表記を明確化。
 

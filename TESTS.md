@@ -1,4 +1,4 @@
-# PC v1.90.3 / Mobile v1.11p
+# PC v1.90.4 / Mobile v1.11.1p
 tests/mobile_preview.py で矢印のハンドル長押し、接続から編集への遷移、縦横の編集対象の可視性と表示復元を確認する。
 
 tests/annotations.py でPCとモバイルの接続切替、最上段の選択、曲線・端点ドラッグ、ラベル、JSON、表示と出力、反転、取り消し、構造の保持を検証する。
@@ -182,3 +182,5 @@ python tests/archive.py でPC・モバイルの履歴、移動済みの依存先
 python tests/website.py で全言語のリンク、版表示、旧言語URLの転送、canonical、hreflang、サイトマップ、画面幅320pxと1366px、ラテン語への再切り替えを検証する。
 
 開発基盤 1.2d　tests/layout.py は4幅×3状態と異常例、quality.py はキー・翻訳・コード候補、impact.py は期限・回数・キャッシュ、release_check.py は容量増加と定型・混在差分を確認する。
+
+1.2.1d では長押し後の所属ダイアログ誤起動と英語表示の辞書を検査する。

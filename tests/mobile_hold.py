@@ -52,6 +52,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             assert f.evaluate('!!(domainId||edgeId)')
         press(target)
         assert f.is_visible(editor)
+        assert not f.is_visible("#membershipDialog"),target
         f.tap('.appHeader .mHandle button')
         p.wait_for_timeout(300)
         print(target,'OK')

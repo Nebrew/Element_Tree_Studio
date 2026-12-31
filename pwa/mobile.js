@@ -1,4 +1,4 @@
-// Adapter for the shared v1.90.3 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.90.4 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -89,7 +89,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.11p</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.11.1p</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;if(!e.target.closest('button'))handle.setPointerCapture(e.pointerId)};
@@ -347,6 +347,16 @@
  },true);
  // A touch released above the new drawer must not activate its controls.
  let heldTouch=false;
+ // Rendering may detach the original touch target before touchend reaches
+ // the SVG. Reject the compatibility click on the newly exposed drawer.
+ window.addEventListener('pointerdown',()=>{heldTouch=false},true);
+ window.addEventListener('pointercancel',()=>{heldTouch=false},true);
+ window.addEventListener('click',e=>{
+  if(!heldTouch||!e.isTrusted||!e.detail||
+     !(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents))return;
+  heldTouch=false;
+  e.preventDefault();e.stopImmediatePropagation();
+ },true);
  svg.addEventListener('touchend',e=>{
   if(heldTouch&&e.cancelable)e.preventDefault();
   heldTouch=false;
