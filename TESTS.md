@@ -1,4 +1,5 @@
-# PC v1.90.3 / Mobile v1.10.3p
+# PC v1.90.3 / Mobile v1.11p
+tests/mobile_preview.py で矢印のハンドル長押し、接続から編集への遷移、縦横の編集対象の可視性と表示復元を確認する。
 
 tests/annotations.py でPCとモバイルの接続切替、最上段の選択、曲線・端点ドラッグ、ラベル、JSON、表示と出力、反転、取り消し、構造の保持を検証する。
 
