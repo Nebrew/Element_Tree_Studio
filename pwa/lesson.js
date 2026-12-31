@@ -22,7 +22,7 @@ function startTouchLesson({open,menu,more,link,select,edit,region,redraw,keys,cl
   ['再整列で接続と段を保って横位置を整えます。','Tap Redraw to align nodes without changing levels or links.'],
   ['上の |A| を選び、••• で構造全体を選択。1段下へドラッグし、••• で左右反転。','Pick top |A|. Use ••• to select the tree. Drag down one level, then flip via •••.'],
   ['領域を開き、＋ V領域で3つを囲みます。','Open Area and add a V domain around the three nodes.'],
-  ['設定でJSON保存とPNG出力の場所を確認。✕ で元の図に戻ります。','Find JSON and PNG in File. Close with ✕ to return to your work.']
+  ['通常の作図では余白を長押しして読み込み・保存。「設定」からも操作できます。✕ で元の図に戻ります。','When editing, hold blank canvas space to open or save, or use File. Close with ✕ to return to your work.']
  ];
  const scenes=[
   [[element('A'),'|A| を素早く2回タップして投射を作ります。','Double-tap |A| to project it.',b=>{b.click();b.click()},'twice'],
