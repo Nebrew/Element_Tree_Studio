@@ -2,6 +2,10 @@
 
 [移動前の旧版の自動保存を取り出す / Recover previous autosaves](https://nebrew.github.io/Element_Tree_Studio/older_version/recover.html)
 
+## v1.90.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90_2.html)
+
+- 接続中の線選択、線種・記号の配置、説明矢印の太さと曲線操作、補足説明を改善。新規ページの表記を明確化。
+
 ## v1.90.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90_1.html)
 
 - 説明矢印の向き・先端・形状をスライド式にし、ラベルの部分書式に対応。領域一覧は複数時のみ表示。
