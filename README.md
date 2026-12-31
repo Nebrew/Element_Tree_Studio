@@ -6,7 +6,7 @@ Element Tree Studio（ETS）は、Precedence-free Phonology（PfP）を念頭に
 
 **[Open editor / PC版を開く](https://nebrew.github.io/Element_Tree_Studio/editor/)** · **[ETS Mobile / モバイル版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)**
 
-[Website](https://nebrew.github.io/Element_Tree_Studio/en/) · [公式サイト](https://nebrew.github.io/Element_Tree_Studio/)
+[Website](https://nebrew.github.io/Element_Tree_Studio/website/en/) · [公式サイト](https://nebrew.github.io/Element_Tree_Studio/)
 
 ## Guided demos / 操作デモ
 
@@ -22,7 +22,7 @@ These demos use the desktop editor. On mobile, tap **Learn** to watch the touch 
 
 ## Getting started
 
-- **Work offline.** Select **Download HTML** on the [website](https://nebrew.github.io/Element_Tree_Studio/en/) and open the saved file in your browser.
+- **Work offline.** Select **Download HTML** on the [website](https://nebrew.github.io/Element_Tree_Studio/website/en/) and open the saved file in your browser.
 - **Save editable work.** Save the project as JSON to keep all pages together. Desktop and mobile have separate autosaves. To switch devices or versions, open the JSON file in the other editor.
 - **Compare stages.** Duplicate a page with **⧉**, edit the copy, then show changes or overlay the previous page. The overlay stays out of exported figures.
 - **Change language.** Use the 🌐 menu to switch between English and Japanese.
