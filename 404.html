@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Element Tree Studio · 404</title>
+<script>
+const base='/Element_Tree_Studio/';
+const desktop=["Element_Tree_Studio_v1_84.html", "Element_Tree_Studio_v1_83.html", "Element_Tree_Studio_v1_82_2.html", "Element_Tree_Studio_v1_82_1.html", "Element_Tree_Studio_v1_82.html", "Element_Tree_Studio_v1_81.html", "Element_Tree_Studio_v1_80_1.html", "Element_Tree_Studio_v1_80.html", "Element_Tree_Studio_v1_79.html", "Element_Tree_Studio_v1_78.html", "Element_Tree_Studio_v1_77_1.html", "Element_Tree_Studio_v1_77.html", "Element_Tree_Studio_v1_76_1.html", "Element_Tree_Studio_v1_76.html", "Element_Tree_Studio_v1_74.html", "Element_Tree_Studio_v1_73.html", "Element_Tree_Studio_v1_72.html", "Element_Tree_Studio_v1_71.html", "Element_Tree_Studio_v1_70.html", "Element_Tree_Studio_v1_64.html", "Element_Tree_Studio_v1_63_3.html"];
+const mobile=["mobile-v1.4.3", "mobile-v1.4.2", "mobile-v1.4.1", "mobile-v1.4", "mobile-v1.3", "mobile-v1.2.1", "mobile-v1.2", "mobile-v1.1.2", "mobile-v1.1.1", "mobile-v1.1", "mobile-v1.0"];
+if(location.pathname.startsWith(base)){
+ const key=location.pathname.slice(base.length);
+ const folder=key.replace(/\/(index\.html)?$/,'');
+ const target=desktop.includes(key)?key:mobile.includes(folder)?'mobile/'+folder+'/':null;
+ if(target)location.replace(base+'older_version/'+target+location.search+location.hash);
+}
+</script>
+<h1>404 · Element Tree Studio</h1>
+<p>ページが見つかりません。Page not found.</p>
+<a href="/Element_Tree_Studio/">公式サイト / Home</a></html>

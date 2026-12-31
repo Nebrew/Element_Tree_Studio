@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#147d80">
 
-<link rel="apple-touch-icon" href="../pwa/icon-180.png">
+<link rel="apple-touch-icon" href="../../../pwa/icon-180.png">
 <title>Element Tree Studio</title>
 <style>
 body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font:13px system-ui;background:#103e42;color:white}
@@ -48,7 +48,7 @@ document.querySelector('dialog p').textContent=ja?
 'Learn starts the seven-step demo. Try opens a practice copy of the current step. Changing steps resets practice. Tap either side to switch between Pick and Link. In IPA input, tap ⌨ to show or hide the device keyboard. ⌫ removes one character or combining mark at a time. Open ••• for level changes, tree selection and flipping. Link the same pair again to unlink. Compare or overlay from page 2 onward. Use the page bar to switch pages, + to add and ⋯ for actions. Hold an IPA key for its name. Tap an element button twice quickly to project it. In Multi mode, tap to toggle selection or drag a selected node to move the group. Double tap a node to edit or pinch to zoom. PC restores the original layout. On iPhone choose Share → Add to Home Screen in Safari. Launch once online from the icon and wait for Offline ready. Autosave is separate from the regular editor. Use JSON for transfers and backups. To update, save and close all PWA windows, then reopen.';
 async function boot(){
  // srcdoc subrequests may bypass the PWA cache. Fetch from the controlled shell.
- const [html,css,adapter,lesson]=await Promise.all(['../Element_Tree_Studio_v1_84_1.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
+ const [html,css,adapter,lesson]=await Promise.all(['../../../Element_Tree_Studio_v1_84_1.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
   const response=await fetch(path,{cache:'no-cache'});
   if(!response.ok)throw Error(path);
   return response.text();

@@ -37,6 +37,7 @@ These demos use the desktop editor. On mobile, tap **Learn** to watch the touch 
 ## Reference / 関連資料
 
 - [Keyboard shortcuts / キーボードショートカット](SHORTCUTS.md)
+- [Archive / 旧版の保管場所と自動保存の取り出し](older_version/README.md)
 - [Desktop releases / PC版の更新履歴・旧版](CHANGELOG.md)
 - [Mobile releases / モバイル版の更新履歴・旧版](pwa/CHANGELOG.md)
 - [Editor specification / 機能仕様](SPECIFICATION.md)
