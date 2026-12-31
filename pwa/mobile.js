@@ -1,4 +1,4 @@
-// Adapter for the shared v1.90.2 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.90.3 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.10.2p</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.10.3p</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};

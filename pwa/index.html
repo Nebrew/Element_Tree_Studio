@@ -53,7 +53,7 @@ const say=(jp,en)=>document.querySelector('#status').textContent=ja?jp:en;
 const help=document.querySelector('#help');
 help.textContent=ja?'使い方':'Help';
 const guide=document.querySelector('#guide');
-document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.10.2p';
+document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.10.3p';
 guide.querySelector('button').textContent=ja?'閉じる':'Close';
 const article=guide.querySelector('article');
 help.onclick=()=>{guide.showModal();article.scrollTop=0};
@@ -75,10 +75,10 @@ const sections=ja?[
 for(const section of sections) section.forEach((line,i)=>{
  const item=document.createElement(i?'p':'h3');item.textContent=line;article.append(item);
 });
-const version=document.createElement('small');version.textContent='Element Tree Studio v1.90.2';article.append(version);
+const version=document.createElement('small');version.textContent='Element Tree Studio v1.90.3';article.append(version);
 async function boot(){
  // srcdoc subrequests may bypass the PWA cache. Fetch from the controlled shell.
- const [html,css,adapter,lesson]=await Promise.all(['../Element_Tree_Studio_v1_90_2.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
+ const [html,css,adapter,lesson]=await Promise.all(['../Element_Tree_Studio_v1_90_3.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
   const response=await fetch(path,{cache:'no-cache'});
   if(!response.ok)throw Error(path);
   return response.text();
