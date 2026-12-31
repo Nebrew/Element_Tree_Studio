@@ -12,8 +12,8 @@ for b,expected in [(('Shift+Ctrl+A','*','node','two'),True),
 assert not list(translations([('保存','Save')],['保存']))
 assert len(list(translations([('保存','Save'),('保存','Store'),('開く','')],['閉じる'])))==3
 sample='function orphan(){}\n'+'const abcdefghijklmnopqrstuv=42;\n'*7
-assert len(list(candidates({'sample':sample})))>=2
-assert not list(candidates({'sample':'function used(){} used()'}))
+assert len(list(candidates({'sample.js':sample})))>=2
+assert not list(candidates({'sample.js':'function used(){} used()'}))
 assert list(conflicts(bindings('| a | F | one |\n| b | F | two |')))
 from audit import registry
 entry="{id:'one',group:'plain',combo:'F',when:()=>mode==='select'&&selectionTarget==='node',run:f},"
