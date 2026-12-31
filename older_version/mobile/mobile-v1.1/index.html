@@ -26,7 +26,7 @@ document.querySelector('dialog p').textContent=ja?
 'モバイル表示では同じ記号を素早く2回押すと上下2段を作成。複数で複数選択、ノードをダブルタップして編集、2本指で拡大縮小。PCボタンで従来の表示に戻せます。iPhoneではSafariの共有から「ホーム画面に追加」を選択。追加したアイコンから通信できる状態で一度開き、オフライン準備完了を確認してください。自動保存は通常版と別です。図の移動やバックアップにはJSONを使ってください。更新時は保存後にPWAの全画面を閉じて開き直してください。':
 'Tap an element button twice quickly to project it. In Mobile view use Multi for multiple selection, double tap a node to edit or pinch to zoom. PC restores the original layout. On iPhone choose Share → Add to Home Screen in Safari. Launch once online from the icon and wait for Offline ready. Autosave is separate from the regular editor. Use JSON for transfers and backups. To update, save and close all PWA windows, then reopen.';
 async function boot(){
- const response=await fetch('../Element_Tree_Studio_v1_64.html');
+ const response=await fetch('../../Element_Tree_Studio_v1_64.html');
  const html=await response.text();
  const key="KEY='element-tree-studio-v1'";
  if(!response.ok||!html.includes(key))throw Error('Invalid editor');

@@ -11,7 +11,7 @@ with sync_playwright() as w:
     root=Path(__file__).resolve().parents[1]
     run=p.evaluate
     def load(v):
-        p.goto((root/('Element_Tree_Studio_v'+v+'.html')).as_uri())
+        p.goto(((root/'older_version' if v=='1_80_1' else root)/('Element_Tree_Studio_v'+v+'.html')).as_uri())
         p.click('#ipaTab')
     def dimensions():
         results=[]
@@ -22,7 +22,7 @@ with sync_playwright() as w:
             assert run('ipaCategories.scrollWidth<=ipaCategories.clientWidth')
             results.append(run('[ipaCategories.clientHeight,ipaKeys.clientHeight,svg.clientHeight,...Array.from(ipaCategories.children).slice(0,4).map(x=>x.offsetWidth)]'))
         return results
-    load('1_80_1')
+    load('1_80_1') # Historical comparison fixture
     old=dimensions()
     load('1_88_2')
     p.click('#ipaHistory')

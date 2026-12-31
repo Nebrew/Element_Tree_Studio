@@ -44,12 +44,12 @@
 - 編集対象の領域にプレビュー表示を追加。
 - 図または一覧から所属ノードを一括編集できる「所属ノードを編集」を追加。
 
-## v1.4.3（作図本体 v1.84.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.4.3/)
+## v1.4.3（作図本体 v1.84.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.4.3/)
 
 - チュートリアル基本編で `|U|` を下段の `|A|` と同じ段に移す操作をドラッグに変更。
 - 自動実演でタッチ位置を示す円が移動中のノードに追従するよう改善。
 
-## v1.4.2（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.4.2/)
+## v1.4.2（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.4.2/)
 
 - 選択・接続スイッチの同じ位置を繰り返しタップした際のモード切り替えに対応。
 - IPA入力欄を固定し、記号一覧だけをスクロールできるよう変更。
@@ -57,7 +57,7 @@
 - 作図の「削除」とIPA入力の「⌫」を赤色に変更。
 - 設定・編集・領域・操作パネルの開閉にスライドアニメーションを追加（動きを減らす設定に対応）。
 
-## v1.4.1（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.4.1/)
+## v1.4.1（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.4.1/)
 
 - 選択・接続モードの切り替えを常時表示のスライドスイッチに変更。
 - 複数選択の開始時に選択モードへ切り替わるよう変更。
@@ -65,14 +65,14 @@
 - IPA入力時の端末キーボードを手動起動に変更（タブ移動時にオフ）。
 - IPA入力にカーソル移動、空白挿入、結合記号を含む文字単位の削除を追加。
 
-## v1.4（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.4/)
+## v1.4（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.4/)
 
 - 「練習」にタッチ操作を扱う全7段階の基本編を追加（日本語・英語）。
 - 自動実演にタップ位置とドラッグ方向の表示を追加。
 - 各段階の図を自由に操作できる「試す」を追加。
 - 練習のオフライン利用に対応。
 
-## v1.3（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.3/)
+## v1.3（作図本体 v1.84.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.3/)
 
 - 構造全体の選択と左右反転を操作メニューに追加。
 - 接続モードで同じ2点を再指定した際の接続線の削除に対応。
@@ -81,12 +81,12 @@
 - ページ差分に位置変更の比較を追加。
 - IPA入力に最近使用した記号の履歴を追加。
 
-## v1.2.1（作図本体 v1.77）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.2.1/)
+## v1.2.1（作図本体 v1.77）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.2.1/)
 
 - 「基本設定・ファイル」「画像出力設定」「IPA入力」の末尾までスクロールできない不具合を修正。
 - 「このアプリについて」でライセンスから別のタブに移ると本文が重なる不具合を修正。
 
-## v1.2（作図本体 v1.77）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.2/)
+## v1.2（作図本体 v1.77）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.2/)
 
 - PC版と複数ページのJSONを共有できるよう変更。
 - ページの追加、切り替え、複製、移動、単独保存、一括出力に対応。
@@ -94,17 +94,17 @@
 - IPA記号の長押しによる記号名の表示を追加。
 - 旧版の記録を残したまま、PC版とモバイル版の自動保存を分離。
 
-## v1.1.2（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.1.2/)
+## v1.1.2（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.1.2/)
 
 - 複数選択したノードをドラッグで一括移動できない不具合を修正。
 - 短いタップによる個別の選択解除に対応。
 
-## v1.1.1（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.1.1/)
+## v1.1.1（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.1.1/)
 
 - 固定表示のエレメントボタンにPC版と同じ6色を適用（ライト・ダーク両対応）。
 - 再整列ボタンを設定内からキャンバス上部の全体表示ボタンの隣に移動。
 
-## v1.1（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.1/)
+## v1.1（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.1/)
 
 - エレメント追加ボタンを縦画面では下部、低い横画面では右側に固定表示。
 - 設定・編集・領域・その他の操作を引き出し式に変更。
@@ -116,7 +116,7 @@
 - PC表示とモバイル表示の手動切り替えに対応。
 - モバイル表示でPC用ガイド・一覧・チュートリアルを非表示に変更。
 
-## v1.0（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.0/)
+## v1.0（作図本体 v1.64）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.0/)
 
 - モバイル版を初公開。
 - PC版から独立した起動ページと自動保存を追加。
