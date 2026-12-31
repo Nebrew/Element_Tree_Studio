@@ -5,7 +5,7 @@
       "sha256": "31e0377accf42c72a362810111e1070615bd23ce6a15d53e77d83e3ca7f11704"
     },
     "1.90.1": {
-      "path": "Element_Tree_Studio_v1_90_1.html",
+      "path": "older_version/Element_Tree_Studio_v1_90_1.html",
       "sha256": "7818875bad99dc8b381745184ecd08e5ba6f452709017b2a599fd39f72c2bc98"
     },
     "1.90.2": {
@@ -135,6 +135,10 @@
     "1.90": {
       "path": "older_version/Element_Tree_Studio_v1_90.html",
       "sha256": "e31544fcf271b990b6ff40c2347098b96230c136dfcbb1984777e2ad47fae616"
+    },
+    "1.90.4": {
+      "path": "Element_Tree_Studio_v1_90_4.html",
+      "sha256": "e5d55b543239a4d54e0f4e40bc314aede1424b59762ed9fed439eb2122a55c95"
     }
   },
   "mobile": {
@@ -142,17 +146,17 @@
       "path": "older_version/mobile/mobile-v1.10.1",
       "pc": "1.90.1",
       "hashes": {
-        "index.html": "a209b5715cd908909d8c41b4ec3dba1c3f9f7a4a48dff580eec3cd9a562edfd4",
+        "index.html": "7ddb551ec5d044d461581c325f5591096e780c0eb7384006b9588b5b1aae0ce6",
         "lesson.js": "592a0a592748976325e41f0f58270c47d2ddaa1fd542b3450e79f70e1300a2ad",
         "mobile.css": "431a9c3de6a53849156cff887f69e49d57d05d9a470b1f3543eae84f41176393",
         "mobile.js": "e93f28519c864ffc03110c03382255e255be90aca361c2a5e6bdd44c9adda28f"
       }
     },
     "1.10.2p": {
-      "path": "mobile-v1.10.2p",
+      "path": "older_version/mobile/mobile-v1.10.2p",
       "pc": "1.90.2",
       "hashes": {
-        "index.html": "a23ceb28822c864bf5c733a5ba4f5cc70ae8eb5530bcc06fc85feb1e0ee9f36b",
+        "index.html": "4fdae7fa70495fb567b533f19cc324cd7c113748dc1deb30b81efe504924e06b",
         "lesson.js": "592a0a592748976325e41f0f58270c47d2ddaa1fd542b3450e79f70e1300a2ad",
         "mobile.css": "431a9c3de6a53849156cff887f69e49d57d05d9a470b1f3543eae84f41176393",
         "mobile.js": "f93091d9e59e7b5c317e9faf68f761bb770d268581eb2747627b67174e67a561"
@@ -370,25 +374,35 @@
       }
     },
     "1.11p": {
-      "path": "pwa",
+      "path": "mobile-v1.11p",
       "pc": "1.90.3",
+      "hashes": {
+        "index.html": "cf18a557edd9b48acab1587218442344800edbc9771a82c4f18a61c4d73ee0df",
+        "lesson.js": "592a0a592748976325e41f0f58270c47d2ddaa1fd542b3450e79f70e1300a2ad",
+        "mobile.css": "3cae81246186216aa582d64ee678d4725e8733933364ecf2e83e98f4e193472b",
+        "mobile.js": "a6491ec120b60e4b86a8dbe4f7283043b04276785d360f751ba3e6413501a6c5"
+      }
+    },
+    "1.11.1p": {
+      "path": "pwa",
+      "pc": "1.90.4",
       "hashes": {
         "icon-180.png": "15b71ed0a1abec00fb654cde809d4eec162d3e219e2bc786602189142cc3801e",
         "icon-192.png": "eaeb326e3c842f36fcb9b2b81a43fe3504719d13359b39b155ed3d93640ac3a5",
         "icon-512.png": "0971e4fb4b58ff0220129ffb9e9b5042da0199ec245d996bf3a927491035e96f",
-        "index.html": "cf09a05d5b358c7d2871e77dec7ea386f7c6525dc95a84a42b629c14a052c995",
+        "index.html": "cbb4dc29096ef2c648e8c353264049b15d12e31f5eda013036290c79ac6b7dbb",
         "lesson.js": "592a0a592748976325e41f0f58270c47d2ddaa1fd542b3450e79f70e1300a2ad",
         "manifest.webmanifest": "1e13bf05fa6acbe8f0c8d82fed37777145472f5514555d6baad94186845c5a98",
         "mobile.css": "3cae81246186216aa582d64ee678d4725e8733933364ecf2e83e98f4e193472b",
-        "mobile.js": "a6491ec120b60e4b86a8dbe4f7283043b04276785d360f751ba3e6413501a6c5",
-        "sw.js": "b0e5cc5f99d4ef513ebc79b941b11e787ff7d4561c3b0389ac7e23b45922c73c"
+        "mobile.js": "3409cc45bbbaba9bcc1ba0d27af2fa0b28c05ebfb48bc5498b056de818585d59",
+        "sw.js": "5950a64575b8e00557d8c5cedf816ee215cfd91bf55ad102b99ed83f9789dddf"
       }
     }
   },
-  "development": "1.2d",
+  "development": "1.2.1d",
   "current": {
-    "pc": "1.90.3",
-    "mobile": "1.11p"
+    "pc": "1.90.4",
+    "mobile": "1.11.1p"
   },
   "retention": {
     "recent": 3,

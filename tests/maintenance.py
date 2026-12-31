@@ -9,8 +9,8 @@ from xml.etree import ElementTree
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OLD = 'Element_Tree_Studio_v1_90_2.html'
-NEW = 'Element_Tree_Studio_v1_90_3.html'
+OLD = 'Element_Tree_Studio_v1_90_3.html'
+NEW = 'Element_Tree_Studio_v1_90_4.html'
 
 
 def check(page, url, folder):
@@ -34,6 +34,7 @@ def check(page, url, folder):
     run("$('restore').click()")
     page.wait_for_function("state.nodes[0]?.text==='U'")
     assert run('!projectSaved() && keyboardRegistryDiagnostics().length===0')
+    assert run("english['構造全体を選択']==='Select connected structure'")
     run('chooseSelection("node",state.nodes[0].id);svg.focus()')
     key('f')
     run('setNodeBlur(3);addPage(true)')

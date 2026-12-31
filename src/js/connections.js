@@ -53,7 +53,6 @@ function connectedNodeIds(ids,edges){
  return group;
 }
 function vGroup(ids){return connectedNodeIds(ids,state.edges.filter(e=>e.vertical));}
-function enforceVertical(){let done=new Set();for(const n of state.nodes){if(done.has(n.id))continue;let group=vGroup([n.id]),x=[...group].map(node).find(q=>q.locked)?.x??n.x;for(let id of group){node(id).x=x;done.add(id)}}}
 function remove(){if(enclosureId){const removing=enclosureId;mutate(()=>{state.enclosures=state.enclosures.filter(a=>a.id!==removing);enclosureId=null;});return;}if(!selected.size&&!edgeId)return;mutate(()=>{state.edges=state.edges.filter(e=>e.id!==edgeId&&!selected.has(e.from)&&!selected.has(e.to));state.nodes=state.nodes.filter(n=>!selected.has(n.id));state.domains=state.domains.map(d=>({...d,members:d.members.filter(k=>!selected.has(k))})).filter(d=>d.members.length);if(selectionTarget==='edge')chooseSelection('edge');else if(selectionTarget==='region')chooseSelection('region',domainId);else chooseSelection('node',null,{keepDomain:true})})}
 function component(){
  const group=connectedNodeIds(selected,state.edges.filter(e=>e.kind==='tree'));
