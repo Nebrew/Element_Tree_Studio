@@ -375,7 +375,7 @@
       }
     }
   },
-  "development": "1.0d",
+  "development": "1.1d",
   "current": {
     "pc": "1.90.3",
     "mobile": "1.10.3p"
