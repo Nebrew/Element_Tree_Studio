@@ -59,7 +59,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     p=b.new_page(locale='en-US',viewport=dict(width=1440,height=940))
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.set_default_timeout(4500)
-    p.goto(base+'Element_Tree_Studio_v1_90.html')
+    p.goto(base+'Element_Tree_Studio_v1_90_1.html')
     f=p.main_frame
     f.evaluate("()=>{add('U');add('A');chooseSelection('node',state.nodes.map(n=>n.id));createDomain('V');fit()}")
     for key in ['regionLabelInside','regionLine']:

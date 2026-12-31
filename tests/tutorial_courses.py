@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as w:
     b=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
     p=b.new_page(locale='ja-JP',viewport=dict(width=1920,height=1080))
-    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_90.html').as_uri()
+    url=(Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_90_1.html').as_uri()
     p.set_default_timeout(5000)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

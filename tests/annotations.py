@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             f.wait_for_selector('#mDock')
         else:
             p=b.new_page(viewport=dict(width=1440,height=950),locale='en-US')
-            p.goto(base+'Element_Tree_Studio_v1_90.html')
+            p.goto(base+'Element_Tree_Studio_v1_90_1.html')
             f=p.main_frame
         p.set_default_timeout(6500)
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -58,6 +58,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             else:
                 p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+dx,y+dy,steps=6);p.mouse.up()
             p.wait_for_timeout(100)
+        assert run("""()=>{const pick=(k,i)=>$('annotation-'+k+'Seg').children[i].click();
+        pick('direction',1);pick('tip',2);pick('shape',1);
+        const ok=edge().direction==='back'&&edge().tip==='dot'&&edge().bend===60;
+        pick('shape',0);return ok&&edge().bend===0}""")
         drag('bend',0,45)
         assert run('edge().bend>0'),(errors,run('edge()'))
         drag('a',25,10)
@@ -66,6 +70,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
           const input=$('annotation-'+k);input.value=v;input.onchange()
         }}""")
         assert run("""()=>{const e=edge();validate(JSON.parse(JSON.stringify(state)));return e.direction==='both'&&e.weight===3&&e.caption==='A → B'&&e.tip==='open'}""")
+        assert run("""()=>{const input=$('annotation-caption');input.focus();input.select();
+        document.querySelector('[data-label-editor="annotation-caption"] [data-inline-format="bold"]').click();
+        return edge().caption!=='A → B'&&drawing.querySelector('[data-arrow-label] tspan').textContent==='A → B'}""")
         assert run("""()=>{const build=()=>buildExportSVG(state.nodes,state.edges).root;
         $('showArrows').click();if(drawing.querySelector('[data-arrow-label]')||!build().querySelector('[data-arrow-label]'))return false;
         $('includeArrows').checked=false;const hidden=!build().querySelector('[data-arrow-label]');
