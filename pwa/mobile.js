@@ -1,4 +1,4 @@
-// Adapter for the shared v1.90.1 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.90.2 editor. Keep the original controls for PC mode.
 (()=>{
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.10.1</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.10.2p</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -168,7 +168,8 @@
  new ResizeObserver(()=>requestAnimationFrame(()=>root.style.setProperty('--dockHeight',dock.offsetHeight+'px'))).observe(dock);
  new MutationObserver(sync).observe($('statusBar'),{childList:true,subtree:true,characterData:true});
  // Keep the editor's numeric fields and change handlers as the source of truth.
- const sizeFields=[$('nodeSize'),$('regionSize')];
+ svg.addEventListener('editconnection',()=>{if(mobile&&current!=='edit')open('edit')});
+ const sizeFields=[$('nodeSize'),$('regionSize'),$('annotation-weight')];
  const picker=document.createElement('dialog');
  picker.id='mSizePicker';picker.setAttribute('aria-labelledby','mSizeTitle');
  picker.innerHTML='<div class="mSizeHead"><button type="button"></button><strong id="mSizeTitle"></strong><button type="button"></button></div><div class="mSizeBody"><div class="mSizeRail"><div id="mSizeWheel" role="spinbutton" tabindex="0" aria-labelledby="mSizeTitle"></div></div><input id="mSizeNumber" type="number" inputmode="numeric" aria-labelledby="mSizeTitle" hidden><button type="button"></button></div>';
@@ -182,7 +183,7 @@
   s.value=value;
   wheel.setAttribute('aria-valuenow',value);
   wheel.querySelector('.chosen')?.classList.remove('chosen');
-  wheel.children[value-s.min]?.classList.add('chosen');
+  wheel.children[Math.round((value-s.min)/s.step)]?.classList.add('chosen');
   // Restore the live model before any autosave, undo or export can run.
   const before=s.targets.map(t=>t[s.prop]);
   try{
@@ -197,10 +198,10 @@
   const s=sizing;
   if(!s||rail.hidden||!wheel.clientHeight)return;
   const i=Math.round(wheel.scrollTop/wheel.firstElementChild.offsetHeight);
-  previewSize(Math.max(s.min,Math.min(s.max,s.min+i)));
+  previewSize(Math.max(s.min,Math.min(s.max,+(s.min+i*s.step).toFixed(1))));
  }
  function alignWheel(){
-  if(sizing&&!rail.hidden)wheel.scrollTop=(sizing.value-sizing.min)*wheel.firstElementChild.offsetHeight;
+  if(sizing&&!rail.hidden)wheel.scrollTop=Math.round((sizing.value-sizing.min)/sizing.step)*wheel.firstElementChild.offsetHeight;
  }
  function finishSize(commit=false){
   const s=sizing;
@@ -216,31 +217,32 @@
   }else renderDiagram();
  }
  function showSizes(field){
-  const region=field.id==='regionSize';
-  const targets=region?[currentDomain()].filter(Boolean):selectedNodes();
+  const weight=field.id==='annotation-weight',region=field.id==='regionSize';
+  const targets=weight?[edge()].filter(Boolean):region?[currentDomain()].filter(Boolean):selectedNodes();
   if(!targets.length||sizing)return;
   const min=+field.min,max=+field.max;
-  sizing={field,targets,min,max,prop:region?'fontSize':'size'};
-  $('mSizeTitle').textContent=region?lang('領域名の文字サイズ','Label size'):lang('文字サイズ','Node size');
+  sizing={field,targets,min,max,step:weight ? 0.1 : 1,prop:weight?'weight':region?'fontSize':'size'};
+  $('mSizeTitle').textContent=weight?lang('矢印の太さ','Arrow width'):region?lang('領域名の文字サイズ','Label size'):lang('文字サイズ','Node size');
   cancelSize.textContent=lang('キャンセル','Cancel');
   saveSize.textContent=lang('決定','Done');
   switchSize.textContent=lang('数値入力','Type size');
   number.hidden=true;rail.hidden=false;
-  Object.assign(number,{min,max,step:1,required:true});
+  Object.assign(number,{min,max,step:sizing.step,required:true});
   wheel.setAttribute('aria-valuemin',min);wheel.setAttribute('aria-valuemax',max);
   wheel.replaceChildren();
-  for(let n=min;n<=max;n++){
+  for(let i=0;i<=Math.round((max-min)/sizing.step);i++){
+   const n=+(min+i*sizing.step).toFixed(1);
    const row=document.createElement('div');row.textContent=n;row.setAttribute('aria-hidden','true');
    row.onclick=()=>{previewSize(n);alignWheel()};wheel.append(row);
   }
   root.classList.add('mSizing');picker.showModal();
-  previewSize(Math.max(min,Math.min(max,Math.round(+field.value))));
+  previewSize(Math.max(min,Math.min(max,weight?+field.value:Math.round(+field.value))));
   alignWheel();wheel.focus({preventScroll:true});
  }
  wheel.onscroll=readWheel;
  wheel.onkeydown=e=>{
   const s=sizing;
-  const n={ArrowDown:s.value+1,ArrowUp:s.value-1,Home:s.min,End:s.max}[e.key];
+  const n={ArrowDown:+(s.value+s.step).toFixed(1),ArrowUp:+(s.value-s.step).toFixed(1),Home:s.min,End:s.max}[e.key];
   if(n!==undefined){e.preventDefault();previewSize(Math.min(s.max,Math.max(s.min,n)));alignWheel()}
  };
  switchSize.onclick=()=>{

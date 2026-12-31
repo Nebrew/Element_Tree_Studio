@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             f.wait_for_selector('#mDock')
         else:
             p=b.new_page(viewport=dict(width=1440,height=950),locale='en-US')
-            p.goto(base+'Element_Tree_Studio_v1_90_1.html')
+            p.goto(base+'Element_Tree_Studio_v1_90_2.html')
             f=p.main_frame
         p.set_default_timeout(6500)
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -81,5 +81,32 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         if(state.edges[1].bend!==-bend)return false;undo();return state.edges[1].bend===bend}""")
         run("()=>{setMode('connect');toggleLink(...state.nodes.map(n=>n.id))}")
         assert run("state.edges.length===1&&state.edges[0].kind==='tree'"),errors
+        for arrow in (False,True):
+            if arrow:
+                run("()=>{setMode('connect');toggleLink(...state.nodes.map(n=>n.id))}")
+            run("""()=>{const g=drawing.querySelectorAll('[data-edge]')[state.edges.length-1];
+            g.dispatchEvent(new PointerEvent('pointerdown',{button:0,bubbles:true,pointerId:11}))}""")
+            assert run("mode==='select'&&!$('edgeEditor').hidden&&edge()===state.edges.at(-1)"),errors
+            if mobile:
+                p.wait_for_timeout(350)
+                assert f.locator('.appHeader.mEdit').count()
+                if not arrow:f.tap('.appHeader .mHandle button') if f.locator('.appHeader .mHandle button').count() else None
+        if mobile:
+            f.tap('#annotation-weight')
+            f.wait_for_selector('#mSizePicker[open]')
+            f.locator('#mSizeWheel').press('ArrowDown')
+            f.tap('.mSizeHead button:last-child')
+            assert run('edge().weight===1.9'),run('edge()')
+        else:
+            p.keyboard.press('Shift+ArrowUp')
+            assert run('edge().bend===-10')
+            p.keyboard.press('Shift+]')
+            assert run('edge().bend===0')
+            p.keyboard.press('Enter')
+            assert run('edge().bend===60')
+            p.keyboard.press('Enter')
+            assert run('edge().bend===0')
+            run("()=>{const bar=$('weightSlider');bar.value=3.5;bar.oninput();bar.onchange()}")
+            assert run('edge().weight===3.5')
         print('PASS',mobile,flush=True)
     assert not errors,errors
