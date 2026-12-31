@@ -181,7 +181,7 @@ def main():
                 for j in sorted((suites-results.keys())|set(info.get("cached",[]))):results[j]=run_job(work,out,j)
         if 'preview_error' in info:results['preview']=False
     if tree and snapshot(ROOT)!=tree:results['concurrent edit']=False
-    if args.auto or args.full or failed:
+    if args.auto or args.full or not all(results.values()):
         atomic(history,advance(state,time.time(),identity,full,all(results.values()) and bool(tree)))
     if key and all(results.values()) and results.get('tests/quality.py'):
         atomic(cache,dict(key=key,passed=True))
