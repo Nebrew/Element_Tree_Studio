@@ -11,7 +11,11 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--against',type=Path)
 parser.add_argument('--html',type=Path)
+parser.add_argument('--views',nargs='+',choices=['node','region','line','arrow'],default=['node','region','line','arrow'])
+parser.add_argument('--mobile-only',action='store_true')
+parser.add_argument('--root',type=Path,default=root)
 args=parser.parse_args()
+root=args.root.resolve()
 dest=args.out.resolve()
 if args.against and args.against.resolve()==dest:raise ValueError("Use separate folders")
 dest.mkdir(parents=True,exist_ok=True)
@@ -33,7 +37,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base='http://127.0.0.1:%d/'%server.server_port
     b=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
-    for phone in (False,True):
+    for phone in ((True,) if args.mobile_only else (False,True)):
         p=b.new_page(locale='ja-JP',viewport={'width':390 if phone else 1440,'height':844 if phone else 960},is_mobile=phone,has_touch=phone,reduced_motion='reduce')
         p.clock.set_fixed_time('2026-01-01T00:00:00Z')
         if args.html:
@@ -48,12 +52,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
         state.edges=[{...makeEdge(a.id,b.id),ng:true,delink:true},{...makeEdge(a.id,b.id),kind:'arrow',weight:6,bend:65,caption:'A^{2}_{i}'}];render();fit()}""")
         p.wait_for_timeout(1800)
         for theme in ('dark','light'):
-            for kind in ['node','region','line','arrow']:
+            for kind in args.views:
                 f.evaluate("""([dark,k])=>{state.dark=dark;chooseSelection(k==='node'?'node':k==='region'?'region':'edge',k==='node'?state.nodes[0].id:k==='region'?state.domains[0].id:state.edges[+(k==='arrow')].id);render();fit()}""",[theme=='dark',kind])
                 if phone and kind!='node':f.evaluate("svg.dispatchEvent(new Event('editconnection'))")
                 p.wait_for_timeout(780)
                 capture(p,('mobile' if phone else 'pc')+'-'+theme+'-'+kind)
-                if phone and kind!='node':f.tap('.appHeader .mHandle button')
+                if phone and kind!='node':
+                    f.tap('.appHeader .mHandle button')
+                    p.wait_for_timeout(320)
         p.close()
     b.close()
 (dest/'diff.json').write_text(json.dumps(report,indent=2))
