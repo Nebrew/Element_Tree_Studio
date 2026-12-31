@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "main": "e4f91748ce4a711fef169ee813332756aa6648d2",
+  "main": "8d6668a4c070e7bb48e3fcf6e02296e0adff1008",
   "state": {
-    "full": 1798743794.33113,
+    "full": 1798744118.4562755,
     "updates": [],
-    "failed": false
+    "failed": false,
+    "covered": "94387152bd6dfbf62c36003c25cd24f6e607d195cb016c290def63a18b3bae57"
   },
   "full_run": true,
-  "verified": 1798743794.33113,
+  "verified": 1798744118.4562755,
   "checks": [
     "scripts/check_links.py",
     "tests/annotations.py",
@@ -17,6 +18,7 @@
     "tests/demo.py",
     "tests/demo_captions.py",
     "tests/domain_snap.py",
+    "tests/history_check.py",
     "tests/impact.py",
     "tests/interaction84.py",
     "tests/ipa_history.py",
