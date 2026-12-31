@@ -216,3 +216,8 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
 #mArrow:not([hidden]){position:fixed;right:12px;bottom:calc(var(--dockHeight,105px) + 9px);z-index:8;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:8px 14px;min-height:38px;color:var(--ink);font-weight:700}
 #mArrow[aria-checked=true]:not([hidden]),#mModes.annotation[data-mode=connect]::before{background:#c9abff;color:#261639}
 @media(orientation:landscape) and (max-height:550px){#mArrow:not([hidden]){right:104px;bottom:10px}}
+/* Leave a visible strip of the diagram while the editor scrolls. */
+.etsPhone body header.appHeader.mOpen.mEdit{max-height:min(49%,calc(100% - var(--dockHeight) - 165px))!important}
+@media(orientation:landscape) and (max-height:550px){
+ .etsPhone body header.appHeader.mOpen.mEdit{width:min(400px,52vw)!important;max-height:100%!important}
+}

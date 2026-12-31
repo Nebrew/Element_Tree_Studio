@@ -34,9 +34,48 @@
   anim.onfinish=()=>{
    if(slides.get(panel)!==anim)return;
    slides.delete(panel);
+   if(show&&panel===header)followEdit();
    if(!show)panel.classList.remove('mOpen','mLeaving','mEdit');
   };
  }
+ // Keep the editing camera out of state.view, undo, saved projects and exports.
+ let previewFrame=0,previewing=false;
+ function followEdit(){
+  cancelAnimationFrame(previewFrame);
+  if(!mobile||current!=='edit'||isDemoFrame){
+   if(previewing)svg.setAttribute('viewBox',cameraViewBox(state.view));
+   previewing=false;return;
+  }
+  previewFrame=requestAnimationFrame(()=>{
+   const find=(key,id)=>id&&drawing.querySelector('[data-'+key+'="'+CSS.escape(id)+'"]');
+   const focus=find('domain-label',domainId)||find('edge',edgeId)||find('enclosure',enclosureId);
+   const items=focus?[focus]:Array.from(selected,id=>find('node',id)).filter(Boolean);
+   if(previewing)svg.setAttribute('viewBox',cameraViewBox(state.view));
+   previewing=false;
+   if(!items.length)return;
+   const box=svg.getBoundingClientRect(),panel=header.getBoundingClientRect();
+   const left=box.left+14,top=box.top+14;
+   const right=Math.min(box.right,verticalDock.matches?panel.left:Infinity)-14;
+   const bottom=Math.min(box.bottom,verticalDock.matches?Infinity:panel.top)-14;
+   if(right<=left||bottom<=top)return;
+   const rects=items.map(n=>n.getBoundingClientRect());
+   const x=Math.min(...rects.map(r=>r.left)),y=Math.min(...rects.map(r=>r.top));
+   const w=Math.max(...rects.map(r=>r.right))-x,h=Math.max(...rects.map(r=>r.bottom))-y;
+   if(x>=left&&x+w<=right&&y>=top&&y+h<=bottom)return;
+   const zoom=Math.min(1,(right-left)/Math.max(w,1),(bottom-top)/Math.max(h,1));
+   const inv=svg.getScreenCTM().inverse();
+   const center=new DOMPoint(x+w/2,y+h/2).matrixTransform(inv);
+   const goal=new DOMPoint((left+right)/2,(top+bottom)/2).matrixTransform(inv);
+   const v=state.view;
+   svg.setAttribute('viewBox',cameraViewBox({
+    x:center.x-(goal.x-v.x)/zoom,y:center.y-(goal.y-v.y)/zoom,w:v.w/zoom,h:v.h/zoom
+   }));
+   previewing=true;
+  });
+ }
+ const editResize=new ResizeObserver(followEdit);
+ editResize.observe(header);editResize.observe(svg);
+ new MutationObserver(followEdit).observe(drawing,{childList:true});
  function open(name=''){
   if(typing)keyboard(false);
   current=current===name?'':name;
@@ -46,14 +85,14 @@
    if(panels[current]===panel)panel.scrollTop=0;
   }
   if(!current)document.activeElement?.blur();
-  sync();
+  sync();followEdit();
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.10.3p</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.11p</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
-  handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
+  handle.onpointerdown=e=>{start=e.clientY;if(!e.target.closest('button'))handle.setPointerCapture(e.pointerId)};
   handle.onpointerup=e=>{if(e.clientY-start>42||e.target===handle)open()};
  }
  const bar=document.querySelector('.bar');
@@ -331,6 +370,21 @@
    open('edit');
   },HOLD_MS);
  }
+ // Handles are lifted outside data-edge for hit testing. Arm before the
+ // shared SVG drag handler captures the pointer and stops propagation.
+ window.addEventListener('pointerdown',e=>{
+  if(!mobile||!svg.contains(e.target)||e.pointerType!=='touch')return;
+  if(!e.isPrimary){cancelCanvasPress();return}
+  if(!e.target.closest('[data-arrow-handle]'))return;
+  if(current){open();e.preventDefault();e.stopImmediatePropagation();return}
+  const item=edge();
+  if(item?.kind!=='arrow'||mode!=='select')return;
+  scheduleEdit(e,null,()=>{
+   if(arrowDrag?.pointer!==e.pointerId||edge()!==item)return false;
+   endArrowDrag();
+   return true;
+  });
+ },true);
  // Delay the blank-canvas tap until release. A hold must not clear the
  // selection: image export may be limited to the selected objects.
  const quick=document.createElement('dialog');
@@ -443,6 +497,14 @@
      !gesture&&!pinching&&!enclosureTargetEditingId&&!id&&
      !e.target.closest('[data-edge],[data-domain-label],[data-enclosure]')){
    startBlank(e);e.stopImmediatePropagation();return;
+  }
+  if(mode==='connect'&&!id&&e.button===0&&e.isPrimary){
+   const hit=e.target.closest('[data-edge],[data-domain-label]');
+   if(hit){
+    multi=false;cancelCanvasPress();cancelBlank();
+    if(e.pointerType==='touch')heldTouch=true;
+    // Shared editor selects the hit and emits editconnection.
+   }
   }
   if(mode!=='select'||e.button!==0)return;
   if(!id){

@@ -34,17 +34,17 @@ DEPENDS = {
 # Direct edits to annotation controls must also exercise connection and keyboard paths.
 SUITES = {
     'docs':'',
-    'arrows':'annotations segments interaction84 mobile_hold tutorial_courses',
+    'arrows':'annotations segments interaction84 mobile_hold mobile_preview tutorial_courses',
     'links':'baseline annotations segments mobile_shape tutorial_courses interaction84',
     'nodes':'mobile_size membership comparison mirror_previous baseline mobile14',
     'layout':'baseline mirror_previous comparison',
-    'regions':'domain_snap membership mobile_hold mobile_size',
+    'regions':'domain_snap membership mobile_hold mobile_preview mobile_size',
     'keys':'annotations interaction84 membership segments tutorial_courses',
     'export':'mobile_files maintenance',
     'ipa':'ipa_history interaction84',
     'display':'annotations domain_snap segments mobile_size ipa_history membership tutorial_courses',
     'tutorial':'demo demo_captions tutorial_courses site_demo',
-    'phone':'mobile_files mobile_hold mobile_offline mobile_shape mobile_size mobile14 annotations domain_snap segments',
+    'phone':'mobile_files mobile_hold mobile_preview mobile_offline mobile_shape mobile_size mobile14 annotations domain_snap segments',
     'site':'website site_demo',
 }
 VIEWS = {'arrows':{'arrow','line'}, 'links':{'line','arrow'}, 'regions':{'region'},

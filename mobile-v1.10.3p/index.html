@@ -51,7 +51,7 @@ const say=(jp,en)=>document.querySelector('#status').textContent=ja?jp:en;
 const help=document.querySelector('#help');
 help.textContent=ja?'使い方':'Help';
 const guide=document.querySelector('#guide');
-document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.10.1';
+document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.10.3p';
 guide.querySelector('button').textContent=ja?'閉じる':'Close';
 const article=guide.querySelector('article');
 help.onclick=()=>{guide.showModal();article.scrollTop=0};
@@ -73,10 +73,10 @@ const sections=ja?[
 for(const section of sections) section.forEach((line,i)=>{
  const item=document.createElement(i?'p':'h3');item.textContent=line;article.append(item);
 });
-const version=document.createElement('small');version.textContent='Element Tree Studio v1.90.1';article.append(version);
+const version=document.createElement('small');version.textContent='Element Tree Studio v1.90.3';article.append(version);
 async function boot(){
  // srcdoc subrequests may bypass the PWA cache. Fetch from the controlled shell.
- const [html,css,adapter,lesson]=await Promise.all(['../Element_Tree_Studio_v1_90_1.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
+ const [html,css,adapter,lesson]=await Promise.all(['../Element_Tree_Studio_v1_90_3.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
   const response=await fetch(path,{cache:'no-cache'});
   if(!response.ok)throw Error(path);
   return response.text();
@@ -101,11 +101,11 @@ async function boot(){
     lab.remove();
     for(const b of modal.querySelectorAll('button'))b.onclick=null;
    };
-   lab.srcdoc=frame.srcdoc.replace('<html ','<html data-ets-demo ').replace('ets-archive-1.10.1','ets-practice').replace('ets-archive-project-1.10.1','ets-practice-project').replace('ets.ipa.history.v1','ets.practice.ipa');
+   lab.srcdoc=frame.srcdoc.replace('<html ','<html data-ets-demo ').replace('ets-archive-1.10.3p','ets-practice').replace('ets-archive-project-1.10.3p','ets-practice-project').replace('ets.ipa.history.v1','ets.practice.ipa');
   };
  };
- frame.srcdoc=html.replace('</html>',()=>'<style>'+css+'</style><script>'+lesson+'\n'+adapter+'<\/script></html>').replace(recoveryKey,"key='ets-archive-project-1.10.1';").replace(key,"KEY='ets-archive-1.10.1'");
- say('旧版 v1.10.1 · オンライン専用','Archive v1.10.1 · Online only');
+ frame.srcdoc=html.replace('</html>',()=>'<style>'+css+'</style><script>'+lesson+'\n'+adapter+'<\/script></html>').replace(recoveryKey,"key='ets-archive-project-1.10.3p';").replace(key,"KEY='ets-archive-1.10.3p'");
+ say('旧版 v1.10.3p · オンライン専用','Archive v1.10.3p · Online only');
 }
 boot().catch(()=>say('接続して再読み込みしてください','Reconnect and reload'));
 </script></html>

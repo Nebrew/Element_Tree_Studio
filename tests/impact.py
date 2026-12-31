@@ -18,6 +18,7 @@ assert set(arrow['views'])=={'line','arrow'} and 'export' in arrow['features']
 assert {'tests/annotations.py','tests/maintenance.py','tests/mobile_files.py'}<=set(arrow['jobs'])
 assert 'tests/ipa_history.py' not in arrow['jobs']
 assert 'tests/mobile_size.py' in plan(['src/mobile/mobile.js'])['jobs']
+assert 'tests/mobile_preview.py' in plan(['src/mobile/mobile.js'])['jobs']
 assert plan(['src/mobile/mobile.js'])['mobile_only']
 assert not plan(['README.md'])['views']
 assert 'tests/website.py' in plan(['website/en/index.html'])['jobs']
