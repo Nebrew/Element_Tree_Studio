@@ -2,6 +2,10 @@
 
 [移動前の旧版の自動保存を取り出す / Recover previous autosaves](https://nebrew.github.io/Element_Tree_Studio/older_version/recover.html)
 
+## v1.90.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90_1.html)
+
+- 説明矢印の向き・先端・形状をスライド式にし、ラベルの部分書式に対応。領域一覧は複数時のみ表示。
+
 ## v1.90　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90.html)
 
 - 接続モードの説明矢印スイッチ（V）、曲線、端点の位置、ラベル、向き、先端、太さを追加。表示と画像出力は個別に切り替え。
