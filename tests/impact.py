@@ -71,3 +71,6 @@ assert hit(dict(key='x',passed=True),'x')
 assert not hit(None,'x') and not hit(dict(key='x',passed=False),'x')
 assert not hit(dict(key='x',passed=True),'y')
 assert 'tests/layout.py' in arrow['jobs']
+assert 'tests/history_check.py' in arrow['jobs']
+covered=advance(state,4,'5',True,True)
+assert advance(covered,5,'5',False,True)['updates']==[]

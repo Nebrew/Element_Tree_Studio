@@ -3,7 +3,8 @@ import argparse, json, os, subprocess, sys, tempfile, shutil, time
 from pathlib import Path
 from build import ROOT, build, read, save, filename, digest
 from archive import verify, mobile_record
-from policy import snapshot, cache_key, load, atomic, hit, due, advance, classify
+from policy import snapshot, fingerprint, eligible, CACHEABLE, load, atomic, due, advance, classify
+from history import restore
 from audit import report
 from impact import all_jobs, changes, plan, git, KINDS
 
@@ -65,11 +66,13 @@ def main():
     for key in ('quick','links','ui','full','auto'):modes.add_argument('--'+key,action='store_true')
     cli.add_argument('--base',help='Git branch, tag or commit')
     cli.add_argument('--plan',action='store_true',help='Print selection only')
-    for opt in ('no-cache','force','critical','official'):
+    for opt in ('no-cache','force','critical','official','shared'):
         cli.add_argument('--'+opt,action='store_true')
     args=cli.parse_args()
     history=ROOT/'.artifacts/history.json'
+    started=time.monotonic()
     state=load(history)
+    history_head=None
     identity=None
     tree=None
     try:tree=snapshot(ROOT)
@@ -84,12 +87,22 @@ def main():
         except (OSError,subprocess.CalledProcessError,ValueError):
             if args.base:cli.error('Cannot resolve base or merge base')
             paths,fallback={'src/'},True
+        if pivot and not fallback:
+            try:
+                remote=git(ROOT,'remote','get-url','origin').decode().strip()
+                if remote.removesuffix('.git').endswith(('/Nebrew/Element_Tree_Studio',':Nebrew/Element_Tree_Studio')) or args.shared:
+                    history_head,state=restore(ROOT,pivot,state if state is not None or not history.exists() else {})
+                    print('History:',history_head)
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,subprocess.SubprocessError):
+                print('Shared history unavailable; require full checks')
+                state=None
         raw=paths
         reason='no main reference' if fallback or not tree else None
         if not reason:
             try:paths,identity=classify(pivot,raw)
             except Exception as exc:reason='release replay failed: '+str(exc)
         if not identity and paths and args.official:identity=tree
+        if not args.official:identity=None
         reason=reason or ('critical fix' if args.critical else due(state,time.time(),identity))
         info=plan(paths,reason=reason)
         info['routine']=sorted(raw-paths)
@@ -102,7 +115,7 @@ def main():
             return 0
     else:
         jobs=['scripts/check_links.py','tests/archive.py']
-        if not args.links:jobs+=['tests/quality.py']+['tests/impact.py','tests/release_check.py']
+        if not args.links:jobs+=['tests/quality.py','tests/history_check.py']+['tests/impact.py','tests/release_check.py']
         if args.ui:jobs+=['tests/'+n+'.py' for n in 'annotations domain_snap segments mobile_size mobile_hold tutorial_courses'.split()]
         info=dict(jobs=sorted(suites) if args.full else jobs,views=[],paths=[])
     out=ROOT/'.artifacts'/('check-'+str(time.time_ns()))
@@ -112,9 +125,10 @@ def main():
     info['full']=full
     info.setdefault('reason','manual full' if full else 'manual subset')
     if args.auto or args.full:atomic(history,advance(state,0,None,False,False))
-    cache=history.with_name('quality.json')
-    key=cache_key(tree) if tree and args.auto and not (full or args.no_cache or args.official) else None
-    cached=not args.force and hit(load(cache),key)
+    cache=history.with_name('checks-v2.json')
+    key=fingerprint(ROOT,tree,pivot) if tree and args.auto and not (full or args.no_cache or args.official) else None
+    cached={} if args.force else load(cache)
+    info['seconds']={}
     cache.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
@@ -126,10 +140,13 @@ def main():
                 info.update(jobs=sorted(suites),views=sorted(KINDS),mobile_only=False,preview_error=str(exc))
         if 'preview_error' in info:cached=False
         def run(j):
-            if cached and j=='tests/quality.py':
-                info['cached']=[j]
+            if eligible(cached,key,j):
+                info.setdefault('cached',[]).append(j)
                 return True
-            return run_job(work,out,j)
+            begin=time.monotonic()
+            ok=run_job(work,out,j)
+            info['seconds'][j]=round(time.monotonic()-begin,4)
+            return ok
         results=execute(info['jobs'],suites,run,False)
         try:
             audit=report(work)
@@ -181,10 +198,18 @@ def main():
                 for j in sorted((suites-results.keys())|set(info.get("cached",[]))):results[j]=run_job(work,out,j)
         if 'preview_error' in info:results['preview']=False
     if tree and snapshot(ROOT)!=tree:results['concurrent edit']=False
+    if key and fingerprint(ROOT,tree,pivot)!=key:key=None
+    finished=time.time()
     if args.auto or args.full or not all(results.values()):
-        atomic(history,advance(state,time.time(),identity,full,all(results.values()) and bool(tree)))
-    if key and all(results.values()) and results.get('tests/quality.py'):
-        atomic(cache,dict(key=key,passed=True))
+        updated=advance(state,finished,identity,full,all(results.values()) and bool(tree))
+        updated['remote']=history_head
+        atomic(history,updated)
+        info['history']=updated
+    if key and all(results.values()):
+        atomic(cache,{j:dict(key=key+':'+j,passed=True) for j in CACHEABLE if results.get(j)})
+    info.update(official=args.official,snapshot=tree,history_head=history_head,finished=finished,
+                elapsed=round(time.monotonic()-started,4))
+    print('Reused:',len(info.get('cached',[])),'Elapsed:',info['elapsed'])
     failed=[j for j,v in results.items() if not v]
     info.update(results=results,skipped=sorted(suites-results.keys()))
     save(out/'summary.json',info)

@@ -184,3 +184,5 @@ python tests/website.py で全言語のリンク、版表示、旧言語URLの�
 開発基盤 1.2d　tests/layout.py は4幅×3状態と異常例、quality.py はキー・翻訳・コード候補、impact.py は期限・回数・キャッシュ、release_check.py は容量増加と定型・混在差分を確認する。
 
 1.2.1d では長押し後の所属ダイアログ誤起動と英語表示の辞書を検査する。
+
+1.3d は tests/history_check.py で一時リモートと別の作業コピーを使い、履歴復元、古い記録・競合・失敗の拒否、キャッシュ無効化を検証する。
