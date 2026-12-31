@@ -200,3 +200,16 @@ html:not(.etsPhone) .mRedraw,.etsPhone #redraw{display:none!important}
 #mSizeWheel>.chosen{font-size:24px;font-weight:750}
 #mSizeNumber{width:110px;text-align:center;font-size:22px;min-height:44px}
 @media(max-height:510px){#mSizePicker{--row:34px;--pad:34px}}
+
+.etsPhone #stage{-webkit-touch-callout:none}
+#mFileMenu{position:fixed;inset:auto 0 0;box-sizing:border-box;margin:0 auto;width:min(100%,460px);max-width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;padding:16px 16px max(14px,env(safe-area-inset-bottom));color:var(--ink);background:var(--panel);border:1px solid var(--border);border-radius:18px 18px 0 0}
+#mFileMenu::backdrop{background:#08151e66}
+#mFileMenu[open]{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#mFileMenu strong,#mFileMenu button:last-child{grid-column:1/-1}
+#mFileMenu strong{font-size:17px;text-align:center;margin-bottom:5px}
+#mFileMenu button{font-size:16px;min-height:48px;white-space:normal;padding:8px}
+#mFileMenu button:not(:last-child){background:var(--wash);color:var(--ink);border-color:var(--accent)}
+#mSvgRetry{box-sizing:border-box;width:min(92vw,390px);background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:16px;padding:16px}
+#mSvgRetry p{margin:0 0 12px;line-height:1.6;font-size:16px}
+#mSvgRetry button{width:100%;min-height:44px;margin-top:6px;font-size:16px}
+#mSvgRetry button:first-of-type{background:#75dfbf;color:#10282a}

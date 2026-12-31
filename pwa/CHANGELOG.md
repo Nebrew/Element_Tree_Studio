@@ -1,8 +1,12 @@
 # ETS Mobile 更新履歴
 
-> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.7.1以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
+> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.8以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
 
-## v1.8（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+## v1.9（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+
+- 作図画面の余白を長押しして、選択を保ったままJSONの読み込み・保存とPNG・SVGの書き出しができます。
+
+## v1.8（作図本体 v1.88.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.8/)
 
 - ノード・領域名の文字サイズをホイールまたは数値入力で調整。確定前に図をプレビューできます。
 

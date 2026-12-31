@@ -50,7 +50,7 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.8</strong>';
+  handle.innerHTML='<strong>ETS Mobile 1.9</strong>';
   button(handle,'✕',()=>open());panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;handle.setPointerCapture(e.pointerId)};
@@ -255,7 +255,7 @@
  }
  window.addEventListener('pagehide',()=>finishSize());
  function apply(){
-  finishSize();
+  finishSize();cancelBlank();quick.close();retry.close();
   mobile=isDemoFrame||(override??narrow.matches);
   if(mobile){workspace.classList.remove('hideLeft','hideRight');syncPanels()}
   for(const field of sizeFields)field.readOnly=mobile;
@@ -321,7 +321,97 @@
    open('edit');
   },HOLD_MS);
  }
+ // Delay the blank-canvas tap until release. A hold must not clear the
+ // selection: image export may be limited to the selected objects.
+ const quick=document.createElement('dialog');
+ quick.id='mFileMenu';quick.setAttribute('aria-labelledby','mFileTitle');
+ quick.innerHTML='<strong id="mFileTitle"></strong>';
+ document.body.append(quick);
+ const commands=[
+  ['load','JSONを読み込む','Open JSON'],
+  ['save','JSONで保存','Save JSON'],
+  ['png','PNGで保存','Export PNG'],
+  ['svgExport','SVGで保存','Export SVG']
+ ];
+ const retry=document.createElement('dialog');
+ retry.id='mSvgRetry';retry.setAttribute('aria-labelledby','mSvgMessage');
+ const message=document.createElement('p');message.id='mSvgMessage';retry.append(message);
+ document.body.append(retry);
+ const asText=button(retry,'',()=>{
+  retry.close();
+  // exportSVG snapshots the option synchronously. Do not persist this override.
+  const field=$('exportPaths'),previous=field.checked;
+  try{field.checked=false;exportSVG()}finally{field.checked=previous}
+ });
+ const options=button(retry,'',()=>{
+  retry.close();if(current!=='files')open('files');
+  $('pngTab').click();$('svgOptions').open=true;
+  requestAnimationFrame(()=>$('exportPaths').scrollIntoView({block:'center'}));
+ });
+ const back=button(retry,'',()=>retry.close());
+ async function quickSVG(){
+  if(svgExportRunning)return;
+  const page=state,outline=$('exportPaths').checked;
+  const job=exportSVG();
+  if(!outline||!svgExportRunning)return;
+  await job;
+  if(!mobile||page!==state||document.querySelector('dialog[open]'))return;
+  if(!$('outlineStatus').textContent.endsWith(tr(' フォントを選ぶか、パス化をオフにして再試行してください。')))return;
+  message.textContent=lang('文字をパス化できませんでした。文字のまま保存すると、閲覧環境によって字体が変わることがあります。','Could not outline text. If saved as text, fonts may vary on other devices.');
+  asText.textContent=lang('今回だけ文字のまま保存','Save as text this time');
+  options.textContent=lang('画像出力設定を開く','Image settings');
+  back.textContent=lang('キャンセル','Cancel');
+  retry.showModal();
+ }
+ const actionsById=commands.map(([id])=>{
+  const item=button(quick,'',()=>{quick.close();if(id==='svgExport')quickSVG();else $(id).click()});
+  item.dataset.command=id;return item;
+ });
+ const dismiss=button(quick,'',()=>quick.close());
+ quick.onclick=e=>{
+  if(e.target!==quick)return;
+  const b=quick.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)quick.close();
+ };
+ quick.onkeydown=e=>e.stopPropagation();
+ let blank=null;
+ function cancelBlank(){
+  if(blank)clearTimeout(blank.timer);
+  blank=null;
+ }
+ function startBlank(e){
+  cancelCanvasPress();cancelBlank();
+  stopFollowAnimation(true);
+  const press=blank={pointer:e.pointerId,x:e.clientX,y:e.clientY,mode};
+  press.timer=setTimeout(()=>{
+   if(blank!==press)return;
+   cancelBlank();
+   if(!mobile||current||mode!==press.mode||gesture||pinching||touches.size!==1||
+      document.hidden||document.querySelector('dialog[open]'))return;
+   heldTouch=true;
+   $('mFileTitle').textContent=lang('読み込み・保存','Open & save');
+   commands.forEach(([id,jp,en],i)=>{
+    actionsById[i].textContent=lang(jp,en);
+    actionsById[i].disabled=$(id).disabled;
+   });
+   dismiss.textContent=lang('キャンセル','Cancel');
+   quick.showModal();
+  },HOLD_MS);
+ }
+ function resolveBlank(drag){
+  const press=blank;
+  cancelBlank();
+  if(!mobile||current||pinching||gesture||mode!==press.mode)return;
+  if(mode==='select'){
+   if(drag)gesture={type:'pan',p:point({clientX:press.x,clientY:press.y}),client:{x:press.x,y:press.y},start:{view:{...state.view}},moved:false};
+   chooseSelection('node');updateSelectionModeHint();
+  }else source=null;
+  render();
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelBlank()});
+ window.addEventListener('pagehide',()=>{cancelBlank();quick.close()});
  function resetTouches(){
+  cancelBlank();
   cancelCanvasPress();pendingDeselect=null;heldTouch=false;touches.clear();pinching=false;
  }
  window.addEventListener('blur',resetTouches);
@@ -334,11 +424,16 @@
    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
    svg.setPointerCapture(e.pointerId);
    if(touches.size>1){
-    pendingDeselect=null;cancelCanvasPress();if(gesture)finish();
+    cancelBlank();pendingDeselect=null;cancelCanvasPress();if(gesture)finish();
     pinching=true;distance=span();e.stopImmediatePropagation();return;
    }
   }
   const id=e.target.closest('[data-node]')?.dataset.node;
+  if(!isDemoFrame&&e.pointerType==='touch'&&e.isPrimary&&e.button===0&&!e.shiftKey&&
+     !gesture&&!pinching&&!enclosureTargetEditingId&&!id&&
+     !e.target.closest('[data-edge],[data-domain-label],[data-enclosure]')){
+   startBlank(e);e.stopImmediatePropagation();return;
+  }
   if(mode!=='select'||e.button!==0)return;
   if(!id){
    const region=e.target.closest('[data-domain-label]')?.dataset.domainLabel;
@@ -375,6 +470,7 @@
  },true);
  svg.addEventListener('pointermove',e=>{
   if(!mobile)return;
+  if(blank?.pointer===e.pointerId&&Math.hypot(e.clientX-blank.x,e.clientY-blank.y)>LABEL_DRAG_THRESHOLD)resolveBlank(true);
   if(pendingDeselect?.pointer===e.pointerId){
    if(Math.hypot(e.clientX-pendingDeselect.x,e.clientY-pendingDeselect.y)<8){
     e.stopImmediatePropagation();return;
@@ -393,6 +489,10 @@
  },true);
  for(const type of ['pointerup','pointercancel','lostpointercapture']){
   svg.addEventListener(type,e=>{
+   if(blank?.pointer===e.pointerId){
+    if(type==='pointerup')resolveBlank(false);
+    else cancelBlank();
+   }
    if(pendingDeselect?.pointer===e.pointerId){
     const tap=pendingDeselect;
     pendingDeselect=null;
