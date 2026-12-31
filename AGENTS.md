@@ -8,7 +8,7 @@
 - 第三者ライセンス表示を保持する。アプリ独自のライセンスを無断で決めない。
 - テスト結果と未検証事項を明記する。
 
-## 開発基盤 1.2.1d
+## 開発基盤 1.3d
 
 - 作業前に DEVELOPMENT.md と releases.json を確認する。開発基盤は d、モバイル版は p を末尾に付ける。開発基盤だけの変更でアプリを採番しない。
 - 編集先は src/。単一HTMLの結合順は src/order.json。公開版の直接編集、旧番号の再使用、過去のハッシュだけを書き換えての検査回避をしない。
@@ -16,3 +16,5 @@
 - scripts/check.py --quick と影響範囲のテストを実行。公開前は --auto --official、UI変更時は visual_test.py の差分も確認。Actions が使えなければ同じコマンドをローカルで実行する。
 - 統合後は公開サイトの version.json、editor/、pwa/、新旧リンクを検証する。未確認の環境と検査の失敗は明示する。
 - 作業途中は python scripts/check.py --auto --plan で判定を確認し、--auto で実行する。新規ファイルや依存関係を登録する際は scripts/impact.py と tests/impact.py を一緒に更新する。詳細ログは失敗時に対象分だけ読む。重大修正は --critical、手動総合検査は --full。5回・7日の規則は DEVELOPMENT.md に従う。
+
+- 正式検査成功・統合後は DEVELOPMENT.md の手順で qa/history を更新し、読み戻しを確認する。履歴を強制上書きしない。
