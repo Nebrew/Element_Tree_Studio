@@ -56,3 +56,18 @@ with tempfile.TemporaryDirectory() as tmp:
     (d/'preview.html').write_text('other')
     assert 'preview.html' in changes(d)[1]
 print('PASS impact')
+
+from policy import due,advance,hit
+state=advance(None,1,None,True,True)
+assert due(None,1,None) and due({},1,None)
+assert not due(state,604800,None) and due(state,604801,None)
+for i in '11234':
+    assert not due(state,2,i)
+    state=advance(state,2,i,False,True)
+assert due(state,2,'5') and not due(state,2,'4')
+failed=advance(state,3,'5',True,False)
+assert failed['updates']==state['updates'] and due(failed,3,None)
+assert hit(dict(key='x',passed=True),'x')
+assert not hit(None,'x') and not hit(dict(key='x',passed=False),'x')
+assert not hit(dict(key='x',passed=True),'y')
+assert 'tests/layout.py' in arrow['jobs']

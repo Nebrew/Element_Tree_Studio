@@ -99,6 +99,8 @@ def plan(paths,root=ROOT,reason=None):
     if not jobs<=all_jobs(root):raise ValueError('Missing mapped suite: '+str(jobs-all_jobs(root)))
     if full or not paths:jobs.add('tests/release_check.py')
     views=set().union(*(VIEWS.get(k,set()) for k in features))
+    jobs.add('tests/quality.py')
+    if features-{'docs','site'}:jobs.add('tests/layout.py')
     return dict(paths=sorted(paths),features=sorted(features),full=full,reason=reason,
                 jobs=sorted(all_jobs(root) if full else jobs),views=sorted(KINDS if full else views),
                 mobile_only=not full and direct=={'phone'})
