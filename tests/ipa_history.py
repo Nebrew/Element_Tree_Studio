@@ -24,7 +24,7 @@ with sync_playwright() as w:
         return results
     load('1_80_1') # Historical comparison fixture
     old=dimensions()
-    load('1_90_2')
+    load('1_90_3')
     p.click('#ipaHistory')
     assert not p.locator('#ipaKeys button').count()
     for i in range(4):

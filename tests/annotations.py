@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             f.wait_for_selector('#mDock')
         else:
             p=b.new_page(viewport=dict(width=1440,height=950),locale='en-US')
-            p.goto(base+'Element_Tree_Studio_v1_90_2.html')
+            p.goto(base+'Element_Tree_Studio_v1_90_3.html')
             f=p.main_frame
         p.set_default_timeout(6500)
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -48,6 +48,18 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         assert run("mode==='select'&&selected.has(highestNode().id)")
         run("""()=>{chooseSelection('edge',state.edges[1].id);render()}""")
         p.wait_for_timeout(350)
+        assert run("""()=>{const input=$('annotation-caption'),tools=document.querySelector('[data-label-editor="annotation-caption"]');
+        return input.parentNode.nextElementSibling===tools&&tools.getBoundingClientRect().top-input.getBoundingClientRect().bottom<12}""")
+        assert run("""()=>{
+          for(const tip of ['solid','open','dot'])for(const bend of [0,-70,70])for(const direction of ['forward','both','back'])for(const weight of [0.5,1.8,6,8]){
+            const e={tip,bend,weight,direction,ax:10,ay:20,bx:150,by:20},g=el('g',{}),q=arrowGeometry(e,null,null);
+            drawAnnotation(g,e,q,'black',{},false,true);
+            const path=g.firstChild;
+            if(path.getAttribute('stroke-linecap')!=='butt')return false;
+            const start=path.getPointAtLength(0),end=path.getPointAtLength(path.getTotalLength());
+            if(direction!=='forward'&&Math.hypot(start.x-10,start.y-20)<1)return false;
+            if(direction!=='back'&&Math.hypot(end.x-150,end.y-20)<1)return false;
+          }return true}""")
         def drag(key,dx,dy):
             r=f.locator('[data-arrow-handle="'+key+'"]').first.bounding_box()
             x,y=r['x']+r['width']/2,r['y']+r['height']/2

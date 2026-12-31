@@ -5,7 +5,7 @@ import os
 with sync_playwright() as w:
     b=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
     p=b.new_page()
-    for version in ['1_88_2','1_90_2']:
+    for version in ['1_88_2','1_90_3']:
         p.goto((Path(__file__).resolve().parents[1]/('Element_Tree_Studio_v'+version+'.html')).as_uri())
         for letter in ['U','I','A']:
             gaps=p.evaluate("""async letter=>{
@@ -28,4 +28,4 @@ with sync_playwright() as w:
               return [line.y1-rows.filter(y=>y<130).at(-1),rows.find(y=>y>130)-line.y2]
             }""",letter)
             print(version,letter,gaps)
-            if version=='1_90_2':assert min(gaps)>2 and abs(gaps[0]-gaps[1])<2
+            if version=='1_90_3':assert min(gaps)>2 and abs(gaps[0]-gaps[1])<2

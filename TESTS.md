@@ -1,4 +1,4 @@
-# PC v1.90.2 / Mobile v1.10.2p
+# PC v1.90.3 / Mobile v1.10.3p
 
 tests/annotations.py でPCとモバイルの接続切替、最上段の選択、曲線・端点ドラッグ、ラベル、JSON、表示と出力、反転、取り消し、構造の保持を検証する。
 

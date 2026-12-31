@@ -31,7 +31,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
                 session.send('Input.dispatchTouchEvent',dict(type='touch'+kind,touchPoints=[] if kind=='End' else [dict(x=x,y=y)]))
         else:
             p=b.new_page(locale='en-US',viewport=dict(width=1440,height=940))
-            p.goto(base+'Element_Tree_Studio_v1_90_2.html')
+            p.goto(base+'Element_Tree_Studio_v1_90_3.html')
             f=p.main_frame
         f.evaluate("""()=>{add('U');add('A');chooseSelection('node',state.nodes.map(n=>n.id));createDomain('V');fit()}""")
         for inside in [False,True]:
@@ -69,5 +69,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             assert f.evaluate("!!labelDrag?.preview")
             p.keyboard.press('Escape');p.mouse.up()
             assert f.evaluate("!labelDrag&&state.domains[0].pos==='tl'")
+        f.evaluate("()=>{setMode('connect');source=state.nodes[0].id}")
+        p.wait_for_timeout(300)
+        label=f.locator('#drawing [data-domain-label]').first
+        if mobile:label.tap()
+        else:label.click()
+        assert f.evaluate("mode==='select'&&!source&&domainId===state.domains[0].id&&!$('regionEditor').hidden")
+        assert f.evaluate("$('domainSupplement').querySelectorAll('p').length===2&&!$('domainSupplement').open")
+        if mobile:assert f.locator('.appHeader.mEdit').count()
         print('PASS',mobile,flush=True)
     assert not errors,errors
