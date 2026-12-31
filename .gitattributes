@@ -1,8 +1,0 @@
-# Keep assembled and published byte streams stable on Windows.
-* text=auto eol=lf
-*.png binary
-src/** -text
-Element_Tree_Studio_v*.html -text
-older_version/** -text
-mobile-v*/** -text
-pwa/** -text
