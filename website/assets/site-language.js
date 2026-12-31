@@ -3,7 +3,8 @@
  const names=['日本語','English','Français','Italiano','Português','Deutsch','Magyar','ייִדיש','Lingua Latina'];
  const key='ets.site.language';
  const current=document.documentElement.lang;
- const href=code=>(current==='ja'?'./':'../')+(code==='ja'?'':code+'/');
+ // Use the same destinations as the static language links, including on file://.
+ const href=code=>document.querySelector('a[data-site-language="'+code+'"]:not(#preferredLanguage)').href;
  const save=code=>{try{localStorage.setItem(key,code)}catch{}};
  // Keep language URLs stable. No automatic redirects, including for crawlers.
  function refreshLanguage(){
