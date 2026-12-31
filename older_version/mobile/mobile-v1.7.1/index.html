@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#147d80">
+<title>Element Tree Studio</title>
+<style>
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font:13px system-ui;background:#103e42;color:white}
+nav{display:flex;align-items:center;justify-content:space-between;padding:calc(4px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));font-size:12px;gap:6px}
+button{background:transparent;border:1px solid #8cbcbc;color:white;border-radius:6px;padding:6px 10px;white-space:nowrap}
+iframe{box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:none;flex:1;width:100%;min-height:0;background:white}
+dialog{max-width:min(85vw,420px);border:0;border-radius:14px;line-height:1.8}
+dialog button{background:#147d80}
+
+nav{gap:3px}#counter{white-space:nowrap}#lesson header{padding-inline:max(6px,env(safe-area-inset-left))}#status{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+#learn,#play{background:#ffdb88;color:#302309;font-weight:bold}
+#lesson{padding:0;border:none;margin:0;background:#103e42;color:white;width:100%;height:100%;max-width:none;max-height:none}
+#lesson[open]{display:flex;flex-direction:column}
+#lesson header{padding:calc(5px + env(safe-area-inset-top)) 7px 5px;max-height:32dvh;overflow:auto}
+#lesson iframe{padding-top:0;width:100%}
+#lesson button{font-size:14px;min-height:36px;touch-action:manipulation}
+#lesson button:disabled{opacity:.42}
+#lesson section{display:flex;gap:4px;align-items:center;justify-content:space-between}
+#tip{margin:5px auto;font-size:clamp(15px,4vw,19px);line-height:1.4;max-width:42em}
+@media(orientation:landscape) and (max-height:550px){
+ #lesson header{display:flex;align-items:center;gap:12px;padding-inline:max(10px,env(safe-area-inset-left))}
+ #lesson section{gap:6px}#tip{font-size:14px}
+}
+#help{background:#d6fff4;color:#103e42;font:700 15px system-ui;min-height:36px}
+#guide{box-sizing:border-box;width:min(94vw,30rem);max-width:94vw;max-height:84dvh;padding:0;background:#fff;color:#173337;font:16px/1.7 system-ui}
+#guide[open]{display:flex;flex-direction:column}
+#guide::backdrop{background:#00191bb3}
+#guide form{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:#103e42;color:white}
+#guide button{min-height:40px;min-width:56px;background:white;color:#103e42;font:bold 15px system-ui}
+#guide article{overflow:auto;overscroll-behavior:contain;padding:0 18px 16px}
+#guide h3{font-size:17px;color:#086663;margin:16px 0 4px;border-bottom:1px solid #b1dbd6}
+#guide p{margin:5px 0 10px}
+@media(prefers-color-scheme:dark){#guide{background:#13292c;color:#f0faf9}#guide h3{color:#8de5d7;border-color:#396367}}
+</style>
+<nav><b>ETS</b><span id="status" role="status">…</span><button id="learn" disabled>▶</button><button id="view">PC</button><button id="help">?</button></nav>
+<iframe title="Element Tree Studio"></iframe>
+<dialog id="guide" aria-labelledby="guideTitle"><form method="dialog"><strong id="guideTitle"></strong><button>OK</button></form><article tabindex="0"></article></dialog>
+<dialog id="lesson">
+<header><section><strong id="counter"></strong><button id="back">◀</button><button id="play"></button><button id="practice"></button><button id="forward">▶</button><button id="leave">✕</button></section>
+<div id="tip" aria-live="polite"></div></header>
+</dialog>
+<script>
+const ja=navigator.language.startsWith('ja');
+document.documentElement.lang=ja?'ja':'en';
+const say=(jp,en)=>document.querySelector('#status').textContent=ja?jp:en;
+const help=document.querySelector('#help');
+help.textContent=ja?'使い方':'Help';
+const guide=document.querySelector('#guide');
+document.querySelector('#guideTitle').textContent=help.textContent+' · ETS Mobile 1.7.1';
+guide.querySelector('button').textContent=ja?'閉じる':'Close';
+const article=guide.querySelector('article');
+help.onclick=()=>{guide.showModal();article.scrollTop=0};
+const sections=ja?[
+ ['基本操作','「練習」で全7段階の実演を開始します。「試す」で見本を操作できます。段階を変えると練習内容はリセットされます。','選択・接続はどちらをタップしても切り替わります。2本指で拡大・縮小できます。PCボタンで通常表示に戻ります。'],
+ ['ノードと接続線','エレメントを素早く2回押すと上下2段を作成します。ノードをダブルタップすると位置を固定・解除できます。','選択モードでノード・領域名・接続線を長押しすると編集できます。「複数」ではタップで選択・解除し、選択済みのノードをまとめてドラッグできます。','接続中に同じ2点を再指定すると接続を解除します。ノードをドラッグすると選択モードに戻ります。「•••」から段の移動、構造全体の選択、左右反転ができます。'],
+ ['領域ラベル','選択モードで領域名をドラッグし、薄く表示された位置で指を放すと、その角に移動します。内側・外側の設定は変わりません。','ノードを選んで「編集」から既存領域に追加・除外できます。領域名を選び「編集」→「所属ノードを編集」で一括変更できます。'],
+ ['IPA入力','記号を長押しすると名称が表示されます。⌨で端末のキーボードを開閉します。⌫は結合記号も1つずつ削除します。'],
+ ['ページと保存','下部のページ欄で切り替え、＋で追加、⋯でページ操作ができます。2ページ目以降では差分や前ページを表示できます。','自動保存は通常版と別です。図の移動やバックアップにはJSONを使ってください。'],
+ ['インストールと更新','iPhoneではSafariの共有から「ホーム画面に追加」を選びます。追加したアイコンからオンラインで一度開き、オフライン準備完了を確認してください。','更新時は保存後にPWAの全画面を閉じて開き直してください。']
+]:[
+ ['Getting started','Learn starts a seven-step demo. Try opens a practice copy that resets when you change steps.','Tap either side to switch between Pick and Link. Pinch to zoom. PC restores the original layout.'],
+ ['Nodes and links','Tap an element button twice quickly to project it. Double-tap a node to lock or unlock its position.','In Pick, hold a node, domain label or line to edit it. In Multi, tap to toggle selection or drag a selected node to move the group.','Link the same pair again to unlink. Drag a node in Link to return to Pick. Open ••• for level changes, tree selection and flipping.'],
+ ['Domain labels','In Pick, drag a label and release to snap to the highlighted corner. The inside or outside setting stays the same.','Use Edit on nodes to add or remove them from a domain. Select a label, then Edit → Edit members to change the whole set.'],
+ ['IPA input','Hold a symbol for its name. Tap ⌨ to toggle the device keyboard. ⌫ removes one character or combining mark at a time.'],
+ ['Pages and saving','Use the page bar to switch pages, + to add and ⋯ for actions. Compare or overlay from page 2 onward.','Autosave is separate from the regular editor. Use JSON for transfers and backups.'],
+ ['Installation and updates','On iPhone choose Share → Add to Home Screen in Safari. Launch once online from the icon and wait for Offline ready.','To update, save and close all PWA windows, then reopen.']
+];
+for(const section of sections) section.forEach((line,i)=>{
+ const item=document.createElement(i?'p':'h3');item.textContent=line;article.append(item);
+});
+const version=document.createElement('small');version.textContent='Element Tree Studio v1.88.1';article.append(version);
+async function boot(){
+ // srcdoc subrequests may bypass the PWA cache. Fetch from the controlled shell.
+ const [html,css,adapter,lesson]=await Promise.all(['../../Element_Tree_Studio_v1_88_1.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
+  const response=await fetch(path,{cache:'no-cache'});
+  if(!response.ok)throw Error(path);
+  return response.text();
+ }));
+ const key="KEY='element-tree-studio-v1'";
+ const recoveryKey='key=location.pathname;';
+ if(!html.includes(key)||!html.includes(recoveryKey))throw Error('Invalid editor');
+ const frame=document.querySelector('iframe');
+ frame.onload=()=>{
+  frame.contentWindow.focus();
+  const learn=document.getElementById('learn');
+  learn.textContent=ja?'練習':'Learn';learn.disabled=false;
+  learn.onclick=()=>{
+   const modal=document.getElementById('lesson');
+   document.getElementById('leave').onclick=()=>modal.close();
+   document.getElementById('tip').textContent=ja?'練習用の図を準備しています…':'Preparing practice diagram…';
+   modal.showModal();
+   const lab=document.createElement('iframe');
+   lab.title=learn.textContent;
+   modal.append(lab);
+   modal.onclose=()=>{
+    lab.remove();
+    for(const b of modal.querySelectorAll('button'))b.onclick=null;
+   };
+   lab.srcdoc=frame.srcdoc.replace('<html ','<html data-ets-demo ').replace('ets-archive-1.7.1','ets-practice').replace('ets-archive-project-1.7.1','ets-practice-project').replace('ets.ipa.history.v1','ets.practice.ipa');
+  };
+ };
+ frame.srcdoc=html.replace('</html>',()=>'<style>'+css+'</style><script>'+lesson+'\n'+adapter+'<\/script></html>').replace(recoveryKey,"key='ets-archive-project-1.7.1';").replace(key,"KEY='ets-archive-1.7.1'");
+ say('旧版 v1.7.1 · オンライン専用','Archive v1.7.1 · Online only');
+}
+boot().catch(()=>say('接続して再読み込みしてください','Reconnect and reload'));
+</script></html>

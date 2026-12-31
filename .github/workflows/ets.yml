@@ -1,0 +1,40 @@
+name: ETS checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        type: boolean
+        description: Run browser tests and capture visual comparisons
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check.py --quick
+      - if: inputs.full
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python scripts/check.py --full
+      - if: inputs.full
+        run: |
+          python scripts/build.py --out /tmp/ets.html
+          python scripts/visual_test.py --out .artifacts/current
+          python scripts/visual_test.py --out .artifacts/rebuilt --html /tmp/ets.html --against .artifacts/current
+      - if: inputs.full
+        uses: actions/upload-artifact@v4
+        with:
+          name: ets-visual
+          path: .artifacts/
+          retention-days: 3

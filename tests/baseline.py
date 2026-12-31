@@ -6,7 +6,7 @@ with sync_playwright() as w:
     b=w.chromium.launch(executable_path=os.getenv('ETS_BROWSER'))
     p=b.new_page()
     for version in ['1_88_2','1_90_3']:
-        p.goto((Path(__file__).resolve().parents[1]/('Element_Tree_Studio_v'+version+'.html')).as_uri())
+        p.goto((Path(__file__).resolve().parents[1]/('older_version' if version=='1_88_2' else '')/('Element_Tree_Studio_v'+version+'.html')).as_uri())
         for letter in ['U','I','A']:
             gaps=p.evaluate("""async letter=>{
               const a=makeNode(letter,'element',60,80),b=makeNode(letter,'element',60,195);
