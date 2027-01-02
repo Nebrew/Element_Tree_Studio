@@ -6,6 +6,7 @@ sys.path.insert(0,str(root/'scripts'))
 from impact import plan, changes, all_jobs, KINDS, MATCH
 from check import execute
 
+assert 'PROJECT_RULES.md' in MATCH
 for p in MATCH:
     assert not plan([p])['full'],p
 for p in ['scripts/impact.py','scripts/check.py','src/js/core.js','src/js/files.js',

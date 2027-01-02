@@ -2,6 +2,31 @@
 import json,re,hashlib
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(root/'scripts'))
+from release import format_notes
+from check_links import check_notes
+
+def test_notes():
+    expected = '- A\n- B\n- C\n- D'
+    assert format_notes(' A\r\n\n- B\n・C\n* D') == expected
+    assert format_notes(expected) == expected
+    check_notes('## v2\n'+expected, 'fixture')
+    for invalid in ('', 'A', '- ', '- - B', '- A\nB'):
+        try:
+            check_notes('## v2\n- OK\n## v1\n'+invalid, 'fixture')
+        except ValueError:
+            continue
+        raise AssertionError(invalid)
+    for empty in (' ', '・', '- '):
+        try:
+            format_notes(empty)
+        except ValueError:
+            continue
+        raise AssertionError(empty)
+
+test_notes()
+
 def read(path):return (root/path).read_text()
 def links(path):return re.findall(r'https://nebrew.github.io/Element_Tree_Studio/([^\s)]*)',read(path))
 def routes(name):return json.loads(re.search('const '+name+r'=(\[.*?\]);',read('404.html'))[1])
