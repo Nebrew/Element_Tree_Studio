@@ -24,7 +24,7 @@ with sync_playwright() as w:
         return results
     load('1_80_1') # Historical comparison fixture
     historical=dimensions()
-    load('1_94')
+    load('1_94_1')
     old=dimensions()
     # Compare IPA controls across releases. The app header changed since 1.80.1.
     for a,b in zip(historical,old):

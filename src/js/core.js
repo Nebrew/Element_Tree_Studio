@@ -1,5 +1,5 @@
 
-const APP_VERSION='1.94', CURRENT_JSON_VERSION=21, JSON_FILE_LIMIT=10*1024*1024;
+const APP_VERSION='1.94.1', CURRENT_JSON_VERSION=21, JSON_FILE_LIMIT=10*1024*1024;
 const REGION_DEFAULT_COLORS={V:'#287dba',C:'#ad5270',CV:'#23806a',custom:'#8b61bb'};
 const REGION_ORDER_COLORS=['#287dba','#ad5270','#23806a','#8b61bb'];
 // Allowed font names are an allowlist: JSON and SVG cannot inject CSS or URLs.

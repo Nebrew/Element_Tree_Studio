@@ -1,4 +1,4 @@
-"""Playwright tests for PC v1.94."""
+"""Playwright tests for PC v1.94.1."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
@@ -9,7 +9,7 @@ def check(p, tmp):
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.set_default_timeout(4000)
-    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_94.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_94_1.html').as_uri())
     key, run = p.keyboard.press, p.evaluate
     run('svg.focus()')
     key('o')

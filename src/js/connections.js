@@ -221,7 +221,7 @@ function insertClipboardNodes(data){
 }
 function clipboardEditingBlocked(target){
  return /INPUT|TEXTAREA|SELECT/.test(target?.tagName||'')||target?.isContentEditable||
-  $('helpDialog').open||$('shortcutsDialog').open;
+  $('fbDialog').open||$('helpDialog').open||$('shortcutsDialog').open;
 }
 // Use real browser clipboard events: this supports copy/paste between tabs and
 // standalone local HTML files, not only within the current app instance.
