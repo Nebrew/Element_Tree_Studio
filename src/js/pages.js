@@ -139,7 +139,7 @@ const dbReady=new Promise(resolve=>{
 // only as a fallback. Keep all writes on this version's own key.
 // Preserve the Mobile adapter's path substitution when upgrading its editor.
 const recoveryPath=(()=>{const key=location.pathname;return key})();
-const priorPath=recoveryPath.replace(/\/Element_Tree_Studio_v1_94\.html$/, '/Element_Tree_Studio_v1_90_4.html');
+const priorPath=recoveryPath.replace(/\/Element_Tree_Studio_v1_94_1\.html$/, '/Element_Tree_Studio_v1_94.html');
 function recoveryIO(db,value,key=recoveryPath){
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('recovery',value?'readwrite':'readonly');

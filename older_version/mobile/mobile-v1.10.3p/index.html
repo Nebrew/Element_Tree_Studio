@@ -76,7 +76,7 @@ for(const section of sections) section.forEach((line,i)=>{
 const version=document.createElement('small');version.textContent='Element Tree Studio v1.90.3';article.append(version);
 async function boot(){
  // srcdoc subrequests may bypass the PWA cache. Fetch from the controlled shell.
- const [html,css,adapter,lesson]=await Promise.all(['../../../Element_Tree_Studio_v1_90_3.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
+ const [html,css,adapter,lesson]=await Promise.all(['../../Element_Tree_Studio_v1_90_3.html','./mobile.css','./mobile.js','./lesson.js'].map(async path=>{
   const response=await fetch(path,{cache:'no-cache'});
   if(!response.ok)throw Error(path);
   return response.text();

@@ -95,7 +95,7 @@ document.addEventListener('pointerdown',e=>{
 },true);
 document.addEventListener('keydown',()=>{if(pendingProjectionTap?.input!=='keyboard')pendingProjectionTap=null},true);
 function isDiagramShortcutBlocked(e){
- return (e.target.closest?.('#tutorialPanel')&&['PageUp','PageDown'].includes(e.key))||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable||e.isComposing||e.keyCode===229||$('helpDialog').open||$('shortcutsDialog').open;
+ return (e.target.closest?.('#tutorialPanel')&&['PageUp','PageDown'].includes(e.key))||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable||e.isComposing||e.keyCode===229||$('fbDialog').open||$('helpDialog').open||$('shortcutsDialog').open;
 }
 function handleDiagramKeyDown(e){
  if(dialog.open)return;

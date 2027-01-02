@@ -380,8 +380,8 @@ languagePicker.addEventListener('change',()=>changeLanguage(languagePicker.value
 // Session-only reports. Never copy keyboard input, error messages or DOM text into the trace.
 ;(()=>{
  if(isDemoFrame)return;
- const reports=[],trace=[],on=$('fbOn'),log=$('fbTrace'),form=$('fbForm');
- let active=null;
+ const reports=[],trace=[],on=$('fbOn'),log=$('fbTrace'),dialog=$('fbDialog');
+ let active=null,original=null;
  const kinds={bug:['不具合','Bug'],feature:['機能追加','Feature'],improvement:['改善','Improvement'],translation:['翻訳','Translation']};
  const areas={other:['その他','Other'],node:['ノード','Node'],connection:['接続','Connection'],region:['領域','Region'],ipa:['IPA','IPA'],panel:['パネル','Panel'],pages:['ページ','Pages'],files:['入出力','Import/export']};
  function preview(){
@@ -392,40 +392,62 @@ languagePicker.addEventListener('change',()=>changeLanguage(languagePicker.value
   $('fbList').replaceChildren(...reports.map((r,i)=>{
    const b=document.createElement('button');
    b.textContent='#'+(i+1)+' · '+L(...kinds[r.kind])+' / '+L(...areas[r.area]);
-   b.setAttribute('aria-pressed',String(active===r));b.onclick=()=>edit(r);return b;
+   b.onclick=()=>edit(r);return b;
   }));
   $('fbClear').disabled=$('fbExport').disabled=!reports.length;
   preview();
  }
- function edit(r){
-  active=r;form.hidden=!r;
-  for(const [key,options] of [['Kind',kinds],['Area',areas]]){
-   const el=$('fb'+key),field=key.toLowerCase();
-   el.replaceChildren(...Object.entries(options).map(([v,label])=>new Option(L(...label),v)));
-   if(r)el.value=r[field];
-   el.onchange=()=>{active[field]=el.value;list()};
-  }
-  $('fbNote').value=r?.note||'';$('fbFile').value='';
-  $('fbImage').hidden=$('fbRemove').hidden=!r?.screenshot;
-  if(r?.screenshot)$('fbImage').src=r.screenshot;
+ function imagePreview(){
+  $('fbImage').hidden=$('fbRemove').hidden=!active.screenshot;
+  if(active.screenshot)$('fbImage').src=active.screenshot;
   else $('fbImage').removeAttribute('src');
-  list();
  }
- $('aboutTab5').addEventListener('click',()=>edit(active));
- languagePicker.addEventListener('change',()=>edit(active));
- $('fbNote').oninput=e=>{active.note=e.target.value;preview()};
- $('fbFile').onchange=async e=>{
+ function edit(r){
+  original=reports.includes(r)?r:null;
+  active={...r};
+  $('fbTitle').textContent=tr(original?'報告の編集':'フィードバックを入力');
+  $('fbDelete').hidden=!original;
+  for(const [key,options] of [['Kind',kinds],['Area',areas]]){
+   const el=$('fb'+key);
+   el.replaceChildren(...Object.entries(options).map(([v,label])=>new Option(L(...label),v)));
+   el.value=r[key.toLowerCase()];
+  }
+  $('fbNote').value=r.note;
+  $('fbFile').value='';$('fbExtras').open=false;
+  const {project:attached,screenshot,note,...info}=r;
+  $('fbInfo').textContent=JSON.stringify({...info,projectAttached:!!attached},null,2);
+  imagePreview();
+  dialog.showModal();
+  $('fbForm').scrollTop=0;
+  $('fbNote').focus({preventScroll:true});
+ }
+ languagePicker.addEventListener('change',list);
+ $('fbFile').onchange=e=>{
   const f=e.target.files[0],r=active;if(!f)return;
   if(f.size>2000000||!['image/png','image/jpeg'].includes(f.type)){
    e.target.value='';alert(L('画像の形式または容量を確認してください','Check image type and size'));return;
   }
   const reader=new FileReader();
-  reader.onload=()=>{if(active===r&&$('fbFile').files[0]===f){r.screenshot=reader.result;edit(r)}};
+  $('fbSave').disabled=true;
+  reader.onloadend=()=>{
+   if(active!==r||$('fbFile').files[0]!==f)return;
+   $('fbSave').disabled=false;
+   if(reader.result){r.screenshot=reader.result;imagePreview()}
+   else alert(L('画像を読み込めませんでした','Could not read image'));
+  };
   reader.readAsDataURL(f);
  };
- $('fbRemove').onclick=()=>{delete active.screenshot;edit(active)};
- $('fbDelete').onclick=()=>{reports.splice(reports.indexOf(active),1);edit(reports.at(-1))};
- $('fbClear').onclick=()=>{if(confirm(L('全件削除しますか？','Delete all reports?'))){reports.length=0;edit(null)}};
+ $('fbRemove').onclick=()=>{delete active.screenshot;$('fbFile').value='';$('fbSave').disabled=false;imagePreview()};
+ $('fbSave').onclick=()=>{
+  active.kind=$('fbKind').value;active.area=$('fbArea').value;active.note=$('fbNote').value;
+  if(original)reports[reports.indexOf(original)]=active;
+  else reports.push(active);
+  dialog.close();list();
+ };
+ $('fbCancel').onclick=()=>dialog.close();
+ dialog.onclose=()=>{active=original=null;$('fbSave').disabled=false;$('fbImage').removeAttribute('src');$('fbInfo').textContent='';$('fbNote').value='';$('fbFile').value=''};
+ $('fbDelete').onclick=()=>{reports.splice(reports.indexOf(original),1);dialog.close();list()};
+ $('fbClear').onclick=()=>{if(confirm(L('全件削除しますか？','Delete all reports?'))){reports.length=0;list()}};
  $('fbPreview').ontoggle=preview;
  $('fbExport').onclick=()=>download(new Blob([JSON.stringify(batch(),null,2)],{type:'application/json'}),'ETS-feedback-'+Date.now()+'.json');
  on.onchange=()=>{
@@ -440,7 +462,7 @@ languagePicker.addEventListener('change',()=>changeLanguage(languagePicker.value
  }
  const buttons=new Map([...document.querySelectorAll('button[id]')].map(b=>[b,b.id]));
  document.addEventListener('click',e=>{
-  if(e.target.closest?.('#helpDialog,#fbQuick,#help'))return;
+  if(e.target.closest?.('#helpDialog,#fbDialog,#fbQuick,#help'))return;
   const action=buttons.get(e.target.closest?.('button'));
   if(action)record(action);
  },true);
@@ -470,9 +492,8 @@ languagePicker.addEventListener('change',()=>changeLanguage(languagePicker.value
    selected:[...selected],edgeId,diagnostics:diagnose()};
   if(log.checked)r.history=trace.slice();
   if($('fbData').checked)r.project=clone(project());
-  reports.push(r);edit(r);show(r.diagnostics);
-  if(!$('helpDialog').open)$('helpDialog').showModal();
-  selectHelpTab(5);$('fbNote').focus();
+  edit(r);
+
  }
  $('fbQuick').onclick=$('fbNew').onclick=capture;
  $('helpDialog').addEventListener('close',()=>{$('fbResult').textContent=''});

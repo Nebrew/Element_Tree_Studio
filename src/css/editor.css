@@ -853,11 +853,26 @@ body button.domainKind:hover{background:color-mix(in srgb,var(--kind) 28%,var(--
 [data-arrow-handle]{touch-action:none}
 
 #fbQuick{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:1000;border-radius:50%;width:44px;height:44px;background:var(--wash);border:1px solid var(--accent);font-size:20px}
-#fbQuick[hidden],#aboutPanel5 [hidden]{display:none!important}
-#aboutPanel5 .fbRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
-#fbForm{min-width:0;border:1px solid var(--border);border-radius:12px;margin:10px 0;padding:12px}
+#fbDialog [hidden],#fbQuick[hidden],#aboutPanel5 [hidden]{display:none!important}
+#fbDialog .fbRow,#aboutPanel5 .fbRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#fbDialog{width:min(960px,96vw);max-width:96vw;height:min(820px,92dvh);max-height:96dvh;padding:0;overflow:hidden;line-height:1.45}
+#fbDialog[open]{display:flex;flex-direction:column}
+#fbDialog h3,#fbDialog footer{margin:0;padding:14px 22px;background:var(--wash);flex:none}
+#fbDialog footer{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+#fbDialog footer button{min-height:40px}
+#fbDelete{margin-right:auto}
+#fbForm{padding:8px 22px;min-height:0;overflow:auto;flex:1;overscroll-behavior:contain}
 #fbForm :is(input,textarea,img,select){max-width:100%}
-#fbForm textarea{display:block;width:100%;margin:6px 0 12px}
+#fbForm textarea{display:block;box-sizing:border-box;width:100%;height:clamp(110px,42dvh,420px);margin:6px 0 14px;resize:vertical;padding:12px;font:inherit;line-height:1.6}
+#fbForm summary,#fbTools summary{cursor:pointer;color:var(--accent)}
+#fbForm p{font-size:13px;color:var(--muted)}
 #fbImage{display:block;max-height:160px}
-#fbText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font-size:12px}
-#fbList [aria-pressed=true],#fbNew{color:var(--accent);border-color:var(--accent)}
+#fbInfo,#fbText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font-size:12px}
+#fbSave,#fbNew{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+@media(max-width:560px),(max-height:480px){
+ #fbDialog h3,#fbDialog footer,#fbForm{padding:8px 10px}
+ #fbDialog footer{gap:4px}
+ #fbDialog footer button{padding:4px 6px;font-size:13px;white-space:normal}
+ #fbDialog .fbRow{margin:0 0 6px;gap:6px}
+ #fbForm textarea{font-size:16px}
+}
