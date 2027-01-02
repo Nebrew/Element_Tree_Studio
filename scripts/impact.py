@@ -83,6 +83,8 @@ def all_jobs(root):
 def plan(paths,root=ROOT,reason=None):
     paths=set(paths)
     direct={MATCH[p] for p in paths if p in MATCH}
+    if paths & {'scripts/check.py','scripts/parallel.py','scripts/impact.py'}:
+        reason=reason or 'test runner changed'
     unknown=paths-set(MATCH)
     if unknown:reason=reason or 'unmapped/core: '+', '.join(sorted(unknown)[:4])
     if len(paths)>6 or len(direct)>=3:reason=reason or 'broad change'

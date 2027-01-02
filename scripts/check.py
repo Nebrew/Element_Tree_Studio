@@ -2,6 +2,7 @@
 import argparse, json, os, subprocess, sys, tempfile, shutil, time
 from pathlib import Path
 from build import ROOT, build, read, save, filename, digest
+from parallel import schedule
 from archive import verify, mobile_record
 from policy import snapshot, fingerprint, eligible, CACHEABLE, load, atomic, due, advance, classify
 from history import restore
@@ -53,9 +54,8 @@ def run_job(work,out,job,args=()):
     if not ok:print('FAIL',log,log.read_text(errors='replace')[-700:],flush=True)
     return ok
 
-def execute(jobs,all_tests,run,expand):
-    results={}
-    for job in jobs:results[job]=run(job)
+def execute(jobs,all_tests,run,expand,*,maximum=1,retry=None,report=None):
+    results=schedule(jobs,run,retry,report if report is not None else {},maximum)
     if expand and not all(results.values()):
         for job in sorted(all_tests-set(results)):results[job]=run(job)
     return results
@@ -68,6 +68,8 @@ def main():
     cli.add_argument('--plan',action='store_true',help='Print selection only')
     for opt in ('no-cache','force','critical','official','shared'):
         cli.add_argument('--'+opt,action='store_true')
+    cli.add_argument('--jobs', type=int, choices=range(1,5), default=4,
+                     help='Upper bound for independent browser checks (1 = serial)')
     args=cli.parse_args()
     history=ROOT/'.artifacts/history.json'
     started=time.monotonic()
@@ -147,7 +149,17 @@ def main():
             ok=run_job(work,out,j)
             info['seconds'][j]=round(time.monotonic()-begin,4)
             return ok
-        results=execute(info['jobs'],suites,run,False)
+        def retry(job):
+            retry_dir=out/'serial-retry'
+            retry_dir.mkdir(exist_ok=True)
+            begin=time.monotonic()
+            ok=run_job(work,retry_dir,job)
+            print('Serial retry',job,ok,flush=True)
+            return dict(passed=ok,seconds=round(time.monotonic()-begin,4))
+        info['parallel']={}
+        results=execute(info['jobs'],suites,run,False,maximum=args.jobs,
+                        retry=retry,report=info['parallel'])
+        print('Peak jobs:',info['parallel']['peak'],flush=True)
         try:
             audit=report(work)
             save(out/'audit.json',audit)
