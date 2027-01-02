@@ -1,6 +1,6 @@
-// Adapter for the shared v1.94.1 editor. Keep the original controls for PC mode.
+// Adapter for the shared v1.94.2 editor. Keep the original controls for PC mode.
 (()=>{
- document.documentElement.dataset.etsMobile="1.12.1p";
+ document.documentElement.dataset.etsMobile="1.12.2p";
  const root=document.documentElement, view=parent.document.getElementById('view');
  const narrow=matchMedia('(max-width:1000px), (pointer:coarse)');
  const header=document.querySelector('.appHeader'), [tools,regions]=document.querySelectorAll('.layout>aside');
@@ -90,8 +90,10 @@
  }
  for(const panel of [header,tools,regions]){
   const handle=document.createElement('div');handle.className='mHandle';
-  handle.innerHTML='<strong>ETS Mobile 1.12.1p</strong>';
-  button(handle,'✕',()=>open());panel.prepend(handle);
+  handle.innerHTML='<strong>ETS Mobile 1.12.2p</strong>';
+  const close=button(handle,'✕',()=>open());
+  // Do not let a release from a departing panel close its successor.
+  onTouchTap(close,()=>{if(panels[current]===panel)open()});panel.prepend(handle);
   let start;
   handle.onpointerdown=e=>{start=e.clientY;if(!e.target.closest('button'))handle.setPointerCapture(e.pointerId)};
   handle.onpointerup=e=>{if(e.clientY-start>42||e.target===handle)open()};
@@ -144,7 +146,7 @@
  const link=button(modes,'',()=>switchMode('link'));
  // A touch drag can suppress the next synthesized click on some browsers.
  // Handle touch release directly, retaining ordinary mouse and keyboard clicks.
- for(const [b,side] of [[select,'pick'],[link,'link']]){
+ function onTouchTap(b,activate){
   let start=null;
   b.addEventListener('touchstart',e=>{
    start=e.touches.length===1?e.touches[0]:null;
@@ -155,9 +157,11 @@
    if(!down||!e.cancelable)return;
    e.preventDefault();
    const end=e.changedTouches[0];
-   if(!e.touches.length&&down.identifier===end.identifier&&Math.hypot(end.clientX-down.clientX,end.clientY-down.clientY)<12)switchMode(side);
+   if(!e.touches.length&&down.identifier===end.identifier&&Math.hypot(end.clientX-down.clientX,end.clientY-down.clientY)<12)activate();
   },{passive:false});
  }
+ onTouchTap(select,()=>switchMode('pick'));
+ onTouchTap(link,()=>switchMode('link'));
  const many=button(actions,'',()=>{multi=!multi;$('selectMode').click();open()});
  select.id='mSelect';link.id='mLink';many.id='mMulti';
  const edit=button(actions,'',()=>open('edit'));

@@ -1,10 +1,10 @@
 # Research Tool Sharing License 1.0 (RTSL-1.0)
 
-Element Tree Studio v1.64–v1.94.1 · © 2026 Daisuke SAKUMOTO
+Element Tree Studio v1.64–v1.94.2 · © 2026 Daisuke SAKUMOTO
 
-Daisuke SAKUMOTO releases the original code and interface assets of the PC editions of Element Tree Studio v1.64–v1.94.1 published in this repository under the terms below. Versions outside this range are excluded. Third-party components retain their own licenses.
+Daisuke SAKUMOTO releases the original code and interface assets of the PC editions of Element Tree Studio v1.64–v1.94.2 published in this repository under the terms below. Versions outside this range are excluded. Third-party components retain their own licenses.
 
-本条件の適用対象は、このリポジトリで公開した Element Tree Studio のPC版（v1.64–v1.94.1）の独自コードと画面構成用の素材です。第三者の構成要素には各ライセンスが適用されます。
+本条件の適用対象は、このリポジトリで公開した Element Tree Studio のPC版（v1.64–v1.94.2）の独自コードと画面構成用の素材です。第三者の構成要素には各ライセンスが適用されます。
 
 Contact / 問い合わせ窓口：`sakumoto.daisuke.p60[at]kyoto-u.jp`
 

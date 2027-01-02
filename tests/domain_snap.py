@@ -31,7 +31,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
                 session.send('Input.dispatchTouchEvent',dict(type='touch'+kind,touchPoints=[] if kind=='End' else [dict(x=x,y=y)]))
         else:
             p=b.new_page(locale='en-US',viewport=dict(width=1440,height=940))
-            p.goto(base+'Element_Tree_Studio_v1_94_1.html')
+            p.goto(base+'Element_Tree_Studio_v1_94_2.html')
             f=p.main_frame
         f.evaluate("""()=>{add('U');add('A');chooseSelection('node',state.nodes.map(n=>n.id));createDomain('V');fit()}""")
         for inside in [False,True]:

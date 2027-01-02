@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             f.wait_for_selector('#mDock')
         else:
             p=b.new_page(viewport=dict(width=1440,height=950),locale='en-US')
-            p.goto(base+'Element_Tree_Studio_v1_94_1.html')
+            p.goto(base+'Element_Tree_Studio_v1_94_2.html')
             f=p.main_frame
         p.set_default_timeout(6500)
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -102,13 +102,32 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             if mobile:
                 p.wait_for_timeout(350)
                 assert f.locator('.appHeader.mEdit').count()
-                if not arrow:f.tap('.appHeader .mHandle button') if f.locator('.appHeader .mHandle button').count() else None
+                if not arrow:
+                    f.tap('.appHeader.mOpen .mHandle button')
+                    assert run("!document.querySelector('.appHeader.mOpen:not(.mLeaving)')"), 'close tap lost'
+                    f.wait_for_selector('.appHeader.mOpen',state='detached')
         if mobile:
             f.tap('#annotation-weight')
             f.wait_for_selector('#mSizePicker[open]')
             f.locator('#mSizeWheel').press('ArrowDown')
             f.tap('.mSizeHead button:last-child')
             assert run('edge().weight===1.9'),run('edge()')
+            # Simulate a browser delivering touch events without a compatibility click.
+            assert run("""()=>{
+                const b=document.querySelector('.appHeader.mOpen .mHandle button');
+                const send=(type,x=10)=>{
+                    const t=new Touch({identifier:9,target:b,clientX:x,clientY:10});
+                    return b.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,
+                        touches:type==='touchstart'?[t]:[],changedTouches:[t]}));
+                };
+                const opened=()=>!!b.closest('.mOpen:not(.mLeaving)');
+                send('touchstart');send('touchcancel');send('touchend');
+                if(!opened())return false;
+                send('touchstart');send('touchend',60);
+                if(!opened())return false;
+                send('touchstart');
+                return !send('touchend')&&!opened();
+            }"""), 'touch-only dismissal, cancellation or drag failed'
         else:
             p.keyboard.press('Shift+ArrowUp')
             assert run('edge().bend===-10')
