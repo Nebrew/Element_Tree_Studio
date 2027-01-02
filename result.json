@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "main": "99df684919a18deac3a2d0adb03e7205d3b65ebd",
+  "main": "6c78f03cae92003d4543e0794ffa8e1057022701",
   "state": {
-    "full": 1798894443.960068,
+    "full": 1798906360.5329566,
     "updates": [],
     "failed": false,
-    "covered": "1.94.1"
+    "covered": "1.94.2"
   },
   "full_run": true,
-  "verified": 1798894443.960068,
+  "verified": 1798906360.5329566,
   "checks": [
     "scripts/check_links.py",
     "tests/annotations.py",
