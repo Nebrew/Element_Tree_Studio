@@ -10,7 +10,7 @@ with sync_playwright() as w:
     errors=[]
     for event in ['pageerror','download','filechooser','dialog']:
         p.on(event,lambda obj:errors.append(str(obj)))
-    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_90_4.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1]/'Element_Tree_Studio_v1_94.html').as_uri())
     run=p.evaluate
     run("add('H');addPage(true);add('I');zoom(1.2)")
     p.click('#tutorial')

@@ -376,3 +376,104 @@ function changeLanguage(next){
 }
 languagePicker.addEventListener('change',()=>changeLanguage(languagePicker.value));
 // A pristine copy captured before initialization. The player never receives a project.
+
+// Session-only reports. Never copy keyboard input, error messages or DOM text into the trace.
+;(()=>{
+ if(isDemoFrame)return;
+ const reports=[],trace=[],on=$('fbOn'),log=$('fbTrace'),form=$('fbForm');
+ let active=null;
+ const kinds={bug:['不具合','Bug'],feature:['機能追加','Feature'],improvement:['改善','Improvement'],translation:['翻訳','Translation']};
+ const areas={other:['その他','Other'],node:['ノード','Node'],connection:['接続','Connection'],region:['領域','Region'],ipa:['IPA','IPA'],panel:['パネル','Panel'],pages:['ページ','Pages'],files:['入出力','Import/export']};
+ function preview(){
+  $('fbText').textContent=$('fbPreview').open?JSON.stringify(batch(),(k,v)=>k==='screenshot'?'[PNG/JPEG]':v,2):'';
+ }
+ function batch(){return {schema:'nebrew.feedback.v1',app:'Element Tree Studio',reports}}
+ function list(){
+  $('fbList').replaceChildren(...reports.map((r,i)=>{
+   const b=document.createElement('button');
+   b.textContent='#'+(i+1)+' · '+L(...kinds[r.kind])+' / '+L(...areas[r.area]);
+   b.setAttribute('aria-pressed',String(active===r));b.onclick=()=>edit(r);return b;
+  }));
+  $('fbClear').disabled=$('fbExport').disabled=!reports.length;
+  preview();
+ }
+ function edit(r){
+  active=r;form.hidden=!r;
+  for(const [key,options] of [['Kind',kinds],['Area',areas]]){
+   const el=$('fb'+key),field=key.toLowerCase();
+   el.replaceChildren(...Object.entries(options).map(([v,label])=>new Option(L(...label),v)));
+   if(r)el.value=r[field];
+   el.onchange=()=>{active[field]=el.value;list()};
+  }
+  $('fbNote').value=r?.note||'';$('fbFile').value='';
+  $('fbImage').hidden=$('fbRemove').hidden=!r?.screenshot;
+  if(r?.screenshot)$('fbImage').src=r.screenshot;
+  else $('fbImage').removeAttribute('src');
+  list();
+ }
+ $('aboutTab5').addEventListener('click',()=>edit(active));
+ languagePicker.addEventListener('change',()=>edit(active));
+ $('fbNote').oninput=e=>{active.note=e.target.value;preview()};
+ $('fbFile').onchange=async e=>{
+  const f=e.target.files[0],r=active;if(!f)return;
+  if(f.size>2000000||!['image/png','image/jpeg'].includes(f.type)){
+   e.target.value='';alert(L('画像の形式または容量を確認してください','Check image type and size'));return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{if(active===r&&$('fbFile').files[0]===f){r.screenshot=reader.result;edit(r)}};
+  reader.readAsDataURL(f);
+ };
+ $('fbRemove').onclick=()=>{delete active.screenshot;edit(active)};
+ $('fbDelete').onclick=()=>{reports.splice(reports.indexOf(active),1);edit(reports.at(-1))};
+ $('fbClear').onclick=()=>{if(confirm(L('全件削除しますか？','Delete all reports?'))){reports.length=0;edit(null)}};
+ $('fbPreview').ontoggle=preview;
+ $('fbExport').onclick=()=>download(new Blob([JSON.stringify(batch(),null,2)],{type:'application/json'}),'ETS-feedback-'+Date.now()+'.json');
+ on.onchange=()=>{
+  $('fbQuick').hidden=$('fbTools').hidden=!on.checked;
+  if(!on.checked){trace.length=0;log.checked=$('fbData').checked=false}
+ };
+ log.onchange=()=>{trace.length=0};
+ function record(action){
+  if(!on.checked||!log.checked)return;
+  trace.push({time:Date.now(),action,mode,page:pages.indexOf(current)+1});
+  if(trace.length>50)trace.shift();
+ }
+ const buttons=new Map([...document.querySelectorAll('button[id]')].map(b=>[b,b.id]));
+ document.addEventListener('click',e=>{
+  if(e.target.closest?.('#helpDialog,#fbQuick,#help'))return;
+  const action=buttons.get(e.target.closest?.('button'));
+  if(action)record(action);
+ },true);
+ for(const type of ['pointerdown','pointerup','wheel'])svg.addEventListener(type,()=>record('canvas.'+type),true);
+ window.addEventListener('error',e=>record(e.error instanceof TypeError?'TypeError':'error'));
+ window.addEventListener('unhandledrejection',()=>record('unhandledrejection'));
+ function diagnose(){
+  const invalidPages=[];
+  let valid=false;
+  try{
+   const raw=JSON.parse(JSON.stringify(project()));
+   raw.pages.forEach((p,i)=>{try{validate(p.data)}catch{invalidPages.push(i+1)}});
+   decodeFile(raw,'check.json');valid=true;
+  }catch{}
+  return {valid,invalidPages,pageCount:pages.length};
+ }
+ function show(d){
+  $('fbResult').textContent=d.valid?L('整合性検査に合格 · ','Passed · ')+d.pageCount+L('ページ',d.pageCount===1?' page':' pages'):
+   d.invalidPages.length?L('要確認ページ ','Check pages ')+d.invalidPages.join(', '):L('プロジェクト構造に問題があります','Invalid project structure');
+ }
+ $('fbCheck').onclick=()=>show(diagnose());
+ function capture(){
+  const r={id:id(),time:new Date().toISOString(),kind:'bug',area:edgeId?'connection':selected.size?'node':'other',note:'',
+   version:APP_VERSION,mobileVersion:document.documentElement.dataset.etsMobile||null,
+   language:uiLang,platform:navigator.platform,viewport:[innerWidth,innerHeight],pixelRatio:devicePixelRatio,
+   zoom:svg.clientWidth/state.view.w,mode,page:pages.indexOf(current)+1,
+   selected:[...selected],edgeId,diagnostics:diagnose()};
+  if(log.checked)r.history=trace.slice();
+  if($('fbData').checked)r.project=clone(project());
+  reports.push(r);edit(r);show(r.diagnostics);
+  if(!$('helpDialog').open)$('helpDialog').showModal();
+  selectHelpTab(5);$('fbNote').focus();
+ }
+ $('fbQuick').onclick=$('fbNew').onclick=capture;
+ $('helpDialog').addEventListener('close',()=>{$('fbResult').textContent=''});
+})();

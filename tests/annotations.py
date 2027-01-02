@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
             f.wait_for_selector('#mDock')
         else:
             p=b.new_page(viewport=dict(width=1440,height=950),locale='en-US')
-            p.goto(base+'Element_Tree_Studio_v1_90_4.html')
+            p.goto(base+'Element_Tree_Studio_v1_94.html')
             f=p.main_frame
         p.set_default_timeout(6500)
         p.on('pageerror',lambda e:errors.append(str(e)))
