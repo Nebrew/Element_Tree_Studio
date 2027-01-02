@@ -10,7 +10,7 @@ def check(p, tmp):
     errors = []
     p.on('pageerror', lambda error: errors.append(str(error)))
     p.on('dialog', lambda d: d.accept())
-    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_94_1.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1] / 'Element_Tree_Studio_v1_94_2.html').as_uri())
     run = p.evaluate
     assert p.is_disabled('#previousToggle')
     run("""()=>{

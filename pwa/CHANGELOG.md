@@ -1,8 +1,12 @@
 # ETS Mobile 更新履歴
 
-> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.12p以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
+> ホーム画面への追加とオフライン利用は現行版のみ対応。v1.12.1p以前はオンライン閲覧・編集用で、自動保存は版ごとに独立。
 
-## v1.12.1p（作図本体 v1.94.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+## v1.12.2p（作図本体 v1.94.2）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/pwa/)
+
+- モバイル版でドラッグ後に編集パネルの閉じるボタンが反応しないことがある問題を修正。
+
+## v1.12.1p（作図本体 v1.94.1）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.12.1p/)
 
 - フィードバック専用の入力画面を追加。入力欄に自動フォーカスし、添付と技術情報を折りたたみ、記録ボタンを下部に固定。
 
@@ -10,7 +14,7 @@
 
 - 開発者向けタブに一括報告、操作履歴、任意の添付とデータ整合性診断を追加。
 
-## v1.11.1p（作図本体 v1.90.4）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/mobile-v1.11.1p/)
+## v1.11.1p（作図本体 v1.90.4）　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/mobile/mobile-v1.11.1p/)
 
 - モバイル長押し後の意図しないボタン操作を防止。構造選択の英訳を統一。
 

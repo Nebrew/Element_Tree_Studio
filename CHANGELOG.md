@@ -2,6 +2,10 @@
 
 [移動前の旧版の自動保存を取り出す / Recover previous autosaves](https://nebrew.github.io/Element_Tree_Studio/older_version/recover.html)
 
+## v1.94.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_94_2.html)
+
+- モバイル版でドラッグ後に編集パネルの閉じるボタンが反応しないことがある問題を修正。
+
 ## v1.94.1　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_94_1.html)
 
 - フィードバック専用の入力画面を追加。入力欄に自動フォーカスし、添付と技術情報を折りたたみ、記録ボタンを下部に固定。
@@ -10,7 +14,7 @@
 
 - 開発者向けタブに一括報告、操作履歴、任意の添付とデータ整合性診断を追加。
 
-## v1.90.4　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90_4.html)
+## v1.90.4　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_90_4.html)
 
 - モバイル長押し後の意図しないボタン操作を防止。構造選択の英訳を統一。
 
