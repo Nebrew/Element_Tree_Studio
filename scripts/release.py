@@ -26,13 +26,28 @@ def freeze(root,v):
     (dest/'index.html').write_text(s)
     return mobile_record(root,dest)
 
+def format_notes(notes):
+    """One Markdown bullet per nonblank input line."""
+    items = []
+    for line in notes.splitlines():
+        if not line.strip():
+            continue
+        body = re.sub(r'^(?:(?:[-*+](?:\s+|$)|[・•]\s*))+', '', line.strip())
+        if not body:
+            raise ValueError('Empty release note')
+        items.append('- ' + body)
+    if not items:
+        raise ValueError('Missing release notes')
+    return '\n'.join(items)
+
+
 def prepare(root,pc,mobile,notes):
     d=read(root/'releases.json')
     verify(root,d)
     old,prev=d['current']['pc'],d['current']['mobile']
     pc=next_version(pc,old)
     mobile=next_version(mobile,prev,True)
-    if not notes.strip():raise ValueError('Missing release notes')
+    notes = format_notes(notes)
     d['mobile'][prev]=freeze(root,prev)
     before,after=filename(old),filename(pc)
     files=[root/n for n in ['LICENSE.md','TESTS.md','SPECIFICATION.md','SHORTCUTS.md','editor/index.html','index.html']]
@@ -59,7 +74,7 @@ def prepare(root,pc,mobile,notes):
             text=text.replace(']('+base+'pwa/)',']('+base+'mobile-v'+prev+'/)',1)
             text=re.sub('> .*?以前は','> ホーム画面への追加とオフライン利用は現行版のみ対応。v'+prev+'以前は',text,count=1)
         pos=text.index('## v')
-        p.write_text(text[:pos]+f'## v{title}　[Web版を開く]({base}{path})\n\n{notes.strip()}\n\n'+text[pos:])
+        p.write_text(text[:pos]+f'## v{title}　[Web版を開く]({base}{path})\n\n{notes}\n\n'+text[pos:])
     d['current']=dict(pc=pc,mobile=mobile)
     d['pc'][pc]=dict(path=after,sha256=digest(root/after))
     d['mobile'][mobile]=mobile_record(root,root/'pwa')

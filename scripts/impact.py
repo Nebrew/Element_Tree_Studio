@@ -6,7 +6,7 @@ from build import ROOT, build
 BASE = {'scripts/check_links.py','tests/archive.py','tests/impact.py'}
 KINDS = {'node','arrow','region','line'}
 PATHS = {
-    'docs': 'README.md SEO.md SHORTCUTS.md TESTS.md SPECIFICATION.md older_version/README.md pwa/ROADMAP.md',
+    'docs': 'PROJECT_RULES.md README.md SEO.md SHORTCUTS.md TESTS.md SPECIFICATION.md older_version/README.md pwa/ROADMAP.md',
     'arrows': 'src/js/annotations/editor.js src/js/annotations/geometry.js',
     'links': 'src/js/connections.js',
     'nodes': 'src/js/nodes.js src/js/labels.js',

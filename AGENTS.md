@@ -18,3 +18,5 @@
 - 作業途中は python scripts/check.py --auto --plan で判定を確認し、--auto で実行する。新規ファイルや依存関係を登録する際は scripts/impact.py と tests/impact.py を一緒に更新する。詳細ログは失敗時に対象分だけ読む。重大修正は --critical、手動総合検査は --full。5回・7日の規則は DEVELOPMENT.md に従う。
 
 - 正式検査成功・統合後は DEVELOPMENT.md の手順で qa/history を更新し、読み戻しを確認する。履歴を強制上書きしない。
+
+作業前と統合前に [ETS 管理規則](PROJECT_RULES.md) の該当項目を確認する。

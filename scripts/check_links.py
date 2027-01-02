@@ -13,6 +13,17 @@ class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
         self.refs.extend(v for k,v in attrs if k in ('href','src') and v)
 
+def check_notes(history, log):
+    sections = re.split(r'^## v', history, flags=re.M)[1:]
+    if not sections:
+        raise ValueError(f'{log}: missing version heading')
+    for section in sections:
+        title, *lines = section.splitlines()
+        items = [line for line in lines if line.strip()]
+        if not items or any(not re.match(r'^- (?![-*+] |[・•])\S', line) for line in items):
+            raise ValueError(f'{log} v{title.split("　")[0]}: expected "- " before each note')
+
+
 def check(root):
     data=read(root/'releases.json')
     verify(root,data)
@@ -57,7 +68,8 @@ def check(root):
     recovery=(root/'older_version/recover.html').read_text()
     for var,key,log in [('desktop','pc','CHANGELOG.md'),('mobile','mobile','pwa/CHANGELOG.md')]:
         routes=json.loads(re.search('const '+var+r'=(\[.*?\]);',(root/'404.html').read_text())[1])
-        history=(root/log).read_text()
+        history=(root/log).read_text(encoding='utf-8')
+        check_notes(history, log)
         for item in data[key].values():
             path=item['path']
             require(BASE+path+('/' if key=='mobile' else '') in history,path+' missing history')
