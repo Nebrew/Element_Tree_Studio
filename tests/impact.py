@@ -9,7 +9,7 @@ from check import execute
 assert 'PROJECT_RULES.md' in MATCH
 for p in MATCH:
     assert not plan([p])['full'],p
-for p in ['scripts/impact.py','scripts/check.py','src/js/core.js','src/js/files.js',
+for p in ['scripts/parallel.py','scripts/impact.py','scripts/check.py','src/js/core.js','src/js/files.js',
           'src/order.json','new.js','tests/missing.py','releases.json','src/js/bootstrap.js']:
     assert set(plan([p])['jobs'])==all_jobs(root),p
 assert plan(['src/js/ipa.js','src/js/tutorial.js','src/js/nodes.js'])['full']
@@ -75,3 +75,43 @@ assert 'tests/layout.py' in arrow['jobs']
 assert 'tests/history_check.py' in arrow['jobs']
 covered=advance(state,4,'5',True,True)
 assert advance(covered,5,'5',False,True)['updates']==[]
+
+# Scheduling never drops jobs, retries only after draining, and fails closed.
+from parallel import capacity, schedule, ORDER
+from threading import Barrier, Lock
+assert [capacity(*x) for x in [(1,8192,0),(8,1200,0),(8,8192,8),(2,3200,0),(8,8192,0)]]==[1,1,1,2,4]
+assert len(ORDER)==len(set(ORDER))
+jobs=ORDER[:8]+['unknown']
+for cap,expected in [(1,1),(2,2),(3,3),(4,4)]:
+    info={}
+    calls=[]
+    def record(job):
+        calls.append(job)
+        return True
+    assert all(schedule(jobs,record,None,info,cap,lambda:dict(limit=4)).values())
+    assert sorted(calls)==sorted(jobs) and info['peak']==expected
+    if cap==1:assert calls==jobs
+info={}
+gate=Barrier(2,timeout=5)
+lock=Lock()
+running=set()
+def simulated(job):
+    with lock:running.add(job)
+    if job in ORDER[:2]:gate.wait()
+    with lock:running.remove(job)
+    return job!=ORDER[0]
+def rerun(job):
+    assert not running
+    return True
+results=schedule(ORDER[:5],simulated,rerun,info,4,lambda:dict(limit=2))
+assert not results[ORDER[0]] and len(results)==5 and info['retries']=={ORDER[0]:True}
+limits=iter([2,1])
+schedule(ORDER[:6],lambda j:True,None,info,4,lambda:dict(limit=next(limits,1)))
+assert [x['workers'] for x in info['limits']]==[2,1]
+assert set(ORDER).issubset(all_jobs(root))
+assert not set(ORDER).intersection({'tests/release_check.py','tests/archive.py','tests/impact.py'})
+assert plan(['scripts/parallel.py'])['reason']=='test runner changed'
+assert schedule(['unknown',*ORDER[:2]],lambda j:j!='unknown',None,info,4)=={
+    'unknown':False,ORDER[0]:True,ORDER[1]:True}
+assert info['peak']==1
+print('PASS scheduling')
