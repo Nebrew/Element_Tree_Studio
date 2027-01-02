@@ -2,6 +2,10 @@
 
 [移動前の旧版の自動保存を取り出す / Recover previous autosaves](https://nebrew.github.io/Element_Tree_Studio/older_version/recover.html)
 
+## v1.94　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_94.html)
+
+開発者向けタブに一括報告、操作履歴、任意の添付とデータ整合性診断を追加。
+
 ## v1.90.4　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90_4.html)
 
 モバイル長押し後の意図しないボタン操作を防止。構造選択の英訳を統一。
@@ -10,7 +14,7 @@
 
 - 矢印の先端から線が突き出す問題を修正。接続中の領域選択、ラベル書式の配置と領域の補足説明を整理。
 
-## v1.90.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/Element_Tree_Studio_v1_90_2.html)
+## v1.90.2　[Web版を開く](https://nebrew.github.io/Element_Tree_Studio/older_version/Element_Tree_Studio_v1_90_2.html)
 
 - 接続中の線選択、線種・記号の配置、説明矢印の太さと曲線操作、補足説明を改善。新規ページの表記を明確化。
 

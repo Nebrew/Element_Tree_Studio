@@ -851,3 +851,13 @@ body button.domainKind:hover{background:color-mix(in srgb,var(--kind) 28%,var(--
 #annotationEditor small{grid-column:1/-1}
 #annotationEditor :is(select,input){width:100%;min-width:0}
 [data-arrow-handle]{touch-action:none}
+
+#fbQuick{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:1000;border-radius:50%;width:44px;height:44px;background:var(--wash);border:1px solid var(--accent);font-size:20px}
+#fbQuick[hidden],#aboutPanel5 [hidden]{display:none!important}
+#aboutPanel5 .fbRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#fbForm{min-width:0;border:1px solid var(--border);border-radius:12px;margin:10px 0;padding:12px}
+#fbForm :is(input,textarea,img,select){max-width:100%}
+#fbForm textarea{display:block;width:100%;margin:6px 0 12px}
+#fbImage{display:block;max-height:160px}
+#fbText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font-size:12px}
+#fbList [aria-pressed=true],#fbNew{color:var(--accent);border-color:var(--accent)}
